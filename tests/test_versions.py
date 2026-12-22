@@ -152,6 +152,19 @@ class Versions(Base):
         self.assertIn("t1", pinned.column("scribble_id").to_pylist())
         self.assertEqual(Q.versions_read(pinned)["cv-two"], 1)
 
+    def test_a_pinned_version_that_was_not_downloaded_says_how_to_fetch_it(self):
+        """The documented download leaves versions/ out: the latest version of everything loads without it, and a pin
+        on an earlier one names the command that fetches that annotation's earlier files."""
+        new = self.tmp / "new.parquet"
+        shutil.copy(self.root / "3d/9.36um/PHercB/za/cv-two.parquet", new)
+        V.bump(self.root, self.vs, "cv-two", "provenance", by="library", date="d", commit="c", replace={"rows": new})
+        shutil.rmtree(self.root / "versions")
+        self.assertEqual(Q.versions_read(Q.load(self.root, zones=["za"]))["cv-two"], 2)
+        with self.assertRaises(FileNotFoundError) as cm:
+            Q.load(self.root, zones=["za"], versions={"cv-two": 1})
+        self.assertIn('--include "versions/cv-two/*"', str(cm.exception))
+        self.assertIn("huggingface-cli download Dreamskid/herculabels --repo-type dataset", str(cm.exception))
+
     def test_unknown_pins_are_refused(self):
         with self.assertRaises(KeyError):
             Q.load(self.root, versions={"nope": 1})
@@ -179,6 +192,128 @@ class Versions(Base):
         n = V.bump(self.root, self.vs, "cv-two", "provenance", by="library", date="d", commit="c",
                    note="category corrected", replace={"rows": new})
         self.assertEqual((n, V.entry(self.vs, "cv-two")["changes"]), (2, ["provenance"]))
+
+class Superseded(Base):
+    """An author redraws an annotation on another canvas, under another file name: it is a new version of the same
+    annotation. Nothing is deleted: the old files move under versions/ and a pinned load still reads them."""
+
+    NEW = "3d/9.36um/PHercB/za/cv-one-wide.parquet"
+
+    def redraw(self, annotation="cv-one"):
+        from PIL import Image
+        cat = json.loads((self.root / "catalogue.json").read_text())
+        rows = [polyline_row(np.array([[60.0, 30.0], [60.0, 33.0], [60.0, 36.0]]), "w1", canvas="cv-one-wide"),
+                polyline_row(np.array([[90.0, 30.0], [90.0, 33.0]]), "w2", canvas="cv-one-wide")]
+        pq.write_table(R.from_rows(cat, rows), self.root / self.NEW)
+        two_d = self.root / "2d/9.36um/PHercB/za/cv-one-wide"
+        two_d.mkdir(parents=True)
+        Image.fromarray((ink_image() * 255).astype(np.uint8)).save(two_d / "ink.png")
+        write_surface(two_d / "surface", flat_surface())
+        old = next(f for f in cat["files"] if f["path"].endswith("/cv-one.parquet"))
+        old.update(path=self.NEW, rows=len(rows))
+        if annotation:
+            old["annotation"] = annotation
+        (self.root / "catalogue.json").write_text(json.dumps(cat))
+        return cat
+
+    def test_the_new_canvas_is_the_next_version_and_the_old_one_stays_readable(self):
+        cat = self.redraw()
+        self.assertEqual(V.ids(cat)[self.NEW], "cv-one")
+        n = V.supersede(self.root, self.vs, cat, "cv-one", by="author", date="2026-12-22", commit="def5678",
+                        note="redrawn on a wider canvas")
+        self.assertEqual(n, 2)
+        v1, v2 = V.entry(self.vs, "cv-one", 1), V.entry(self.vs, "cv-one")
+        self.assertEqual({r: f["path"] for r, f in v1["files"].items()},
+                         {"rows": "versions/cv-one/v1/3d/9.36um/PHercB/za/cv-one.parquet",
+                          "canvas_2d": "versions/cv-one/v1/2d/9.36um/PHercB/za/cv-one"})
+        self.assertTrue((self.root / v1["files"]["rows"]["path"]).is_file())
+        self.assertTrue((self.root / v1["files"]["canvas_2d"]["path"] / "ink.png").is_file())
+        self.assertFalse((self.root / "3d/9.36um/PHercB/za/cv-one.parquet").exists())
+        self.assertFalse((self.root / "2d/9.36um/PHercB/za/cv-one").exists())
+        self.assertEqual((v2["version"], v2["changes"], v2["note"], v2["by"]),
+                         (2, ["drawing"], "redrawn on a wider canvas", "author"))
+        self.assertEqual({r: f["path"] for r, f in v2["files"].items()},
+                         {"rows": self.NEW, "canvas_2d": "2d/9.36um/PHercB/za/cv-one-wide"})
+        self.assertIn("ink.png", v2["files"]["canvas_2d"]["contents"])
+        self.assertEqual(V.check(self.root, self.vs), [])
+        self.assertEqual(json.loads((self.root / "versions.json").read_text()), self.vs)       # saved
+
+    def test_loads_read_the_new_canvas_and_a_pin_reads_the_old_one(self):
+        cat = self.redraw()
+        V.supersede(self.root, self.vs, cat, "cv-one", by="author", date="2026-12-22", commit="def5678")
+        t = Q.load(self.root, zones=["za"])
+        mine = t.filter(pa_eq(t, "annotation", "cv-one"))
+        self.assertEqual(sorted(mine.column("scribble_id").to_pylist()), ["w1", "w2"])
+        self.assertEqual(set(mine.column("annotation_version").to_pylist()), {2})
+        self.assertEqual(set(mine.column("source_file").to_pylist()), {self.NEW})
+        p = Q.load(self.root, zones=["za"], versions={"cv-one": 1})
+        mine = p.filter(pa_eq(p, "annotation", "cv-one"))
+        self.assertEqual(sorted(mine.column("scribble_id").to_pylist()), ["b1", "s1", "s2"])
+        self.assertEqual(Q.versions_read(p)["cv-one"], 1)
+
+    def test_the_measures_found_beside_the_new_rows_join_the_version(self):
+        cat = self.redraw()
+        geo = self.root / "geometry" / (self.NEW[:-len(".parquet")] + ".geometry.parquet")
+        geo.parent.mkdir(parents=True)
+        geo.write_bytes(b"measures")
+        V.supersede(self.root, self.vs, cat, "cv-one", by="library", date="d", commit="c", geometry_version=2)
+        e = V.entry(self.vs, "cv-one")
+        self.assertEqual(e["files"]["geometry"]["path"], str(geo.relative_to(self.root)))
+        self.assertEqual(e["geometry_version"], 2)
+        self.assertEqual(V.check(self.root, self.vs), [])
+
+    def test_a_pinned_old_canvas_joins_its_own_geometry(self):
+        """The measures of the old canvas moved with it: a pinned load joins them, a default load never does."""
+        Joins.geometry_sidecar(self)
+        V.supersede(self.root, self.vs, self.redraw(), "cv-one", by="author", date="d", commit="c")
+        self.assertEqual(V.entry(self.vs, "cv-one", 1)["files"]["geometry"]["path"],
+                         "versions/cv-one/v1/geometry/3d/9.36um/PHercB/za/cv-one.geometry.parquet")
+        p = Q.with_geometry(self.root, Q.load(self.root, zones=["za"], versions={"cv-one": 1}))
+        mine = p.filter(pa_eq(p, "annotation", "cv-one"))
+        self.assertEqual(set(mine.column("source_file").to_pylist()),      # the path it had when it was current
+                         {"3d/9.36um/PHercB/za/cv-one.parquet"})
+        for r, off in zip(mine.column("source_row").to_pylist(), mine.column("face_offset").to_pylist()):
+            self.assertEqual(off, [float(r * 1000 + k) for k in range(len(off))])
+        t = Q.with_geometry(self.root, Q.load(self.root, zones=["za"]))
+        mine = t.filter(pa_eq(t, "annotation", "cv-one"))
+        self.assertEqual(sorted(mine.column("scribble_id").to_pylist()), ["w1", "w2"])
+        self.assertTrue(all(v is None for v in mine.column("face_offset").to_pylist()))   # not measured yet
+
+    def test_the_letters_published_with_the_old_canvas_are_kept_with_it(self):
+        """The letter boxes of the old canvas are data too: they move with it and the versions that read the old rows
+        name them; the new canvas's letters are not touched."""
+        old_letters = self.root / "letters/3d/9.36um/PHercB/za/cv-one.letters.parquet"
+        new_letters = self.root / ("letters/" + self.NEW[:-len(".parquet")] + ".letters.parquet")
+        old_letters.parent.mkdir(parents=True)
+        old_letters.write_bytes(b"letters of the first canvas")
+        new_letters.write_bytes(b"letters of the wide canvas")
+        V.supersede(self.root, self.vs, self.redraw(), "cv-one", by="author", date="d", commit="c")
+        v1, v2 = V.entry(self.vs, "cv-one", 1), V.entry(self.vs, "cv-one")
+        kept = "versions/cv-one/v1/letters/3d/9.36um/PHercB/za/cv-one.letters.parquet"
+        self.assertEqual(v1["files"]["letters"]["path"], kept)
+        self.assertEqual((self.root / kept).read_bytes(), b"letters of the first canvas")
+        self.assertFalse(old_letters.exists())
+        self.assertNotIn("letters", v2["files"])               # rebuilt at every release, not a versioned file
+        self.assertEqual(new_letters.read_bytes(), b"letters of the wide canvas")
+        self.assertEqual(V.check(self.root, self.vs), [])
+
+    def test_refused_before_any_file_moves(self):
+        cat = json.loads((self.root / "catalogue.json").read_text())
+        before = json.loads(json.dumps(self.vs))
+        with self.assertRaises(ValueError):                   # the catalogue still lists the file this version reads
+            V.supersede(self.root, self.vs, cat, "cv-one", by="a", date="d", commit="c")
+        with self.assertRaises(ValueError):                   # no file of the catalogue names this annotation
+            V.supersede(self.root, self.vs, self.redraw(annotation=None), "cv-one", by="a", date="d", commit="c")
+        with self.assertRaises(ValueError):
+            V.supersede(self.root, self.vs, self.redraw_again(), "cv-one", by="a", date="d", commit="c", change="initial")
+        self.assertEqual(self.vs, before)
+        self.assertTrue((self.root / "3d/9.36um/PHercB/za/cv-one.parquet").is_file())
+
+    def redraw_again(self):
+        cat = json.loads((self.root / "catalogue.json").read_text())
+        next(f for f in cat["files"] if f["path"] == self.NEW)["annotation"] = "cv-one"
+        return cat
+
 
 class NewAnnotation(Base):
     """An annotation added after the first release starts at version 1 with the files it has, the others untouched."""

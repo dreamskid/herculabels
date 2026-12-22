@@ -766,6 +766,15 @@ an earlier version's under `versions/<id>/v<n>/`). The
 library as first published is version 1 of every annotation; `geometry_versions` in `versions.json` says which measure
 each `geometry_version` is.
 
+An author who redraws an annotation on another canvas gives its files another name: it is still the next version of
+the same annotation, the catalogue's entry of the new file names it (`"annotation": <id>`), and the files of the
+version before move under `versions/` like any replaced file.
+
+The documented downloads leave `versions/` out (`--exclude "versions/*"` of `huggingface-cli download`,
+`ignore_patterns=["versions/*"]` of `snapshot_download`): a copy of the data holds the latest version of every
+annotation, and nothing twice. `--include "versions/<id>/*"` fetches the earlier versions of one annotation; a load
+pinned on a version that is not there says so, with that command.
+
 Loaded rows carry `annotation`, `annotation_version` and `geometry_version`. A load reads the latest version of each
 annotation unless a version is pinned:
 

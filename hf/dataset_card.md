@@ -112,7 +112,8 @@ from huggingface_hub import snapshot_download
 root = snapshot_download("Dreamskid/herculabels", repo_type="dataset",
                          allow_patterns=["catalogue.json", "versions.json", "3d/9.36um/PHerc0814/**",
                                          "geometry/3d/9.36um/PHerc0814/**"],
-                         ignore_patterns=["*team_2um_map_*"])   # the model maps: large, fetched only when wanted
+                         ignore_patterns=["*team_2um_map_*",    # the model maps: large, fetched only when wanted
+                                          "versions/*"])        # earlier versions of the annotations
 from herculabel import query
 rows = query.load(root, scroll="PHerc0814", prize_3d=True)
 ```

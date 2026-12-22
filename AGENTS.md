@@ -2,7 +2,9 @@
 
 - Data root: a local copy of the Hugging Face dataset `Dreamskid/herculabels` (`snapshot_download(..., repo_type="dataset")`); take
   `versions.json` with the rows (without it every annotation reads as version 1), and `geometry/`, `written_side/` when
-  you use them. Pass `ignore_patterns=["*team_2um_map_*"]` unless you want the model maps (gigabytes).
+  you use them. Pass `ignore_patterns=["*team_2um_map_*", "versions/*"]`: the model maps are gigabytes, loaded only
+  when asked, and `versions/` holds the earlier versions of the annotations (a load reads the latest; fetch
+  `versions/<annotation>/*` only to pin an earlier one).
 - Index: `catalogue.json` (zones, scans, categories, files with sha256, row counts, overlaps, written side, sheet
   geometry summary). Read it before loading rows.
 - Sort: `herculabel.query.load(root, scroll=..., zones=..., categories=..., prize_3d=..., exclude_held_out=...,

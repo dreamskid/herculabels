@@ -6,6 +6,9 @@ canvas name), or the zone id where several files share a stem (the team's `label
 one whenever anything about it changes: the author's drawing (`drawing`), a new measure of its geometry (`geometry`), a
 corrected statement of where it comes from (`provenance`: category, authors). Nothing is deleted: a file replaced by a new version moves to
 `versions/<id>/v<n>/<its path>` and the old version's entry points there, so every version stays readable.
+An author who redraws an annotation on another canvas gives its files other names: that is still the next version of
+the same annotation (`supersede`), the catalogue's entry of the new rows file names it (`"annotation": <id>`), and
+the files of the version before move under `versions/` like any replaced file.
 
 `versions.json` at the data root holds, per annotation, every version with its date, author of the change, the
 repository commit of the code that made it, what changed and the files it reads. Loads take the latest version of
@@ -196,6 +199,55 @@ def bump(root, vs: dict, aid: str, change: str, by: str, date: str, commit: str,
         "version": n + 1, "date": date, "by": by, "commit": commit, "changes": [change], "note": note,
         "geometry_version": old.get("geometry_version") if geometry_version is None else geometry_version,
         "files": files})
+    save(root, vs)
+    return n + 1
+
+
+def supersede(root, vs: dict, cat: dict, aid: str, by: str, date: str, commit: str, note: str = "",
+              change: str = "drawing", geometry_version: Optional[int] = None) -> int:
+    """A new version of `aid` under other file names: its author redrew it on another canvas. The catalogue already
+    lists the new rows file with `"annotation": aid` (its stem is no longer the id), and the new files are at the data
+    root. Every file of the current version moves to versions/<aid>/v<n>/ and stays readable, the letters published
+    with the old canvas too (letters/<old rows>.letters.parquet: the versions that read the old rows name them); the
+    new version reads the files found beside the new rows file. Refused, before any file moves, when no file of the
+    catalogue names the annotation or when that file is the one the current version reads (a change in place is
+    `bump`). Returns the new version number; versions.json is saved."""
+    if change not in CHANGES[1:]:
+        raise ValueError(f"change {change!r}: one of {CHANGES[1:]}")
+    root = Path(root)
+    old = entry(vs, aid)
+    n = old["version"]
+    path = next((p for p, a in ids(cat).items() if a == aid), None)
+    if path is None:
+        raise ValueError(f"{aid}: no file of the catalogue names this annotation")
+    if path == old["files"]["rows"]["path"]:
+        raise ValueError(f"{aid}: the catalogue lists the file version {n} reads; a change in place is a bump")
+    files = files_of(root, next(f for f in cat["files"] if f["path"] == path))
+    if "rows" not in files:
+        raise FileNotFoundError(root / path)
+    old_rows = old["files"]["rows"]["path"]
+    for f in old["files"].values():
+        rel = f["path"]
+        if rel.startswith("versions/"):
+            continue
+        kept = f"versions/{aid}/v{n}/{rel}"
+        (root / kept).parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(root / rel), str(root / kept))
+        for e in vs["annotations"][aid]["versions"]:    # every version that read this content now reads it there
+            for g in e["files"].values():
+                if g["path"] == rel:
+                    g["path"] = kept
+    letters = "letters/" + old_rows[:-len(".parquet")] + ".letters.parquet"
+    if not old_rows.startswith("versions/") and (root / letters).is_file():
+        kept = f"versions/{aid}/v{n}/{letters}"
+        (root / kept).parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(root / letters), str(root / kept))
+        for e in vs["annotations"][aid]["versions"]:
+            if e["files"]["rows"]["path"] == old["files"]["rows"]["path"]:
+                e["files"]["letters"] = {"path": kept, "sha256": sha256(root / kept)}
+    vs["annotations"][aid]["versions"].append({
+        "version": n + 1, "date": date, "by": by, "commit": commit, "changes": [change], "note": note,
+        "geometry_version": geometry_version if "geometry" in files else None, "files": files})
     save(root, vs)
     return n + 1
 

@@ -93,3 +93,10 @@ Write rows in the library format (see the README): `points_zyx` in level-0 voxel
 3. Open a pull request on the dataset (the parquet, the pictures, the surface) and on this repository (the catalogue
    entry). The repository's checks run on every pull request. Once merged, the written side and the sheet geometry of
    the new rows are measured on the scan and the authors are named in the thanks of the viewer.
+
+### Changing labels already in the library
+
+Open a pull request with the new files and say which canvas they change. A corrected or redrawn canvas, under the same
+file name or another one, becomes the next version of the same annotation: a load reads it, and the earlier version
+stays under `versions/<annotation>/v<n>/`, readable by anyone who pinned it (README, Versions). A canvas of another
+place is a new annotation. Nothing already published is deleted.

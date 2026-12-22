@@ -91,8 +91,9 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
     zones whose clean model chain is documented (reserved_model_basis "documented"), not inferred. one_per_place: where
     several sources annotate the same papyrus, keep one (the zones in `prefer` first; see `one_per_place`).
     versions: annotation id -> version to read (the latest elsewhere); every row carries `annotation`,
-    `annotation_version` and `geometry_version` (see `versions_read`), and `source_file` (the catalogue path) and
-    `source_row` (its row in that file), the keys of the per-point sidecars (`with_geometry`). modes: keep only the
+    `annotation_version` and `geometry_version` (see `versions_read`), and `source_file` (the catalogue path; for an
+    earlier version read by a pin, the path it had when it was current) and `source_row` (its row in that file), the
+    keys of the per-point sidecars (`with_geometry`). modes: keep only the
     rows of these trust modes (`with_mode`: sure_human, sure_model, not_sure, junk) among what the other choices
     loaded, with their `mode` and `mode_basis` columns; a mode opens nothing by itself (a model map still has to be
     asked for)."""
@@ -120,6 +121,11 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
         aid = aid_of[f["path"]]
         e = V.entry(vs, aid, pins.get(aid))
         rows_path = root / e["files"]["rows"]["path"]
+        if not rows_path.exists() and e["files"]["rows"]["path"].startswith("versions/"):
+            raise FileNotFoundError(
+                f"{rows_path}: earlier versions are not in this copy of the data (the documented download leaves "
+                f"versions/ out). Fetch this annotation's with: huggingface-cli download Dreamskid/herculabels "
+                f"--repo-type dataset --local-dir {root} --include \"versions/{aid}/*\"")
         if not rows_path.exists() and f["zone"] in map_zones:
             raise FileNotFoundError(
                 f"{rows_path}: the model maps are not in this copy of the data (the documented download leaves them "
@@ -128,7 +134,9 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
         x = pq.read_table(rows_path).select(SCHEMA.names).cast(SCHEMA)
         x = x.append_column("source_row", pa.array(range(x.num_rows), pa.int32()))
         n = x.num_rows
-        x = x.append_column("source_file", pa.array([f["path"]] * n, pa.string()))
+        src = e["files"]["rows"]["path"]                 # an earlier version: the path it had when it was current
+        src = src.split("/", 3)[3] if src.startswith("versions/") else f["path"]
+        x = x.append_column("source_file", pa.array([src] * n, pa.string()))
         x = x.append_column("annotation", pa.array([aid] * n, pa.string()))
         x = x.append_column("annotation_version", pa.array([e["version"]] * n, pa.int32()))
         x = x.append_column("geometry_version", pa.array([e.get("geometry_version")] * n, pa.int32()))
