@@ -346,7 +346,7 @@
     "surface": "Liam Warner, Nicola Bodill"
    },
    "reserved_model": "not recorded",
-   "reserved_model_evidence": "strokes drawn by hand over the claim image, TRACE v3B x A-hn (A-hn trained on the machine labels of pherc0306b_warner_bodill_machine_labels): the training data of TRACE v3B is not recorded here",
+   "reserved_model_evidence": "strokes drawn by hand over the claim image, the product of two models' maps: TRACE v3B (github.com/Jashann/vesuvius-scrolling release v1.0, v3B_best.pth sha256 812ffe2b...; model card at commit 4f4997ad: a fine-tune of the organisers' ink_9um, named allowed on the prize page, on 128 segments of PHerc. 0139, 0814, 0009B, 0343P and 0500P2, its soft targets the organisers' 2.2 to 2.4 um ink predictions on the same meshes; no Grand Prize scroll) and A-hn, trained on the machine labels of pherc0306b_warner_bodill_machine_labels; the starting checkpoint and the hard negatives of A-hn are not recorded here",
    "reserved_model_basis": null,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
@@ -387,7 +387,7 @@
     "model_labels": "Liam Warner, Nicola Bodill"
    },
    "reserved_model": "not recorded",
-   "reserved_model_evidence": "teachers v8-in (clean: model card), Reader V3 (named allowed on the prize page), Reader v2 (its labels' teacher is the team's ink_canonical recipe) and TRACE v3B (Jashann): the training data of TRACE v3B is not recorded here",
+   "reserved_model_evidence": "teachers v8-in (clean: model card), Reader V3 (named allowed on the prize page), Reader v2 (its labels' teacher is the team's ink_canonical recipe) and TRACE v3B (github.com/Jashann/vesuvius-scrolling release v1.0, v3B_best.pth sha256 812ffe2b...; model card at commit 4f4997ad: a fine-tune of the organisers' ink_9um, named allowed on the prize page, on 128 segments of PHerc. 0139, 0814, 0009B, 0343P and 0500P2, its soft targets the organisers' 2.2 to 2.4 um ink predictions on the same meshes; no Grand Prize scroll); the starting checkpoint of Reader v2 is not recorded here",
    "reserved_model_basis": null,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
@@ -2291,13 +2291,13 @@
     "https://github.com/daviddemeij/pherc0846b-wsmv3-herculabels"
    ],
    "status": "built",
-   "note": "pure-CT WSM v3 re-flattening (pas=5, 15.12 cm2, 0 folded cells, 0 self-contacts) of Brian Koenders's First Letters area on PHerc. 0846B, with 67 hand-traced letters across 9 lines (20 confirmed First Letters, 6 verifying Vincent Lemonnier's reading, 41 new preliminary readings); strokes drawn by hand over Studio (parent/soft) and Reader v3 maps; ink rows only (vouched blank left empty so gaps are not treated as negatives); companion boxes.json and letters.parquet included",
+   "note": "two full pure-CT WSM v3 surfaces on PHerc. 0846B, drawn by their author: (1) pherc0846b-koenders-b03-merged-v2 (43.69 cm2: Brian Koenders's First Letters area with its right hairpin wing, two wrap jumps repaired, 0 self-contacts), 79 hand-traced strokes (78 named Greek letters and one unnamed trace) across 13 rows (20 confirmed First Letters, 6 verifying Vincent Lemonnier's reading, 53 new preliminary readings); it takes the place of the first canvas, pherc0846b-koenders-b03-wsmv3 (15.12 cm2, 67 letters), whose annotation it is the next version of; (2) pherc0846b-koenders-g161-v2 (21.39 cm2, a second column about 35 to 45 wraps deeper, 0 self-contacts), 62 hand-traced Greek letters across 12 rows, all new preliminary readings; strokes drawn by hand over Studio (parent/soft), Reader v3 and Reader v4 maps and, for 13 letters of the second page, a mean of four models one of which is TRACE v3B; ink rows only (vouched blank left empty so gaps are not treated as negatives); the author's reading maps and letter boxes included",
    "credits": {
     "hand_strokes": "David de Meij",
     "surface": "David de Meij"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "pure-CT WSM v3 surface (zero ink guidance) on PHerc. 0846B (not a Grand Prize scroll); strokes drawn by hand over the public maps of Studio (karansaptarshi/vesuvius-studio-multiscroll-cpt: parent.safetensors sha256 ec1f239a..., soft.safetensors sha256 96b32628...; training data published on 0814, 0841, 0009B and Expanded 9um, no Grand Prize scroll) and reader-v3 (domenicor046/reader-v3 sha256 ea405417..., named allowed on the prize page) [inferred: Studio's training labels were painted with the help of four teachers, one of them PS48, whose training data are not published (see studio_pherc0814)]",
+   "reserved_model_evidence": "pure-CT WSM v3 surfaces (zero ink guidance) on PHerc. 0846B (not a Grand Prize scroll); strokes drawn by hand over the public maps of Studio (karansaptarshi/vesuvius-studio-multiscroll-cpt: parent.safetensors sha256 ec1f239a..., soft.safetensors sha256 96b32628...; training data published on 0814, 0841, 0009B and Expanded 9um, no Grand Prize scroll), reader-v3 (domenicor046/reader-v3 sha256 ea405417...) and reader-v4 (domenicor046/reader-v4 sha256 d3bf96b9...), both named allowed on the prize page; 13 letters of the second page were seen on a mean of four models, one of them TRACE v3B (github.com/Jashann/vesuvius-scrolling release v1.0, v3B_best.pth sha256 812ffe2b...; model card at commit 4f4997ad: a fine-tune of the organisers' ink_9um, named allowed on the prize page, on 128 segments of PHerc. 0139, 0814, 0009B, 0343P and 0500P2, its soft targets the organisers' 2.2 to 2.4 um ink predictions on the same meshes; no Grand Prize scroll) [inferred: Studio's training labels were painted with the help of four teachers, one of them PS48, whose training data are not published (see studio_pherc0814)]",
    "reserved_model_basis": "inferred",
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
@@ -2311,12 +2311,22 @@
      "name": "reader-v3",
      "used_as": "guide",
      "weights": "domenicor046/reader-v3, sha256 ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"
+    },
+    {
+     "name": "reader-v4",
+     "used_as": "guide",
+     "weights": "domenicor046/reader-v4, sha256 d3bf96b910916d0a9653aaaf11d6033cbc17b3db32c0130a56084917fab8fecb"
+    },
+    {
+     "name": "TRACE v3B",
+     "used_as": "guide",
+     "weights": "Jashann/vesuvius-scrolling release v1.0, v3B_best.pth, sha256 812ffe2b42b3293974052ebbee60a0fe939ca2bfc3f03a517a0bc2e2339e5da2"
     }
    ],
    "models_complete": true,
-   "surface_snapped": "not recorded",
+   "surface_snapped": "no",
    "surface_snap_method": null,
-   "files_in_build": 1
+   "files_in_build": 2
   },
   {
    "id": "team_2um_map_pherc1667",
@@ -11876,7 +11886,7 @@
    "overlaps": [
     {
      "zone": "pherc0846b_wsmv3_hand",
-     "share_of_points_within_4vx": 0.07663841470693565,
+     "share_of_points_within_4vx": 0.07675778918467231,
      "opposite_label_points_within_1vx": 0
     },
     {
@@ -43554,8 +43564,8 @@
    "overlaps": [
     {
      "zone": "pherc0846b_wsmv3_hand",
-     "share_of_points_within_4vx": 0.009799154729401204,
-     "opposite_label_points_within_1vx": 5
+     "share_of_points_within_4vx": 0.009400206954158408,
+     "opposite_label_points_within_1vx": 4
     },
     {
      "zone": "pherc0846b_koenders",
@@ -43626,18 +43636,18 @@
    "has_vouched_blank": true
   },
   {
-   "path": "3d/9.36um/PHerc0846B/pherc0846b_wsmv3_hand/pherc0846b-koenders-b03-wsmv3.parquet",
-   "rows": 329,
-   "sha256": "74f545aff64f1d7fda3e3b307e5c44d2fbc21f5d00328d6b26f7ffe7b8a8a082",
-   "prize_3d_rows": 329,
+   "path": "3d/9.36um/PHerc0846B/pherc0846b_wsmv3_hand/pherc0846b-koenders-b03-merged-v2.parquet",
+   "rows": 361,
+   "sha256": "672d1e2ab7b1aeb057503669defff4e21a571a1bf249421158311377bac28397",
+   "prize_3d_rows": 361,
    "has_normals": true,
-   "rows_with_normals": 329,
-   "ink_point_spacing_vx": 2.815,
+   "rows_with_normals": 361,
+   "ink_point_spacing_vx": 2.818,
    "rows_by_category": {
-    "hand_strokes": 329
+    "hand_strokes": 361
    },
    "rows_by_label": {
-    "ink": 329
+    "ink": 361
    },
    "ink_depth_vx": null,
    "normals_source": "the surface the annotation was drawn on",
@@ -43645,45 +43655,46 @@
    "overlaps": [
     {
      "zone": "pherc0846b_vskinox",
-     "share_of_points_within_4vx": 0.04863001270186899,
-     "opposite_label_points_within_1vx": 5
+     "share_of_points_within_4vx": 0.04114040144646507,
+     "opposite_label_points_within_1vx": 4
     },
     {
      "zone": "pherc0846b_koenders",
-     "share_of_points_within_4vx": 0.03792415169660679,
+     "share_of_points_within_4vx": 0.03306954562129867,
      "opposite_label_points_within_1vx": 0
     }
    ],
    "junction_stubs_removed": 0,
    "version": null,
    "zone": "pherc0846b_wsmv3_hand",
+   "annotation": "pherc0846b-koenders-b03-wsmv3",
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
     "inward_share": 0.0,
-    "toward_axis_share": 0.002,
+    "toward_axis_share": 0.005,
     "measured": -1,
     "source_states": null,
-    "points": 16533,
-    "toward_axis_voters": 0.802,
+    "points": 19081,
+    "toward_axis_voters": 0.799,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.995,
+     "points_with_local_side": 0.967,
      "local_plus": 0.0,
-     "local_minus": 0.995
+     "local_minus": 0.967
     }
    },
-   "written_side_sidecar": "written_side/3d/9.36um/PHerc0846B/pherc0846b_wsmv3_hand/pherc0846b-koenders-b03-wsmv3.side.parquet",
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0846B/pherc0846b_wsmv3_hand/pherc0846b-koenders-b03-merged-v2.side.parquet",
    "ink_depth_on_written_side": null,
    "sheet_geometry": {
-    "surface_to_written_face_median_vx": 2.474738121032715,
-    "share_over_3vx": 0.4516690495431093,
-    "points": 16533,
+    "surface_to_written_face_median_vx": 2.5208489894866943,
+    "share_over_3vx": 0.45380274119860253,
+    "points": 19081,
     "packing_points": {
      "ink": {
-      "undecided": 5037,
-      "air": 740,
-      "packed": 10756
+      "undecided": 5802,
+      "air": 935,
+      "packed": 12344
      },
      "blank": {
       "undecided": 0,
@@ -43692,26 +43703,106 @@
      }
     },
     "packing_rows": {
-     "undecided": 207,
+     "undecided": 229,
      "air": 0,
-     "packed": 122
+     "packed": 132
     },
     "ink_rows_without_normals": 0,
-    "thickness_limit_vx": 9.45,
-    "written_face_seen": 0.9730236496703563,
-    "steady": 0.37434222464162586,
-    "annotated_sheet": 0.9970967156595899,
+    "thickness_limit_vx": 9.41,
+    "written_face_seen": 0.9750537183585766,
+    "steady": 0.3808500602693779,
+    "annotated_sheet": 0.9971699596457209,
     "face_measured": {
-     "ink": 0.1564,
+     "ink": 0.1649,
      "blank": null
     },
     "packed_behind_ink": {
-     "air": 2858,
-     "packed": 12428,
-     "unknown": 1247
+     "air": 3432,
+     "packed": 14201,
+     "unknown": 1448
     },
     "every_point": true,
-    "sidecar": "geometry/3d/9.36um/PHerc0846B/pherc0846b_wsmv3_hand/pherc0846b-koenders-b03-wsmv3.geometry.parquet"
+    "sidecar": "geometry/3d/9.36um/PHerc0846B/pherc0846b_wsmv3_hand/pherc0846b-koenders-b03-merged-v2.geometry.parquet"
+   },
+   "vouched_blank_px": 0,
+   "has_vouched_blank": false
+  },
+  {
+   "path": "3d/9.36um/PHerc0846B/pherc0846b_wsmv3_hand/pherc0846b-koenders-g161-v2.parquet",
+   "rows": 245,
+   "sha256": "9996b16bfc1d2271a2ba37c4b274ea7e27c8f3105ed1f5066ce3858c554aaa39",
+   "prize_3d_rows": 245,
+   "has_normals": true,
+   "rows_with_normals": 245,
+   "ink_point_spacing_vx": 2.862,
+   "rows_by_category": {
+    "hand_strokes": 245
+   },
+   "rows_by_label": {
+    "ink": 245
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "pherc0846b_wsmv3_hand",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.006,
+    "measured": -1,
+    "source_states": null,
+    "points": 13668,
+    "toward_axis_voters": 0.835,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.98,
+     "local_plus": 0.0,
+     "local_minus": 0.98
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0846B/pherc0846b_wsmv3_hand/pherc0846b-koenders-g161-v2.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.1687064170837402,
+    "share_over_3vx": 0.4299977308826866,
+    "points": 13668,
+    "packing_points": {
+     "ink": {
+      "undecided": 3124,
+      "air": 127,
+      "packed": 10417
+     },
+     "blank": {
+      "undecided": 0,
+      "air": 0,
+      "packed": 0
+     }
+    },
+    "packing_rows": {
+     "undecided": 100,
+     "air": 0,
+     "packed": 145
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 8.44,
+    "written_face_seen": 0.9672958735733099,
+    "steady": 0.33772314896107697,
+    "annotated_sheet": 0.9928299678080187,
+    "face_measured": {
+     "ink": 0.0517,
+     "blank": null
+    },
+    "packed_behind_ink": {
+     "air": 2121,
+     "packed": 10482,
+     "unknown": 1065
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0846B/pherc0846b_wsmv3_hand/pherc0846b-koenders-g161-v2.geometry.parquet"
    },
    "vouched_blank_px": 0,
    "has_vouched_blank": false
@@ -48858,9 +48949,9 @@
   }
  ],
  "totals": {
-  "files": 278,
-  "rows": 243976,
-  "prize_3d_rows": 188926,
+  "files": 279,
+  "rows": 244253,
+  "prize_3d_rows": 189203,
   "duplicates_removed": 654
  },
  "model_map_totals": {

@@ -1,6 +1,6 @@
 # HercuLabels
 
-**Version 2026.12.22.5.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
+**Version 2026.12.23.1.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
 
 The published Herculaneum ink annotations, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. The sets not converted yet are listed below with their links.
 
@@ -148,14 +148,14 @@ Scan 20250728152254, 9.36 µm, 113 keV; 18 canvases, 25,114 rows, 2,736 allowed 
 
 ### PHerc. 0846B
 
-Scan 20250804142305, 9.36 µm, 113 keV; 5 canvases, 3,408 rows, 1,990 allowed for the 3D prize.
+Scan 20250804142305, 9.36 µm, 113 keV; 6 canvases, 3,685 rows, 2,267 allowed for the 3D prize.
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
 | `chen_pherc0846b_hand` | Jeff Chen, David Chen | hand_strokes | 2 | 832 | 832 | inferred |  | MIT |
 | `pherc0846b_koenders` | Brian Koenders | raw_winner_map | 1 | 829 | 829 | documented |  | not stated; published under the First Letters open-source rule |
 | `pherc0846b_vskinox` | VSkinox | hand_strokes | 1 | 1,418 | 0 | not recorded |  | CC BY-NC 4.0 |
-| `pherc0846b_wsmv3_hand` | David de Meij | hand_strokes | 1 | 329 | 329 | inferred |  | CC BY-NC 4.0 |
+| `pherc0846b_wsmv3_hand` | David de Meij | hand_strokes | 2 | 606 | 606 | inferred |  | CC BY-NC 4.0 |
 
 ### PHerc. 1447
 
@@ -186,7 +186,7 @@ Scan 20260411134726, 2.40 µm, 78 keV; 9 canvases, 35,402 rows, 35,402 allowed f
 | `organisers_2um_phercparis4` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_labels | 8 | 33,566 | 33,566 | inferred |  | CC BY-NC 4.0 |
 | `stos_2um_phercparis4` | Vesuvius Challenge team (stos labels) | fine_scan_labels | 1 | 1,836 | 1,836 | documented |  | MIT |
 
-**Prize scans (8.64 / 9.36 um): 255 canvases, 175,697 rows, 126,036 allowed for the 3D prize. Other scans (2.40 / 7.91 um, separate shelves): 23 canvases, 68,279 rows. Model maps (loaded only when asked): 57 segments, 1,398,627 rows.**
+**Prize scans (8.64 / 9.36 um): 256 canvases, 175,974 rows, 126,313 allowed for the 3D prize. Other scans (2.40 / 7.91 um, separate shelves): 23 canvases, 68,279 rows. Model maps (loaded only when asked): 57 segments, 1,398,627 rows.**
 <!-- /ZONES -->
 
 Published annotations not converted yet, with links:
@@ -365,7 +365,7 @@ Categories that hold rows in this release, with their labels (generated from the
 <!-- CATEGORIES -->
 | Category | Evidence | Rows | Labels in the rows |
 | :--- | :--- | ---: | :--- |
-| `hand_strokes` | strokes drawn by a person on the surface, and the blank that person vouched for | 51,185 | no_ink 47,951, ink 3,234 |
+| `hand_strokes` | strokes drawn by a person on the surface, and the blank that person vouched for | 51,462 | no_ink 47,951, ink 3,511 |
 | `model_assisted_strokes` | strokes painted with a model's help and approved by a person (e.g. the Studio training labels) | 109,078 | no_ink 100,954, ink 8,124 |
 | `read_letters` | a reader's ink map kept only inside letters a person read and marked (traces or letter boxes) | 104 | ink 104 |
 | `raw_winner_map` | the winners' ink map over their whole surface, no reading applied | 1,127 | ink 1,127 |
@@ -435,10 +435,10 @@ not a ruling.
   `reserved_model` does.
 - `has_vouched_blank` and `vouched_blank_px`, per file that has a 2D canvas: whether, and over how many canvas
   pixels, the annotator vouched for blank outside the paint (`vouched.png` and not `ink.png`). A canvas of ink alone
-  gives no negative. <!-- NO_BLANK -->Of the 258 canvases of this release, 7 in 6 zones hold ink alone (`has_vouched_blank` false): `pherc0211_aranke`, `pherc0306b_demeij_w040`, `pherc0306b_warner_bodill`, `pherc0358_siteB_X5c`, `pherc0846b_koenders`, `pherc0846b_wsmv3_hand`.<!-- /NO_BLANK -->
+  gives no negative. <!-- NO_BLANK -->Of the 259 canvases of this release, 8 in 6 zones hold ink alone (`has_vouched_blank` false): `pherc0211_aranke`, `pherc0306b_demeij_w040`, `pherc0306b_warner_bodill`, `pherc0358_siteB_X5c`, `pherc0846b_koenders`, `pherc0846b_wsmv3_hand`.<!-- /NO_BLANK -->
 - `surface_snapped`, per zone: `yes` when the source says its surface was moved onto the written face (snapped)
   before the labels were drawn, with the tool in `surface_snap_method`; `no` when it says the surface is as traced;
-  else `not recorded`. <!-- SNAPPED -->No source of the 61 zones of this release says either: every zone is `not recorded`.<!-- /SNAPPED --> The library moves no surface; where
+  else `not recorded`. <!-- SNAPPED -->Of the 61 zones of this release, 1 says `no` (`pherc0846b_wsmv3_hand`); the others are `not recorded`.<!-- /SNAPPED --> The library moves no surface; where
   the written face lies from each surface is measured (`written_side`, `face_offset`, section « Sheet geometry »).
 
 ## Author's cautions
@@ -472,7 +472,7 @@ the fact behind each row's mode.
 <!-- MODES -->
 | Mode | What it holds | Rows | of which in the model maps |
 | :--- | :--- | ---: | ---: |
-| `sure_human` | drawn, read or approved by a person, with no caution from its author | 189,858 | 0 |
+| `sure_human` | drawn, read or approved by a person, with no caution from its author | 190,135 | 0 |
 | `sure_model` | a model's label that a person's labels of the same segment confirm | 15,937 | 15,937 |
 | `not_sure` | a model's label nobody checked, or a person's labels their author cautions against | 1,435,754 | 1,381,636 |
 | `junk` | a model's label that a person's labels of the same segment contradict | 1,054 | 1,054 |
@@ -562,7 +562,7 @@ lies about 1.5 voxels further toward the written side, but it does not decide on
 
 It is a measurement to look at, not a correction. The profile of every zone is drawn on the viewer. Per file,
 `ink_depth_on_written_side` says whether the measured depth lies on the written side, or within a voxel of the
-surface. <!-- DEPTHCHECK -->In this release, 154 files agree and 68 disagree (113 have no depth or no side).<!-- /DEPTHCHECK --> Where they disagree, the grey of the blank depends on where it sits
+surface. <!-- DEPTHCHECK -->In this release, 154 files agree and 68 disagree (114 have no depth or no side).<!-- /DEPTHCHECK --> Where they disagree, the grey of the blank depends on where it sits
 on the sheet more than the ink does: trust the written side, not the depth.
 
 ## Sheet geometry (`geometry/`)
@@ -668,7 +668,7 @@ the written face; behind the sheet: air or a neighbouring sheet behind it):
 | PHerc. 0814 | 156,535 | 47 % | 21 % | 28 % | 51 % | 52 % | 43 % |
 | PHerc. 0841 | 158,478 | 36 % | 14 % | 27 % | 58 % | 55 % | 40 % |
 | PHerc. 0846A | 65,993 | 4 % | 1 % | 78 % | 21 % | 8 % | 82 % |
-| PHerc. 0846B | 31,035 | 16 % | 4 % | 61 % | 34 % | 20 % | 73 % |
+| PHerc. 0846B | 47,251 | 13 % | 3 % | 66 % | 31 % | 19 % | 74 % |
 | PHerc. 1447 | 7,048 | 19 % | 12 % | 27 % | 61 % | 59 % | 31 % |
 | PHerc. 1667 | 2,470,396 | 100 % | 88 % | 1 % | 11 % | 37 % | 31 % |
 | PHerc. 1667, model maps | 889,569 | 64 % | 41 % | 10 % | 49 % | 38 % | 26 % |
@@ -708,8 +708,7 @@ be drawn. Limits:
 ## Letters (`letters/`)
 
 Every letter a published reading names on a canvas of the library, one row per sign, in
-`letters/<res>/<scroll>/<zone>/<canvas>.letters.parquet`: 163 letters on six scrolls (PHerc. 0211 13, 0306B 21,
-0343 11, 0358 11, 0846A 20, 0846B 87), 22 of the 24 Greek letters (no Ζ, Ξ yet), 106 allowed for the 3D Ink Prize.
+`letters/<res>/<scroll>/<zone>/<canvas>.letters.parquet`: <!-- LETTERS -->236 letters on six scrolls (PHerc. 0211 13, 0306B 21, 0343 11, 0358 11, 0846A 20, 0846B 160), 22 of the 24 Greek letters (no Ζ, Ξ yet), 199 allowed for the 3D Ink Prize.<!-- /LETTERS -->
 
 - `letter`: the reading kept first, as a Greek capital (accents removed, lunate and final sigma as Σ); one row is one
   letter: a source box that covers two letters is left out, and the zone's notes say so (box 8 of PHerc. 0358 X5c
@@ -742,13 +741,7 @@ four-model ensemble of Erwin Nieuwlaar's figure, recovered from its overlay; on 
 composite of four models, published on their sheet PRIZESHEET_11_16 and carried through 3D onto the labelled sheet
 PRIZESHEET_11_19.
 
-Every canvas in the viewer carries an ink map (258 of 258), a picture only (no label is read from it): 29 published by
-the label's author (10 on the 9 um scans, plus 19 official 2.40 um canonical maps of PHerc. Paris 4 and PHerc. 1667
-from the Vesuvius Challenge open-data bucket), 2 Vesuvius Challenge team ink maps on PHerc. 0172
-(`timesformer_scroll5_november19`, CC BY-NC 4.0, published on the same segments), and 227 preview readings rendered for
-the viewer and named as such above the picture and in its details: a Vesuvius Studio reading (`studio_softloss`,
-Priyank Aranke; weights and maps CC BY-NC 4.0) on 36 canvases, and a Reader V4 reading (`domenicor046/reader-v4`, MIT)
-on 191 canvases (7 hand-labelled canvases plus all 184 `studio_*` patches). A reader takes the CT planes in one order or
+<!-- INKMAPS -->Every canvas in the viewer carries an ink map (259 of 259), a picture only (no label is read from it): 31 published by the label's author (12 on the 9 um scans, plus 19 official 2.40 um canonical maps of PHerc. 1667 and PHerc. Paris 4 from the Vesuvius Challenge open-data bucket), 2 Vesuvius Challenge team ink maps on PHerc. 0172 (`timesformer_scroll5_november19`, CC BY-NC 4.0, published on the same segments), and 226 preview readings rendered for the viewer and named as such above the picture and in its details: a Vesuvius Studio reading (`studio_softloss`, Priyank Aranke; weights and maps CC BY-NC 4.0) on 36 canvases, and a Reader V4 reading (`domenicor046/reader-v4`, MIT) on 190 canvases (6 hand-labelled canvases plus all 184 `studio_*` patches).<!-- /INKMAPS --> A reader takes the CT planes in one order or
 the other; the order shown is the one where the annotated strokes stand out most from the blank beside them
 (`reading_source`, `reading_order` and `reading_contrast` in the canvas's `canvas.json` under `pictures/`).
 
