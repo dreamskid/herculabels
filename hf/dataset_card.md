@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.23.1** · latest change: [88f55cc](https://github.com/dreamskid/herculabels/commit/88f55cc) A redrawn canvas is the next version of its annotation; the documented downloads leave versions/ out<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.23.1** · latest change: [9bf0e23](https://github.com/dreamskid/herculabels/commit/9bf0e23) Version 2026.12.23.1: David de Meij's two full pages of PHerc. 0846B (606 rows, 140 letters): page 1 is the next version of his first canvas, page 2 a new annotation; TRACE v3B recorded; the counts of letters and ink maps are computed at each export<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. Labels on other scans of
 the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) sit on shelves of their own,
