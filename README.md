@@ -260,6 +260,19 @@ Strokes read from a skeleton of a 2D mask leave, where two junction pixels touch
 voxels of another ink row of the same file, so no ink is lost; the catalogue counts them per file
 (`junction_stubs_removed`), and the earlier rows stay in `versions/`.
 
+## The two settings of the prize scans (`8.64um/`, `9.36um/`)
+
+The prize scans come at two settings, each on its own shelf: 8.64 um at 116 keV and 9.36 um at 113 keV. A scroll lies
+in one of them. The hand labels each holds in this release (the model maps are counted apart):
+
+<!-- SCANS -->
+<!-- /SCANS -->
+
+- `query.load` reads both by default (`series="prize_9um"`). `series="prize_8.64um"` or `series="prize_9.36um"` reads
+  one alone; a scroll or zone of the other setting asked with it is an error that names its setting.
+- Points and lengths are in level-0 voxels of each scroll's own scan: the same count of voxels is 8 % longer in
+  micrometres on the 9.36 um scans than on the 8.64 um ones.
+
 ## Other scan series (`2.40um/`, `7.91um/`)
 
 Some papyri carry labels on scans that are not the 8.64 / 9.36 um prize scans. They sit on shelves of their own and

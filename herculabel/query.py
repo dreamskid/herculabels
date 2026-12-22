@@ -31,7 +31,8 @@ def files(root, cat: Optional[dict] = None, scroll: Optional[str] = None, zones:
     training (`held_out_by`) or that are the organisers' validation part (`team_split`). exclude_overlapping: drop files
     lying on the papyrus of these zones (a share of points within 4 voxels above `min_overlap_share`). series: the
     physical series read ("prize_9um", the 8.64 / 9.36 um scans, by default; "fine_2.4um", "low_kev_7.91um", a list,
-    or "all"); a scroll or zone asked that lies only in another series is a ValueError naming it."""
+    or "all"), or one scan setting of the prize series alone ("prize_8.64um", 116 keV; "prize_9.36um", 113 keV); a
+    scroll or zone asked that lies only in another series or setting is a ValueError naming it."""
     cat = cat or C.load(root)
     want = C.series_set(series)
     zones = set(zones) if zones is not None else None
@@ -39,12 +40,12 @@ def files(root, cat: Optional[dict] = None, scroll: Optional[str] = None, zones:
     if scroll or named:
         asked = [f for f in cat["files"] if (not scroll or C.zone(cat, f["zone"])["scroll"] == scroll)
                  and (not named or f["zone"] in named)]
-        other = sorted({C.file_series(cat, f) for f in asked} - want)
-        if asked and not any(C.file_series(cat, f) in want for f in asked):
+        other = sorted({C.file_label(cat, f, want) for f in asked if not C.file_in(cat, f, want)})
+        if asked and not any(C.file_in(cat, f, want) for f in asked):
             raise ValueError(f"{scroll or sorted(named)} lies in series {other}: pass series={other[0]!r} "
                              "(or series='all')")
         if other and named:                             # some asked zones in the series, others not: never drop silently
-            off = sorted({f["zone"] for f in asked if C.file_series(cat, f) not in want})
+            off = sorted({f["zone"] for f in asked if not C.file_in(cat, f, want)})
             raise ValueError(f"zones {off} lie in series {other}, the others in {sorted(want)}: ask them apart, or "
                              "pass series='all'")
     zmap = {z["id"]: z for z in cat["zones"]}
@@ -52,7 +53,7 @@ def files(root, cat: Optional[dict] = None, scroll: Optional[str] = None, zones:
     out = []
     for f in cat["files"]:
         z = zmap[f["zone"]]
-        if C.file_series(cat, f) not in want:
+        if not C.file_in(cat, f, want):
             continue
         if scroll and z["scroll"] != scroll:
             continue

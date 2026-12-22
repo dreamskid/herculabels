@@ -106,12 +106,51 @@ def file_series(cat: dict, f: dict) -> str:
         return zone_series(cat, zone(cat, f["zone"]))
 
 
+# The prize series holds two scan settings, told apart by voxel size and beam energy. Each has its own name, read
+# alone when asked; "prize_9um" stays their union and the default.
+PARTS = {"8.64um": "prize_8.64um", "9.36um": "prize_9.36um"}
+PARTS_SCAN = {"prize_8.64um": {"um": 8.64, "kev": 116}, "prize_9.36um": {"um": 9.36, "kev": 113}}
+PART_NAMES = tuple(PARTS_SCAN)
+
+
+def part_of_um(um: float):
+    """The scan setting of the prize series a voxel size belongs to (8.64 um at 116 keV, 9.36 um at 113 keV); None
+    for a scan of another series."""
+    if 8.5 < um < 9.0:
+        return "prize_8.64um"
+    if 9.0 <= um < 9.5:
+        return "prize_9.36um"
+    return None
+
+
+def file_part(cat: dict, f: dict):
+    """A catalogue file's scan setting within the prize series: from its shelf folder, or from its scroll's scan
+    where the path has none; None outside the prize series."""
+    for part in f["path"].split("/"):
+        if part in SERIES:
+            return PARTS.get(part)
+    return part_of_um(zone_scan(cat, zone(cat, f["zone"]))["um"])
+
+
+def file_in(cat: dict, f: dict, want: set) -> bool:
+    """Whether a catalogue file is of the series or scan settings asked (`want`: the set `series_set` returns)."""
+    return file_series(cat, f) in want or file_part(cat, f) in want
+
+
+def file_label(cat: dict, f: dict, want: set) -> str:
+    """The name a message gives a file's series: its scan setting when the caller asked by setting, else its series."""
+    part = file_part(cat, f)
+    return part if part and want & set(PART_NAMES) else file_series(cat, f)
+
+
 def series_set(series) -> set:
-    """A series name, a list of them, or "all" -> the set of names; ValueError for an unknown one."""
+    """A series name, a scan setting of the prize series ("prize_8.64um", "prize_9.36um"), a list of them, or "all"
+    -> the set of names; ValueError for an unknown one."""
     names = set(SERIES_NAMES) if series == "all" else ({series} if isinstance(series, str) else set(series))
-    bad = names - set(SERIES_NAMES)
+    bad = names - set(SERIES_NAMES) - set(PART_NAMES)
     if bad:
-        raise ValueError(f"unknown series {sorted(bad)}; one of {SERIES_NAMES} or 'all'")
+        raise ValueError(f"unknown series {sorted(bad)}; one of {SERIES_NAMES}, a scan setting of the prize series "
+                         f"{PART_NAMES}, or 'all'")
     return names
 
 

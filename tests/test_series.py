@@ -37,6 +37,73 @@ def add_fine(root: Path):
     V.save(root, vs)
 
 
+def add_other_prize_scan(root: Path):
+    """A scroll of the other scan setting of the prize series: 8.64 um, 116 keV (the root's own are 9.36 um, 113 keV)."""
+    cat = json.loads((root / "catalogue.json").read_text())
+    cat["volumes"]["PHercE"] = {"volume": "444", "um": 8.64, "kev": 116, "z_size": None, "gp": False}
+    cat["zones"].append({"id": "ze", "scroll": "PHercE", "categories": ["hand_strokes"], "reserved_model": "no",
+                         "reserved_model_basis": "documented"})
+    rel = "3d/8.64um/PHercE/ze/cv-e.parquet"
+    row = polyline_row(np.array([[40.0, 40.0], [40.0, 48.0]]), "e1", zone="ze", canvas="cv-e")
+    row.update(scroll="PHercE", volume="444")
+    (root / rel).parent.mkdir(parents=True, exist_ok=True)
+    pq.write_table(R.from_rows(cat, [row]), root / rel)
+    cat["files"].append({"path": rel, "zone": "ze", "rows": 1})
+    (root / "catalogue.json").write_text(json.dumps(cat))
+    V.save(root, V.initial(root, date="2026-12-21", by="library", commit="abc1234", geometry_version=None))
+
+
+class PrizeScansApart(unittest.TestCase):
+    """The prize series holds two scan settings, 8.64 um at 116 keV and 9.36 um at 113 keV: a load reads both by
+    default, as it always did, and either one alone when its name is given."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.root = build_root(self.tmp)
+        add_fine(self.root)
+        add_other_prize_scan(self.root)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def scrolls(self, **kw):
+        return set(Q.load(self.root, **kw).column("scroll").to_pylist())
+
+    def test_the_default_still_reads_both(self):
+        self.assertEqual(self.scrolls(), {"PHercB", "PHercE"})
+        self.assertEqual(self.scrolls(series="prize_9um"), {"PHercB", "PHercE"})
+        self.assertEqual(C.series_of("3d/8.64um/PHercE/ze/cv-e.parquet"), "prize_9um")
+
+    def test_one_scan_setting_alone(self):
+        self.assertEqual(self.scrolls(series="prize_8.64um"), {"PHercE"})
+        self.assertEqual(self.scrolls(series="prize_9.36um"), {"PHercB"})
+        self.assertEqual(self.scrolls(series=["prize_8.64um", "fine_2.4um"]), {"PHercE", "PHercF"})
+        self.assertEqual(self.scrolls(series="all"), {"PHercB", "PHercE", "PHercF"})
+
+    def test_a_file_names_its_scan_setting(self):
+        cat = C.load(self.root)
+        got = {f["path"].split("/")[2]: C.file_part(cat, f) for f in cat["files"]}
+        self.assertEqual((got["PHercE"], got["PHercB"], got["PHercF"]), ("prize_8.64um", "prize_9.36um", None))
+        self.assertEqual(C.part_of_um(8.64), "prize_8.64um")
+        self.assertEqual(C.part_of_um(9.366), "prize_9.36um")
+        self.assertIsNone(C.part_of_um(2.4))
+        self.assertEqual(C.PARTS_SCAN, {"prize_8.64um": {"um": 8.64, "kev": 116}, "prize_9.36um": {"um": 9.36, "kev": 113}})
+
+    def test_a_scroll_of_the_other_setting_is_an_error_naming_it(self):
+        with self.assertRaises(ValueError) as e:
+            Q.load(self.root, scroll="PHercE", series="prize_9.36um")
+        self.assertIn("prize_8.64um", str(e.exception))
+        with self.assertRaises(ValueError) as e:                 # two zones, one in each setting: never dropped silently
+            Q.load(self.root, zones=["ze", next(z for z in C.load(self.root)["zones"] if z["scroll"] == "PHercB")["id"]],
+                   series="prize_8.64um")
+        self.assertIn("prize_9.36um", str(e.exception))
+
+    def test_an_unknown_name_lists_the_settings_too(self):
+        with self.assertRaises(ValueError) as e:
+            Q.load(self.root, series="prize_8um")
+        self.assertIn("prize_8.64um", str(e.exception))
+
+
 class Series(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())

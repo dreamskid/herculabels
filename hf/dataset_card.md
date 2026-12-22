@@ -18,6 +18,8 @@ size_categories:
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. Labels on other scans of
 the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) sit on shelves of their own,
 `3d/2.40um/` and `3d/7.91um/`, read only when their series is named (`query.load(root, series="fine_2.4um")`).
+The prize scans come at two settings, 8.64 µm at 116 keV (`3d/8.64um/`) and 9.36 µm at 113 keV (`3d/9.36um/`): both are
+read by default, and one alone with `series="prize_8.64um"` or `series="prize_9.36um"`.
 
 - `3d/<series>/<scroll>/<zone>/<canvas>.parquet`: one row per polyline, in level-0 voxels of the native scan. The
   columns are those of the stos labels plus `volume`, `normals_zyx`, `canvas`, `category`, `zone`, `prize_3d`,
