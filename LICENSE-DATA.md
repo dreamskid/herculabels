@@ -1,6 +1,7 @@
 # Data licence
 
-The label data of HercuLabels (the `3d/` and `2d/` shelves, the catalogue and the pictures, on the Hugging Face dataset)
+The label data of HercuLabels (every file of the Hugging Face dataset: the `3d/`, `2d/` and `letters/` shelves and their
+sidecars, the catalogue, the pictures and the atlas)
 are licensed under the Creative Commons Attribution-NonCommercial 4.0 International licence (CC BY-NC 4.0):
 https://creativecommons.org/licenses/by-nc/4.0/
 

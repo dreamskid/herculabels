@@ -12,13 +12,13 @@
   (`prize_3d_reason`).
 - Scan series: `query.load` reads the 8.64 / 9.36 um prize scans (`series="prize_9um"`, the default); one of their
   two settings alone is `series="prize_8.64um"` (116 keV) or `series="prize_9.36um"` (113 keV). Labels on
-  other scans sit on their own shelves: `series="fine_2.4um"` (`3d/2.40um/`: PHercParis4, PHerc1667) and
-  `series="low_kev_7.91um"` (`3d/7.91um/`: PHerc0172); `series="all"` takes everything. Never mix series in one
+  other scans sit on their own shelves: `series="fine_2.4um"` (`3d/2.40um/`: PHerc. Paris 4, PHerc. 1667) and
+  `series="low_kev_7.91um"` (`3d/7.91um/`: PHerc. 0172); `series="all"` takes everything. Never mix series in one
   training without rescaling: lengths are in level-0 voxels of each scan (`query.rescale(rows, 2)` gives the 2.40 um
   rows in level-2 voxels, 9.6 um). The catalogue's `volumes` gives `um`, `kev` and `ct_thresholds` per scan.
 - 3D: `points_zyx` and `normals_zyx` in level-0 voxels of the scan named by `volume`; train with stos through
   `herculabel.query.to_stos(rows, path)`.
-- 2D: `2d/<res>/<scroll>/<zone>/<canvas>/` holds `ink.png`, `vouched.png` (1-bit, as the source stores them) and
+- 2D: `2d/<shelf>/<scroll>/<zone>/<canvas>/` holds `ink.png`, `vouched.png` (1-bit, as the source stores them) and
   `surface/` (tifxyz).
 - Written face (where to put the ink in depth): `face_offset` per point in `geometry/<path>.geometry.parquet`, in
   voxels along `normals_zyx`, read once per stroke; `face_basis` 1 measured, 0 the trace (face_offset 0). Join it to
@@ -57,6 +57,10 @@
   without a surface carry normals measured on the CT and turned into the roll: `normals_source`). `written_side` is
   the sign that turns `normals_zyx` toward the written face; the surface-to-face distance is `face_offset`
   (`geometry/`).
+- Normals beside a damaged mesh cell (a missing vertex, a fold of the mesh onto itself): in a person's file they are
+  recomputed from the cell's sound corners, every row and point kept; a model-map row that held one, or a point
+  where the map makes no prediction (score 0), is not in the file. The note of each version in `versions.json` gives
+  the counts (README, « Where the mesh is damaged »).
 - Model maps: zones `team_2um_map_<scroll>` (kind `team_model_map`, category `model_labels`) are a model's ink map
   turned into rows by a program; no person drew or approved them (a person's labels judge the rows of the segments
   that person also labelled: trust modes, below). Never loaded by default: `include_model_maps=True`, the zone
@@ -64,6 +68,9 @@
   `scores/<rows path>.scores.parquet`, joined by `herculabel.query.with_scores(root, rows)`. Ink is >= 128, blank is
   <= 50 and 0.15 mm from ink, 51-127 is unlabelled. Do not mix them with hand labels without saying so.
   In `catalogue.json` their files are under `model_map_files`, not `files` (`herculabel.catalogue.load` joins both).
+  A zone's shelf gives its series (`3d/2.40um/`: `series="fine_2.4um"`; the prize shelves need none).
+  `reserved_model` is `no` for every model map; `reserved_model_basis` is `documented` only for the scrolls the
+  organisers were asked about, `inferred` for the others (`documented_only=True` leaves those out).
   Two files of a zone can lie on one sheet (the same ink twice): per file, `same_sheet` in the catalogue lists the
   other files it lies on and the share of its points that do. `one_per_place` never removes rows of one zone.
 - Trust modes: `query.with_mode(root, rows)` appends `mode` (`sure_human`: drawn, read or approved by a person, the
