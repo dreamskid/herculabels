@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.23.5** · latest change: [2a2f69d](https://github.com/dreamskid/herculabels/commit/2a2f69d) Viewer 2026.12.23.4<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.23.5** · latest change: [1965345](https://github.com/dreamskid/herculabels/commit/1965345) Version 2026.12.23.5: the 8.64 um and the 9.36 um prize scans named and counted apart everywhere<!-- /RELEASE -->
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans. Labels that exist
 only on another scan (PHerc. Paris 4 and PHerc. 1667 at 2.40 µm, PHerc. 0172 at 7.91 µm) sit on shelves of their own,
