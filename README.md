@@ -334,14 +334,11 @@ person drew or checked them.
   256-pixel tiles); nothing is filtered out. On the six PHerc. 1667 segments that also carry the organisers' labels,
   the map's ink against theirs inside the labelled area: precision 0.79, recall 0.73 (pixels of the 2.399 um canvas).
 - **Judged by a person's labels.** On the segments that also carry the organisers' fine-scan labels, every row of
-  the map is put against those labels in the scan's voxels (rule under « Trust modes »). PHerc. 1667, six segments:
-  of 653,853 rows, 15,276 are confirmed (`sure_model`: 1,283 ink, 13,993 blank) and 988 contradicted (`junk`: 862
-  ink, 126 blank). PHerc. 0139, three segments (`20250108000005`, `20260112000000`, `20260126000000`): of 744,774
-  rows, 661 are confirmed (124 ink, 537 blank) and 66 contradicted (60 ink, 6 blank). The other rows lie where the
-  person labelled nothing, or in the band around a stroke, and stay `not_sure`. The map's score separates the two
-  only in part. Of the judged ink strokes of PHerc. 1667, 74 % of the length is confirmed at the map's cut of 128,
-  82 % at 224 (92 % of the confirmed length kept) and 91 % at 240 (39 % kept); of those of PHerc. 0139, 80 % at
-  128, 93 % at 224 (88 % kept) and all of it at 240, where 6 % is kept.
+  the map is put against those labels in the scan's voxels (rule under « Trust modes »): a confirmed row reads as
+  `sure_model`, a contradicted one as `junk`. <!-- JUDGED -->PHerc. 0139, 3 segments (`20250108000005`, `20260112000000`, `20260126000000`): of 744,774 rows, 661 are confirmed (124 ink, 537 blank) and 66 contradicted (60 ink, 6 blank). PHerc. 1667, 6 segments (`20240304141531`, `20240304144031`, `20240304161941`, `20251208130119`, `20251212185248`, `20251223230000`): of 653,853 rows, 15,276 are confirmed (1,283 ink, 13,993 blank) and 988 contradicted (862 ink, 126 blank).<!-- /JUDGED -->
+  The other rows lie where the person labelled nothing, or in the band around a stroke, and stay `not_sure`. The
+  map's score separates the two only in part.
+  <!-- CUTS -->Of the judged ink strokes of PHerc. 0139, 80 % of the length is confirmed at the map's cut of 128, 93 % at 224 (88 % of the confirmed length kept) and 100 % at 240 (6 % kept). Of those of PHerc. 1667, 74 % of the length is confirmed at the map's cut of 128, 82 % at 224 (92 % of the confirmed length kept) and 91 % at 240 (39 % kept).<!-- /CUTS -->
 - **Placement.** PHerc. 1667: lifted on each segment's own mesh on the 2.399 um scan and kept in that scan's level-0
   voxels (shelf `3d/2.40um/`, `series="fine_2.4um"`). PHerc. 0139: lifted on each segment's own mesh on the
   2.399 um scan and carried to the 9.362 um prize scan by the team's registration
