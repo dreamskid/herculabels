@@ -1,6 +1,6 @@
 # HercuLabels
 
-**Version 2026.12.23.1.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
+**Version 2026.12.23.2.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
 
 The published Herculaneum ink annotations, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. The sets not converted yet are listed below with their links.
 
@@ -266,6 +266,10 @@ The prize scans come at two settings, each on its own shelf: 8.64 um at 116 keV 
 in one of them. The hand labels each holds in this release (the model maps are counted apart):
 
 <!-- SCANS -->
+| Shelf | `query.load(series=...)` | Scan | Scrolls | Files | Rows | Ink rows | Blank rows | Allowed for the 3D prize | Letters |
+| :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `3d/8.64um/` | `prize_8.64um` | 8.64 um, 116 keV | PHerc. 0009B, 0306B, 0343, 1447 | 67 | 41,932 | 2,746 | 39,186 | 22,717 | 32 |
+| `3d/9.36um/` | `prize_9.36um` | 9.36 um, 113 keV | PHerc. 0139, 0211, 0358, 0500P2, 0814, 0841, 0846A, 0846B | 189 | 134,042 | 11,806 | 122,236 | 103,596 | 204 |
 <!-- /SCANS -->
 
 - `query.load` reads both by default (`series="prize_9um"`). `series="prize_8.64um"` or `series="prize_9.36um"` reads
