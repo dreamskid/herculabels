@@ -72,7 +72,7 @@ def prize_guard_z(cat: dict, scroll: str, margin: Optional[int] = None) -> Optio
 
 
 # physical series: the scans of one beam energy and voxel size live on their own shelf folder; a model trained on one
-# series is not silently fed another (query.load reads the 9 um prize scans unless a series is named)
+# series is not silently fed another (query.load reads the two prize settings, 8.64 um and 9.36 um, unless a series is named)
 SERIES = {"8.64um": "prize_9um", "9.36um": "prize_9um", "2.40um": "fine_2.4um", "7.91um": "low_kev_7.91um"}
 SERIES_NAMES = ("prize_9um", "fine_2.4um", "low_kev_7.91um")
 DEFAULT_SERIES = "prize_9um"
@@ -88,7 +88,7 @@ def series_of(path: str) -> str:
 
 
 def series_of_um(um: float) -> str:
-    """The series of a scan by its voxel size: 2.40 um (78 keV), 7.91 um (53 keV), 8.64 / 9.36 um (the prize scans)."""
+    """The series of a scan by its voxel size: 2.40 um (78 keV), 7.91 um (53 keV), 8.64 um and 9.36 um (the two settings of the prize scans)."""
     if 2.3 < um < 2.5:
         return "fine_2.4um"
     if 7.8 < um < 8.0:

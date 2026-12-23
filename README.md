@@ -1,8 +1,8 @@
 # HercuLabels
 
-**Version 2026.12.23.4.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
+**Version 2026.12.23.5.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
 
-The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 / 9.36 µm prize scans; labels that exist only on a 2.40 µm or a 7.91 µm scan sit on shelves of their own. The sets not converted yet are listed below with their links.
+The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans; labels that exist only on a 2.40 µm or a 7.91 µm scan sit on shelves of their own. The sets not converted yet are listed below with their links.
 
 The annotations come from the First Letters winners, the organisers' label sets, the Studio training data and
 community releases. Each one is copied, not linked, and brought into the level-0 voxel frame of its native scan: on
@@ -199,7 +199,7 @@ Scan 20260411134726, 2.40 µm, 78 keV; 9 canvases, 35,402 rows, 35,402 allowed f
 | `organisers_2um_phercparis4` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_labels | 8 | 33,566 | 33,566 | inferred |  | CC BY-NC 4.0 |
 | `stos_2um_phercparis4` | Vesuvius Challenge team (stos labels) | fine_scan_labels | 1 | 1,836 | 1,836 | documented |  | MIT |
 
-**Prize scans (8.64 / 9.36 um): 256 canvases, 175,974 rows, 126,313 allowed for the 3D prize. Other scans (2.40 / 7.91 um, separate shelves): 23 canvases, 68,279 rows. Model maps (loaded only when asked): 151 segments, 1,735,748 rows.**
+**8.64 um prize scans: 67 canvases, 41,932 rows, 22,717 allowed for the 3D prize. 9.36 um prize scans: 189 canvases, 134,042 rows, 103,596 allowed for the 3D prize. 2.40 um scans (separate shelf): 21 canvases, 62,890 rows. 7.91 um scan (separate shelf): 2 canvases, 5,389 rows. Model maps (loaded only when asked): 151 segments, 1,735,748 rows.**
 <!-- /ZONES -->
 
 Published annotations not converted yet, with links:
@@ -225,7 +225,7 @@ Published annotations not converted yet, with links:
 - Studio thin-stroke training data (thin15, w96) and approved expansions of 0814 / 0841 / 0009B: https://huggingface.co/datasets/paranke/vesuvius-814-841-9b-studio-thin15-w96-training-data (other (see card)); 99 GB; overlap with the Studio set not measured yet
 - Legibility judgements of about 1 cm windows of ink maps (PHerc0139, 0814, 1667, 0172, Paris 4): https://huggingface.co/datasets/LimeGS/herculaneum-legibility-proxy-labels-v5 (CC BY-NC 4.0); judgements of windows, not strokes
 - Reader v2 teacher maps (model output, no depth): https://huggingface.co/datasets/domenicor046/reader-v2-labels (MIT); model maps, not annotations
-- Grand Prize 2023 label images (Scroll 1, 7.91 um): https://github.com/ScrollPrize/villa (deprecated/ink-detection/all_labels) (MIT); outside the 8.64 / 9.36 um scans
+- Grand Prize 2023 label images (Scroll 1, 7.91 um): https://github.com/ScrollPrize/villa (deprecated/ink-detection/all_labels) (MIT); outside the 8.64 um and 9.36 um scans
 - Parts of the organisers' label set 20260918 that hold no published labels: `organisers_fine_pherc0009b`, `organisers_fine_pherc0009b_validation`, `organisers_fine_pherc0139_heldout`, `organisers_fine_pherc0500p2`, `organisers_fine_pherc0500p2_heldout`, `organisers_fine_pherc0814_heldout`, `organisers_fine_pherc0841`, `organisers_fine_pherc0841_heldout`
 <!-- /NOT_BUILT -->
 
@@ -274,7 +274,7 @@ in one of them. The labels each holds in this release (the model maps are counte
 
 ## Other scan series (`2.40um/`, `7.91um/`)
 
-Some papyri carry labels on scans that are not the 8.64 / 9.36 um prize scans. They sit on shelves of their own and
+Some papyri carry labels on scans that are not the prize scans (8.64 um and 9.36 um). They sit on shelves of their own and
 are never mixed with the prize scans:
 
 | Shelf | Series (`query.load(series=...)`) | Scans | What is there |
@@ -414,8 +414,8 @@ Categories that hold rows in this release, with their labels (generated from the
 | `read_letters` | a reader's ink map kept only inside letters a person read and marked (traces or letter boxes) | 104 | ink 104 |
 | `raw_winner_map` | the winners' ink map over their whole surface, no reading applied | 1,127 | ink 1,127 |
 | `model_labels` | ink and blank placed in 3D by a program from a model's ink map, with no person drawing or approving them | 1,748,044 | no_ink 1,509,051, ink 238,993 |
-| `fine_scan_transfer` | labels drawn on a 2.2-2.4 um scan, carried to the 8.64 / 9.36 um scan of the same papyrus through the team's reviewed registration | 7,296 | no_ink 5,914, ink 1,382 |
-| `fine_scan_labels` | labels drawn on a 2.4 um scan, kept in that scan's level-0 voxels (no registration to another scan); on the separate 2.40um shelf, never mixed with the 9 um prize scans | 62,890 | no_ink 48,565, ink 7,660, verso 4,945, verso_fibre 1,534, air 186 |
+| `fine_scan_transfer` | labels drawn on a 2.2-2.4 um scan, carried to the prize scan of the same papyrus (8.64 um or 9.36 um) through the team's reviewed registration | 7,296 | no_ink 5,914, ink 1,382 |
+| `fine_scan_labels` | labels drawn on a 2.4 um scan, kept in that scan's level-0 voxels (no registration to another scan); on the separate 2.40um shelf, never mixed with the prize scans (8.64 um, 9.36 um) | 62,890 | no_ink 48,565, ink 7,660, verso 4,945, verso_fibre 1,534, air 186 |
 <!-- /CATEGORIES -->
 
 The catalogue defines further categories (`categories` in `catalogue.json`) that hold no rows in this release.
@@ -745,7 +745,7 @@ be drawn. Limits:
 - the rules that set aside ambiguous points remove packed contacts more often than air, so the packed share is a
   lower bound;
 - the air and papyrus levels are set per scan from its grey levels along the labels' normals (catalogue `volumes`,
-  `ct_thresholds`): grey 70 and 90 on the 8.64 / 9.36 um prize scans and on PHerc. 0172, 60 and 80 on the two
+  `ct_thresholds`): grey 70 and 90 on the 8.64 um and 9.36 um prize scans and on PHerc. 0172, 60 and 80 on the two
   2.40 um scans;
 - a 2D canvas whose file has no written side has no written-frame raster.
 
@@ -804,7 +804,7 @@ four-model ensemble of Erwin Nieuwlaar's figure, recovered from its overlay; on 
 composite of four models, published on their sheet PRIZESHEET_11_16 and carried through 3D onto the labelled sheet
 PRIZESHEET_11_19.
 
-<!-- INKMAPS -->Every canvas in the viewer carries an ink map (259 of 259), a picture only (no label is read from it): 31 published by the label's author (12 on the 9 um scans, plus 19 official 2.40 um canonical maps of PHerc. 1667 and PHerc. Paris 4 from the Vesuvius Challenge open-data bucket), 2 Vesuvius Challenge team ink maps on PHerc. 0172 (`timesformer_scroll5_november19`, CC BY-NC 4.0, published on the same segments), and 226 preview readings rendered for the viewer and named as such above the picture and in its details: a Vesuvius Studio reading (`studio_softloss`, Priyank Aranke; weights and maps CC BY-NC 4.0) on 36 canvases, and a Reader V4 reading (`domenicor046/reader-v4`, MIT) on 190 canvases (6 hand-labelled canvases plus all 184 `studio_*` patches).<!-- /INKMAPS --> A reader takes the CT planes in one order or
+<!-- INKMAPS -->Every canvas in the viewer carries an ink map (259 of 259), a picture only (no label is read from it): 31 published by the label's author (6 on the 8.64 um scans and 6 on the 9.36 um scans, plus 19 official 2.40 um canonical maps of PHerc. 1667 and PHerc. Paris 4 from the Vesuvius Challenge open-data bucket), 2 Vesuvius Challenge team ink maps on PHerc. 0172 (`timesformer_scroll5_november19`, CC BY-NC 4.0, published on the same segments), and 226 preview readings rendered for the viewer and named as such above the picture and in its details: a Vesuvius Studio reading (`studio_softloss`, Priyank Aranke; weights and maps CC BY-NC 4.0) on 36 canvases, and a Reader V4 reading (`domenicor046/reader-v4`, MIT) on 190 canvases (6 hand-labelled canvases plus all 184 `studio_*` patches).<!-- /INKMAPS --> A reader takes the CT planes in one order or
 the other; the order shown is the one where the annotated strokes stand out most from the blank beside them
 (`reading_source`, `reading_order` and `reading_contrast` in the canvas's `canvas.json` under `pictures/`).
 

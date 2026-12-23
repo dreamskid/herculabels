@@ -1,5 +1,5 @@
 # HercuLabels
-> The published Herculaneum ink annotations, on the 8.64 / 9.36 um prize scans (plus separate shelves for the 2.40 um and 7.91 um scans), in 3D (stos rows with normals, provenance and a 3D-prize flag) and 2D (canvas masks and surfaces); the team's ink maps as rows, loaded only when asked.
+> The published Herculaneum ink annotations, on the 8.64 um and 9.36 um prize scans (plus separate shelves for the 2.40 um and 7.91 um scans), in 3D (stos rows with normals, provenance and a 3D-prize flag) and 2D (canvas masks and surfaces); the team's ink maps as rows, loaded only when asked.
 
 - [README](https://github.com/dreamskid/herculabels/blob/main/README.md): format, categories, prize rule, use
 - [catalogue.json](https://github.com/dreamskid/herculabels/blob/main/herculabel/catalogue.json): zones, scans, files, checksums, overlaps

@@ -1,4 +1,4 @@
-"""Tests of the physical series: the 9 um prize scans load by default; the 2.40 um / 78 keV and 7.91 um / 53 keV shelves
+"""Tests of the physical series: the prize scans (8.64 um and 9.36 um) load by default; the 2.40 um / 78 keV and 7.91 um / 53 keV shelves
 load only when asked, and a scroll of another series asked without its series is an explicit error."""
 import json
 import shutil
@@ -207,7 +207,7 @@ if __name__ == "__main__":
 
 class ZoneScan(unittest.TestCase):
     """A zone may name its own scan (`volume`, among the scroll's catalogued scans) and its `series`: a scroll can then
-    sit on two shelves (a 9 um prize scan and a 2.40 um scan) without one row passing for the other."""
+    sit on two shelves (a prize scan and a 2.40 um scan) without one row passing for the other."""
 
     def cat(self):
         return {"volumes": {"PHercX": {"volume": "111", "um": 8.64, "kev": 116},
@@ -270,7 +270,7 @@ class RescaleLengths(unittest.TestCase):
 
 
 class OnePerPlaceVoxels(unittest.TestCase):
-    """one_per_place's distances are voxels of the 9 um prize scans: on a 2.40 um scan the same papyrus spans about 3.75
+    """one_per_place's distances are voxels of the prize scans: on a 2.40 um scan the same papyrus spans about 3.75
     times as many voxels."""
 
     def test_distances_follow_the_voxel_size(self):

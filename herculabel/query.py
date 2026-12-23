@@ -30,7 +30,7 @@ def files(root, cat: Optional[dict] = None, scroll: Optional[str] = None, zones:
     names them. exclude_held_out: drop zones someone holds out of their
     training (`held_out_by`) or that are the organisers' validation part (`team_split`). exclude_overlapping: drop files
     lying on the papyrus of these zones (a share of points within 4 voxels above `min_overlap_share`). series: the
-    physical series read ("prize_9um", the 8.64 / 9.36 um scans, by default; "fine_2.4um", "low_kev_7.91um", a list,
+    physical series read ("prize_9um", the 8.64 um and 9.36 um scans together, by default; "fine_2.4um", "low_kev_7.91um", a list,
     or "all"), or one scan setting of the prize series alone ("prize_8.64um", 116 keV; "prize_9.36um", 113 keV); a
     scroll or zone asked that lies only in another series or setting is a ValueError naming it."""
     cat = cat or C.load(root)
@@ -331,15 +331,15 @@ def versions_read(table: pa.Table) -> Dict[str, int]:
 
 
 # Default preference where several sources annotate the same papyrus: ink drawn on a fine scan, where the letters are
-# legible, first; then what a person drew or read on the 9 um scan; what a program placed last. `prefer` overrides it.
+# legible, first; then what a person drew or read on the prize scan; what a program placed last. `prefer` overrides it.
 CATEGORY_ORDER = ("fine_scan_transfer", "fine_scan_labels", "hand_strokes", "read_letters", "model_assisted_strokes", "raw_winner_map",
                   "model_labels")
 
 
 def voxel_factor(table: pa.Table, scroll: str, cat: Optional[dict], zone: Optional[str] = None) -> float:
-    """How many of the table's voxels make one voxel of the 9 um prize scans, for `zone` on `scroll`: 9 / um on a scan
-    of another series (about 3.75 on the 2.40 um scans), 1 on the prize scans, divided by 2**level when the table was
-    rescaled. The zone's own scan counts (C.zone_scan: a zone may lie in another catalogued scan of its scroll)."""
+    """How many of the table's voxels make one voxel of the prize scans, for `zone` on `scroll`: 1 on the prize scans
+    (each counts in its own voxels, 8.64 um or 9.36 um), 9 / um on a scan of another series (about 3.75 on the 2.40 um
+    scans), divided by 2**level when the table was rescaled. The zone's own scan counts (C.zone_scan: a zone may lie in another catalogued scan of its scroll)."""
     cat = C.load() if cat is None else cat
     z = next((x for x in cat.get("zones", []) if x.get("id") == zone), None) if zone else None
     try:
@@ -359,7 +359,8 @@ def one_per_place(table: pa.Table, prefer: Optional[Iterable[str]] = None, near_
     `across_vx` voxels along the normal (sheets lie 5 to 6 voxels apart, so the next sheet is another place) and within
     `near_vx` voxels along the sheet (a source whose lines lie up to about 2 near_vx apart still holds the papyrus
     between them). A point without a normal on either side is near within `across_vx` in every direction. Rows of the
-    same source never remove each other. `near_vx` and `across_vx` are voxels of the 9 um prize scans: on a scan of
+    same source never remove each other. `near_vx` and `across_vx` are voxels of the prize scans (each in its own
+    voxels, 8.64 um or 9.36 um): on a scan of
     another series, or a rescaled table, they are turned into the table's voxels (voxel_factor; `cat` gives the scans'
     voxel sizes, the package's catalogue by default). Needs scipy."""
     import numpy as np

@@ -1,5 +1,5 @@
 {
- "title": "Herculaneum ink labels at 9 um",
+ "title": "Herculaneum ink labels on the 8.64 um and 9.36 um prize scans; the 2.40 um and 7.91 um scans on shelves of their own",
  "format": "records.SCHEMA (stos label rows + library columns)",
  "schema": [
   {
@@ -114,7 +114,7 @@
     "verso_fibre",
     "air"
    ],
-   "what": "labels drawn on a 2.2-2.4 um scan, carried to the 8.64 / 9.36 um scan of the same papyrus through the team's reviewed registration"
+   "what": "labels drawn on a 2.2-2.4 um scan, carried to the prize scan of the same papyrus (8.64 um or 9.36 um) through the team's reviewed registration"
   },
   "surface": {
    "labels": [],
@@ -128,7 +128,7 @@
     "verso_fibre",
     "air"
    ],
-   "what": "labels drawn on a 2.4 um scan, kept in that scan's level-0 voxels (no registration to another scan); on the separate 2.40um shelf, never mixed with the 9 um prize scans"
+   "what": "labels drawn on a 2.4 um scan, kept in that scan's level-0 voxels (no registration to another scan); on the separate 2.40um shelf, never mixed with the prize scans (8.64 um, 9.36 um)"
   }
  },
  "volumes": {
@@ -1450,7 +1450,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0139/transforms/20260102150214-to-20250728140407-r2/"
    ],
    "status": "built",
-   "note": "seed and grown scribbles of the 2.4 um set carried to the 9 um scan",
+   "note": "seed and grown scribbles of the 2.4 um set carried to the 9.362 um scan",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1490,7 +1490,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0814/transforms/20260309142202-to-20250804134230-r2/"
    ],
    "status": "built",
-   "note": "seed and grown scribbles of the 2.4 um set carried to the 9 um scan",
+   "note": "seed and grown scribbles of the 2.4 um set carried to the 9.362 um scan",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1530,7 +1530,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0009B/transforms/20250521125136-to-20250820154339-r2/"
    ],
    "status": "built",
-   "note": "seed and grown scribbles of the 2.4 um set carried to the 9 um scan; every scribble lies on segment 20250919125754 (all points within 20 voxels of its 8.64 um mesh)",
+   "note": "seed and grown scribbles of the 2.4 um set carried to the 8.64 um scan; every scribble lies on segment 20250919125754 (all points within 20 voxels of its 8.64 um mesh)",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1570,7 +1570,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0500P2/transforms/20250526151718-to-20250820143440-r2/"
    ],
    "status": "built",
-   "note": "seed and grown scribbles of the 2.4 um set carried to the 9 um scan",
+   "note": "seed and grown scribbles of the 2.4 um set carried to the 9.362 um scan",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1609,7 +1609,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0139/segments/"
    ],
    "status": "built",
-   "note": "the organisers' 2D labels drawn on the fine scan, carried to 9 um",
+   "note": "the organisers' 2D labels drawn on the fine scan, carried to the 9.362 um scan",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1639,7 +1639,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0139/segments/"
    ],
    "status": "built",
-   "note": "the pixels the organisers' label files mark for validation, carried to 9 um",
+   "note": "the pixels the organisers' label files mark for validation, carried to the 9.362 um scan",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1669,7 +1669,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0139/segments/"
    ],
    "status": "empty: no labels of this part were published",
-   "note": "the organisers' labels of a segment the public readers hold out, carried to 9 um",
+   "note": "the organisers' labels of a segment the public readers hold out, carried to the 9.362 um scan",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1699,7 +1699,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0009B/segments/"
    ],
    "status": "empty: no labels of this part were published",
-   "note": "the organisers' 2D labels drawn on the fine scan, carried to 9 um; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
+   "note": "the organisers' 2D labels drawn on the fine scan, carried to the 8.64 um scan; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1729,7 +1729,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0009B/segments/"
    ],
    "status": "empty: no labels of this part were published",
-   "note": "the pixels the organisers' label files mark for validation, carried to 9 um; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
+   "note": "the pixels the organisers' label files mark for validation, carried to the 8.64 um scan; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1759,7 +1759,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0009B/segments/"
    ],
    "status": "built",
-   "note": "the organisers' labels of a segment the public readers hold out, carried to 9 um; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
+   "note": "the organisers' labels of a segment the public readers hold out, carried to the 8.64 um scan; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1789,7 +1789,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0500P2/segments/"
    ],
    "status": "empty: no labels of this part were published",
-   "note": "the organisers' 2D labels drawn on the fine scan, carried to 9 um; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
+   "note": "the organisers' 2D labels drawn on the fine scan, carried to the 9.362 um scan; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1819,7 +1819,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0500P2/segments/"
    ],
    "status": "built",
-   "note": "the pixels the organisers' label files mark for validation, carried to 9 um; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
+   "note": "the pixels the organisers' label files mark for validation, carried to the 9.362 um scan; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1849,7 +1849,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0500P2/segments/"
    ],
    "status": "empty: no labels of this part were published",
-   "note": "the organisers' labels of a segment the public readers hold out, carried to 9 um; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
+   "note": "the organisers' labels of a segment the public readers hold out, carried to the 9.362 um scan; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1879,7 +1879,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0814/segments/"
    ],
    "status": "built",
-   "note": "the organisers' 2D labels drawn on the fine scan, carried to 9 um",
+   "note": "the organisers' 2D labels drawn on the fine scan, carried to the 9.362 um scan",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1909,7 +1909,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0814/segments/"
    ],
    "status": "built",
-   "note": "the pixels the organisers' label files mark for validation, carried to 9 um",
+   "note": "the pixels the organisers' label files mark for validation, carried to the 9.362 um scan",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1939,7 +1939,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0814/segments/"
    ],
    "status": "empty: no labels of this part were published",
-   "note": "the organisers' labels of a segment the public readers hold out, carried to 9 um",
+   "note": "the organisers' labels of a segment the public readers hold out, carried to the 9.362 um scan",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1969,7 +1969,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/"
    ],
    "status": "empty: no labels of this part were published",
-   "note": "the organisers' 2D labels drawn on the fine scan, carried to 9 um; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
+   "note": "the organisers' 2D labels drawn on the fine scan, carried to the 9.366 um scan; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1999,7 +1999,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/"
    ],
    "status": "built",
-   "note": "the pixels the organisers' label files mark for validation, carried to 9 um; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
+   "note": "the pixels the organisers' label files mark for validation, carried to the 9.366 um scan; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -2029,7 +2029,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/"
    ],
    "status": "empty: no labels of this part were published",
-   "note": "the organisers' labels of a segment the public readers hold out, carried to 9 um; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
+   "note": "the organisers' labels of a segment the public readers hold out, carried to the 9.366 um scan; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -57312,7 +57312,7 @@
    "what": "Grand Prize 2023 label images (Scroll 1, 7.91 um)",
    "where": "https://github.com/ScrollPrize/villa (deprecated/ink-detection/all_labels)",
    "licence": "MIT",
-   "why_not_yet": "outside the 8.64 / 9.36 um scans"
+   "why_not_yet": "outside the 8.64 um and 9.36 um scans"
   }
  ],
  "totals": {

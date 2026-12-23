@@ -10,7 +10,7 @@
 - Sort: `herculabel.query.load(root, scroll=..., zones=..., categories=..., prize_3d=..., exclude_held_out=...,
   one_per_place=..., prefer=..., documented_only=...)`. Each row says why it is or is not allowed for the 3D Ink Prize
   (`prize_3d_reason`).
-- Scan series: `query.load` reads the 8.64 / 9.36 um prize scans (`series="prize_9um"`, the default); one of their
+- Scan series: `query.load` reads the prize scans, 8.64 um and 9.36 um together (`series="prize_9um"`, the default); one of their
   two settings alone is `series="prize_8.64um"` (116 keV) or `series="prize_9.36um"` (113 keV). Labels on
   other scans sit on their own shelves: `series="fine_2.4um"` (`3d/2.40um/`: PHerc. Paris 4, PHerc. 1667) and
   `series="low_kev_7.91um"` (`3d/7.91um/`: PHerc. 0172); `series="all"` takes everything. Never mix series in one

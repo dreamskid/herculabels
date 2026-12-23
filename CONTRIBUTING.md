@@ -36,7 +36,7 @@ canvas's ink and its size and depth are filled in. Put `my-letters.parquet` in t
 
 ### Ink labels from a 2D canvas (the usual case)
 
-Ink or blank, drawn by hand or placed by a program, on any 8.64 / 9.36 µm scan of the catalogue.
+Ink or blank, drawn by hand or placed by a program, on any 8.64 µm or 9.36 µm scan of the catalogue.
 
 An ink mask and the blank you vouch for, drawn on the flattened image of a segment, with the segment's surface
 (tifxyz: `x.tif`, `y.tif`, `z.tif`, `meta.json`, in level-0 voxels of the catalogued scan of the scroll). A canvas
