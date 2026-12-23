@@ -166,45 +166,89 @@ def _with_version_columns(t: pa.Table) -> pa.Table:
 GEOMETRY_COLUMNS = ("face_offset", "face_basis", "packing")
 
 
+def _lists(lengths, values, null=None) -> pa.Array:
+    """A list array from the number of values of each row and the values laid end to end; `null`: the rows whose list
+    is missing (they hold no value)."""
+    import numpy as np
+    offsets = np.concatenate([[0], np.cumsum(np.asarray(lengths, np.int64))])
+    if offsets[-1] > np.iinfo(np.int32).max:
+        raise ValueError(f"{int(offsets[-1])} values in one column: more than a list column holds; join fewer rows at a time")
+    mask = None if null is None or not np.any(null) else np.concatenate([np.asarray(null, bool), [False]])
+    return pa.ListArray.from_arrays(pa.array(offsets.astype(np.int32), pa.int32(), mask=mask), values)
+
+
+def _geometry_types(root: Path, vs: dict, columns) -> dict:
+    """The types of the geometry columns as the data hold them, read from the first geometry file there is (its
+    header only); float32 for a column no file tells."""
+    types = {c: pa.float32() for c in columns}
+    for a in vs["annotations"].values():
+        g = a["versions"][-1]["files"].get("geometry")
+        if g and (root / g["path"]).exists():
+            schema = pq.read_schema(root / g["path"])
+            types.update({c: schema.field(c).type for c in columns if c in schema.names})
+            break
+    return types
+
+
 def with_geometry(root, table: pa.Table, columns: Iterable[str] = GEOMETRY_COLUMNS) -> pa.Table:
     """The loaded rows with per-point sheet geometry appended: one list column per name in `columns` (any column of
     `geometry/<path>.geometry.parquet`, e.g. face_offset, face_basis, packing, written_face), aligned with
     points_zyx; null where the annotation version read has no geometry or the point was not measured (rows without
-    normals). Joined on (source_row, k) in the geometry file of the version each row was read at."""
+    normals). Joined on (source_row, k) in the geometry file of the version each row was read at. A column already in
+    the table under one of these names is replaced. The join is made on arrays, one geometry file at a time."""
     import numpy as np
     if LEVEL_KEY in (table.schema.metadata or {}):
         raise ValueError("the geometry files are in level-0 voxels: call with_geometry before rescale")
     root = Path(root)
     vs = V.load(root)
     columns = list(columns)
-    vals = {c: [None] * table.num_rows for c in columns}
-    types = {c: pa.float32() for c in columns}
+    table = table.drop_columns([c for c in columns if c in table.column_names])
+    n_p = pc.list_value_length(table.column("points_zyx")).fill_null(0).to_numpy(zero_copy_only=False).astype(np.int64)
+    rows_of = pc.fill_null(table.column("source_row"), -1).to_numpy(zero_copy_only=False).astype(np.int64)
     groups: Dict[tuple, list] = {}
     for i, key in enumerate(zip(table.column("annotation").to_pylist(), table.column("annotation_version").to_pylist())):
         groups.setdefault(key, []).append(i)
-    rows_of = table.column("source_row").to_pylist()
-    pts = table.column("points_zyx").to_pylist()
+    has = np.zeros(table.num_rows, bool)                 # rows whose annotation version has a geometry file
+    found: Dict[tuple, str] = {}
     for (aid, ver), idx in groups.items():
         g = V.entry(vs, aid, ver)["files"].get("geometry")
-        if not g:
-            continue
-        geo = pq.read_table(root / g["path"], columns=["row", "point"] + columns)
-        types.update({c: geo.schema.field(c).type for c in columns})
+        if g:
+            found[(aid, ver)] = g["path"]
+            has[np.asarray(idx)] = True
+    first = np.concatenate([[0], np.cumsum(np.where(has, n_p, 0))])     # where each row's values begin, rows in order
+    types: Dict[str, pa.DataType] = {}
+    pieces = {c: [] for c in columns}
+    places = []
+    for key, path in found.items():
+        idx = np.asarray(groups[key])
+        geo = pq.read_table(root / path, columns=["row", "point"] + columns)
         keys = geo.column("row").to_numpy().astype(np.int64) * (1 << 32) + geo.column("point").to_numpy()
-        order = np.argsort(keys)
+        order = np.argsort(keys, kind="stable")
         keys = keys[order]
-        cols = {c: geo.column(c).to_numpy(zero_copy_only=False)[order] for c in columns}
-        for i in idx:
-            want = rows_of[i] * (1 << 32) + np.arange(len(pts[i]), dtype=np.int64)
-            pos = np.clip(np.searchsorted(keys, want), 0, max(len(keys) - 1, 0))
-            hit = (keys[pos] == want) if len(keys) else np.zeros(len(want), bool)
-            for c in columns:
-                v = cols[c][pos] if len(keys) else np.zeros(len(want))
-                vals[c][i] = [(x.item() if hasattr(x, "item") else x) if h else None for x, h in zip(v, hit)]
-    out = table
+        count = n_p[idx]
+        k = np.arange(int(count.sum()), dtype=np.int64) - np.repeat(np.cumsum(count) - count, count)   # rank in its row
+        want = np.repeat(rows_of[idx] * (1 << 32), count) + k
+        if len(keys):
+            pos = np.clip(np.searchsorted(keys, want), 0, len(keys) - 1)
+            hit = keys[pos] == want
+            take = pa.array(np.where(hit, order[pos], 0), pa.int64(), mask=~hit)
+        else:
+            take = pa.nulls(len(want), pa.int64())
+        places.append(np.repeat(first[idx], count) + k)
+        for c in columns:
+            col = geo.column(c).combine_chunks()
+            typ = types.setdefault(c, col.type)
+            pieces[c].append(col.take(take) if col.type == typ else col.take(take).cast(typ))
+    place = np.concatenate(places) if places else np.zeros(0, np.int64)
+    back = None if not len(place) or bool(np.all(np.diff(place) > 0)) else pa.array(np.argsort(place, kind="stable"))
+    for c, typ in _geometry_types(root, vs, [c for c in columns if c not in types]).items():
+        types[c] = typ
     for c in columns:
-        out = out.append_column(c, pa.array(vals[c], pa.list_(types[c])))
-    return out
+        values = pa.concat_arrays(pieces[c]) if pieces[c] else pa.array([], types[c])
+        if back is not None:                             # rows of several files mixed: values put in the rows' order
+            values = values.take(back)
+        table = table.append_column(c, _lists(np.where(has, n_p, 0), values, ~has).cast(pa.list_(types[c])))
+    return table
 
 
 CHECKS = "checks/hand_checks.parquet"
@@ -258,9 +302,12 @@ def mode_counts(root, table: pa.Table, cat: Optional[dict] = None) -> Dict[str, 
 def with_scores(root, table: pa.Table) -> pa.Table:
     """The loaded rows with the model's own score of every point appended (`score`: a list of 0-255 values aligned with
     points_zyx), for the rows of a model map (`scores/<rows path>.scores.parquet`, joined on source_row in the scores
-    file of the version each row was read at); null for every other row (a hand label carries no score)."""
+    file of the version each row was read at); null for every other row (a hand label carries no score). A `score`
+    column already in the table is replaced."""
     root = Path(root)
     vs = V.load(root)
+    if "score" in table.column_names:                    # asked twice: replaced, not doubled
+        table = table.drop_columns(["score"])
     vals = [None] * table.num_rows
     groups: Dict[tuple, list] = {}
     for i, key in enumerate(zip(table.column("annotation").to_pylist(), table.column("annotation_version").to_pylist())):
@@ -293,7 +340,8 @@ def rescale(table: pa.Table, level: int = 2) -> pa.Table:
     """points_zyx and every length column (LENGTH_COLUMNS present) from level-0 voxels to the voxels of pyramid level
     `level` (each level halves the grid): points (p + 0.5) / 2**level - 0.5, lengths / 2**level; normals and every other
     column unchanged. For a model read at ~9.6 um on the 2.40 um scans (level 2). Call with_geometry BEFORE rescale (the
-    geometry files are in level-0 voxels); a table is rescaled once (its schema metadata records the level)."""
+    geometry files are in level-0 voxels); a table is rescaled once (its schema metadata records the level). A point
+    given as null comes back as a point that is not a number."""
     import numpy as np
     if isinstance(level, bool) or not isinstance(level, int) or level < 1:
         raise ValueError(f"level {level!r}: a pyramid level above 0 (an integer, 2 for ~9.6 um on the 2.40 um scans)")
@@ -302,23 +350,51 @@ def rescale(table: pa.Table, level: int = 2) -> pa.Table:
         raise ValueError(f"table already rescaled to level {meta[LEVEL_KEY].decode()}")
     k = float(2 ** level)
 
-    def scaled(v, offset):
+    def scaled(v, offset):                               # any other nesting: value by value
         if v is None:
             return None
         if isinstance(v, list):
             return [scaled(x, offset) for x in v]
         return (v + offset) / k - offset
+
+    def numbers(arr, offset):                            # a flat array of numbers, the missing ones kept missing
+        out = pc.divide(pc.add(pc.cast(arr, pa.float64()), offset), k)
+        return pc.cast(pc.subtract(out, offset), arr.type, safe=False)
+
+    def column(col, typ, offset):
+        if pa.types.is_floating(typ):
+            return pa.chunked_array([numbers(c, offset) for c in col.chunks], typ)
+        inner = typ.value_type if pa.types.is_list(typ) else None
+        if inner is not None and pa.types.is_floating(inner):
+            out = []
+            for c in col.chunks:
+                n = pc.list_value_length(c).fill_null(0).to_numpy(zero_copy_only=False)
+                values = c.flatten()
+                if len(values) != int(n.sum()):          # a missing list that still spans values: value by value
+                    return None
+                out.append(_lists(n, numbers(values, offset), c.is_null().to_numpy(zero_copy_only=False)).cast(typ))
+            return pa.chunked_array(out, typ)
+        if inner is not None and pa.types.is_fixed_size_list(inner) and pa.types.is_floating(inner.value_type):
+            out = []
+            for c in col.chunks:
+                n, p = _point_values(c)
+                if len(p) != int(n.sum()):
+                    return None
+                p = ((p.astype(np.float64) + offset) / k - offset).astype(inner.value_type.to_pandas_dtype())
+                points = pa.FixedSizeListArray.from_arrays(pa.array(p.reshape(-1)), inner.list_size)
+                out.append(_lists(n, points, c.is_null().to_numpy(zero_copy_only=False)).cast(typ))
+            return pa.chunked_array(out, typ)
+        return None
+
     for name in ("points_zyx",) + LENGTH_COLUMNS:
         if name not in table.column_names:
             continue
         off = 0.5 if name == "points_zyx" else 0.0
-        if name == "points_zyx":
-            vals = [None if p is None else ((np.asarray(p, np.float64) + 0.5) / k - 0.5).tolist()
-                    for p in table.column(name).to_pylist()]
-        else:
-            vals = [scaled(v, off) for v in table.column(name).to_pylist()]
         f = table.schema.field(name)
-        table = table.set_column(table.column_names.index(name), f, pa.array(vals, f.type))
+        new = column(table.column(name), f.type, off)
+        if new is None:
+            new = pa.array([scaled(v, off) for v in table.column(name).to_pylist()], f.type)
+        table = table.set_column(table.column_names.index(name), f, new)
     meta[LEVEL_KEY] = str(level).encode()
     return table.replace_schema_metadata(meta)
 
@@ -371,70 +447,91 @@ def one_per_place(table: pa.Table, prefer: Optional[Iterable[str]] = None, near_
     if table.num_rows == 0:
         return table
     if "source_file" in table.column_names:              # two traces of one sheet inside a zone, first
-        table = one_per_sheet(table, cat)
+        table = one_per_sheet(table, cat, max_share=max_share)
         if table.num_rows == 0:
             return table
     prefer = list(prefer or [])
-    zones = table.column("zone").to_pylist()
-    if len(set(zones)) == 1:                             # one source: its rows never remove each other; as below,
+    zone_of, zones = _codes(table.column("zone"))
+    if len(zones) == 1:                                  # one source: its rows never remove each other; as below,
         has = _rows_with_points(table)                   # a row without a point that is a number leaves
         return _filter_rows(table, has)
-    cats = table.column("category").to_pylist()
-    scrolls = table.column("scroll").to_pylist()
-    pts = table.column("points_zyx").to_pylist()
-    nrm = table.column("normals_zyx").to_pylist()
+    cat_of, cats = _codes(table.column("category"))
+    scroll_of, scrolls = _codes(table.column("scroll"))
     rank_cat = {c: i for i, c in enumerate(CATEGORY_ORDER)}
-    best = {}
-    for z, c in zip(zones, cats):
-        best[z] = min(best.get(z, len(rank_cat)), rank_cat.get(c, len(rank_cat)))
-    order = sorted(set(zones), key=lambda z: (prefer.index(z) if z in prefer else len(prefer), best[z], z))
+    rank = np.array([rank_cat.get(c, len(rank_cat)) for c in cats])
+    best = np.full(len(zones), len(rank_cat))
+    np.minimum.at(best, zone_of, rank[cat_of])
+    order = sorted(range(len(zones)), key=lambda k: (prefer.index(zones[k]) if zones[k] in prefer else len(prefer),
+                                                     best[k], zones[k]))
     keep = np.zeros(table.num_rows, bool)
-    kept_p, kept_n = {}, {}                              # scroll -> points and normals already kept
-    zone_rows = {}
-    for i, z in enumerate(zones):
-        zone_rows.setdefault(z, []).append(i)
-    base_near, base_across = near_vx, across_vx
+    kept_p, kept_n = {}, {}                              # scroll -> points and normals already kept, piece by piece
     for z in order:
-        for scroll in sorted({scrolls[i] for i in zone_rows[z]}):
-            f = voxel_factor(table, scroll, cat, z)
-            near_vx, across_vx = base_near * f, base_across * f
-            radius = float(np.hypot(near_vx, across_vx))
-            rows = [i for i in zone_rows[z] if scrolls[i] == scroll]
-            arrs = [np.asarray(pts[i], float).reshape(-1, 3) for i in rows]
-            nrms = [np.asarray(nrm[i], float).reshape(-1, 3) if nrm[i] else np.full((len(a), 3), np.nan)
-                    for i, a in zip(rows, arrs)]
-            owner = np.concatenate([np.full(len(a), k) for k, a in enumerate(arrs)]) if arrs else np.zeros(0, int)
-            p = np.concatenate(arrs) if arrs else np.zeros((0, 3))
-            n = np.concatenate(nrms) if nrms else np.zeros((0, 3))
-            ok = np.isfinite(p).all(1)
-            p, n, owner = p[ok], n[ok], owner[ok]
+        of_zone = np.flatnonzero(zone_of == z)
+        for sc in sorted(set(scroll_of[of_zone].tolist()), key=lambda k: scrolls[k]):
+            scroll = scrolls[sc]
+            f = voxel_factor(table, scroll, cat, zones[z])
+            near, across = near_vx * f, across_vx * f
+            rows = of_zone[scroll_of[of_zone] == sc]
+            p, n, owner = _flat_points(table.take(pa.array(rows)))
             if not len(p):
                 continue
-            near = np.zeros(len(p), bool)
+            close = np.zeros(len(p), bool)
             if scroll in kept_p:
-                kp, kn = kept_p[scroll], kept_n[scroll]
-                tree = cKDTree(kp)
-                for k, nb in enumerate(tree.query_ball_point(p, radius)):
-                    if not nb:
-                        continue
-                    d = kp[nb] - p[k]
-                    axis = n[k] if np.isfinite(n[k]).all() else None
-                    ax = np.broadcast_to(axis, d.shape) if axis is not None else kn[nb]
-                    has = np.isfinite(ax).all(1)
-                    along = np.abs((d * np.where(has[:, None], ax, 0)).sum(1))
-                    side = np.sqrt(np.maximum((d ** 2).sum(1) - along ** 2, 0))
-                    close = np.where(has, (along <= across_vx) & (side <= near_vx),
-                                     np.sqrt((d ** 2).sum(1)) <= across_vx)
-                    near[k] = close.any()
+                tree = cKDTree(np.concatenate(kept_p[scroll]))      # its data: the kept points as 64-bit numbers
+                close = _near_kept(p, n, tree, np.concatenate(kept_n[scroll]), near, across)
             cnt = np.bincount(owner, minlength=len(rows))
-            share = np.bincount(owner, weights=near, minlength=len(rows)) / np.maximum(cnt, 1)
+            share = np.bincount(owner, weights=close, minlength=len(rows)) / np.maximum(cnt, 1)
             kept = (cnt > 0) & (share <= max_share)
-            for k, i in enumerate(rows):
-                keep[i] = kept[k]
+            keep[rows] = kept
             m = kept[owner]
-            kept_p[scroll] = np.concatenate([kept_p.get(scroll, np.zeros((0, 3))), p[m]])
-            kept_n[scroll] = np.concatenate([kept_n.get(scroll, np.zeros((0, 3))), n[m]])
-    return table.filter(pa.array(keep))
+            kept_p.setdefault(scroll, []).append(p[m])
+            kept_n.setdefault(scroll, []).append(n[m])
+    return _filter_rows(table, keep)
+
+
+def _codes(col):
+    """(the code of each row, the values the codes stand for) of a column that holds few different values; a missing
+    value is a value of its own (None)."""
+    values = pc.unique(col)
+    codes = pc.index_in(col, value_set=values).to_numpy(zero_copy_only=False)
+    return codes.astype("int64"), values.to_pylist()
+
+
+_PAIRS = 500_000                                         # pairs of points compared at a time (bounds the memory)
+
+
+def _near_kept(p, n, tree, kept_n, near: float, across: float):
+    """For each point of `p` (normals `n`, NaN where there is none), whether a kept point (the tree's, normals
+    `kept_n`) lies near it on the sheet: within `across` voxels along the normal and `near` along the sheet, the
+    normal being the point's own or, without one, the kept point's; without either, within `across` in every
+    direction. Every kept point within reach is looked at, a bounded number of pairs at a time."""
+    import numpy as np
+    from itertools import chain
+    out = np.zeros(len(p), bool)
+    radius = float(np.hypot(near, across))
+    counts = tree.query_ball_point(p, radius, return_length=True)
+    todo = np.flatnonzero(counts)
+    upto = np.cumsum(counts[todo])
+    a = 0
+    while a < len(todo):
+        b = max(int(np.searchsorted(upto, (upto[a - 1] if a else 0) + _PAIRS, side="right")), a + 1)
+        q = todo[a:b]
+        found = tree.query_ball_point(p[q], radius)
+        size = np.fromiter(map(len, found), np.int64, len(q))
+        j = np.fromiter(chain.from_iterable(found), np.int64, int(size.sum()))
+        i = np.repeat(np.arange(len(q)), size)
+        d = tree.data[j] - np.asarray(p[q], np.float64)[i]
+        own = np.asarray(n[q], np.float64)
+        mine = np.isfinite(own).all(1)[i]
+        ax = np.where(mine[:, None], own[i], np.asarray(kept_n[j], np.float64))
+        has = np.isfinite(ax).all(1)
+        along = np.abs((d * np.where(has[:, None], ax, 0)).sum(1))
+        sq = (d ** 2).sum(1)
+        side = np.sqrt(np.maximum(sq - along ** 2, 0))
+        ok = np.where(has, (along <= across) & (side <= near), np.sqrt(sq) <= across)
+        out[q] = np.bincount(i, weights=ok, minlength=len(q)) > 0
+        a = b
+    return out
 
 
 _keep_one_per_place = one_per_place
@@ -484,13 +581,31 @@ def _filter_rows(table: pa.Table, keep, stretch: int = 4096) -> pa.Table:
     return pa.concat_tables(pieces)
 
 
+def _point_values(col):
+    """(number of points of each row, the points [n, 3]) of one array of a points column. A null row has no point;
+    a null in place of a point is a point that is not a number (NaN), so the count of each row is kept."""
+    import numpy as np
+    n_p = pc.list_value_length(col).fill_null(0).to_numpy(zero_copy_only=False).astype(np.int64)
+    inner = col.flatten()                                # one fixed-size list per point, null points still there
+    vals = inner.flatten().to_numpy(zero_copy_only=False).reshape(-1, 3)
+    if inner.null_count:
+        valid = inner.is_valid().to_numpy(zero_copy_only=False)
+        if len(vals) == len(inner):                      # the values of a null point are there, and mean nothing
+            vals = np.where(valid[:, None], vals, np.nan).astype(vals.dtype)
+        else:                                            # the values of a null point were left out
+            full = np.full((len(inner), 3), np.nan, vals.dtype)
+            full[valid] = vals
+            vals = full
+    return n_p, vals
+
+
 def _rows_with_points(table: pa.Table):
     """For each row, whether it has a point that is a number (chunk by chunk: a large table is never held twice)."""
     import numpy as np
     out = []
     for chunk in table.column("points_zyx").chunks:
-        n_p = pc.list_value_length(chunk).fill_null(0).to_numpy(zero_copy_only=False).astype(np.int64)
-        ok = np.isfinite(chunk.flatten().flatten().to_numpy(zero_copy_only=False).reshape(-1, 3)).all(1)
+        n_p, vals = _point_values(chunk)
+        ok = np.isfinite(vals).all(1)
         out.append(np.bincount(np.repeat(np.arange(len(n_p)), n_p), weights=ok, minlength=len(n_p)) > 0)
     return np.concatenate(out) if out else np.zeros(0, bool)
 
@@ -499,11 +614,8 @@ def _flat_points(table: pa.Table):
     """(points [n, 3], normals [n, 3] with NaN where a row has none, the row of each point) of a table's rows; points
     that are not numbers are left out."""
     import numpy as np
-    pts, nrm = table.column("points_zyx").combine_chunks(), table.column("normals_zyx").combine_chunks()
-    n_p = pc.list_value_length(pts).fill_null(0).to_numpy(zero_copy_only=False).astype(np.int64)
-    n_n = pc.list_value_length(nrm).fill_null(0).to_numpy(zero_copy_only=False).astype(np.int64)
-    p = pts.flatten().flatten().to_numpy(zero_copy_only=False).reshape(-1, 3)
-    q = nrm.flatten().flatten().to_numpy(zero_copy_only=False).reshape(-1, 3)
+    n_p, p = _point_values(table.column("points_zyx").combine_chunks())
+    n_n, q = _point_values(table.column("normals_zyx").combine_chunks())
     n = np.full(p.shape, np.nan, p.dtype)
     same = n_n == n_p                                    # a row whose normals do not match its points has none
     n[np.repeat(same, n_p)] = q[np.repeat(same, n_n)]
@@ -556,8 +668,8 @@ def one_per_sheet(table: pa.Table, cat: Optional[dict] = None, min_share: float 
     where a sheet was traced twice, the catalogue says so per file (`same_sheet`) and the map's ink of that place is in
     the zone twice. Among the files the catalogue states on one sheet for `min_share` or more of either file's points,
     the file that comes first by name is kept whole (the names begin with the date of the trace: the earlier trace),
-    and a row of a later file is dropped when more than `max_share` of its points lie on the sheet of a file of its
-    pair that comes before it. "On the sheet" is the catalogue's own rule (`same_sheet` of the catalogue: 28 um along
+    and a row of a later file is dropped when more than `max_share` of its points lie on rows that stay of a file of
+    its pair that comes before it: a row never leaves for a row that left, so no place loses its only label. "On the sheet" is the catalogue's own rule (`same_sheet` of the catalogue: 28 um along
     the other file's normal, 56 um in its plane), in micrometres, so it means the same on every scan and on a rescaled
     table. Rows of the later file that lie on another sheet stay; files that only touch a neighbour in places are not
     compared. The pairs are the catalogue's (`cat`, the package's by default), measured on the current version of each
@@ -576,29 +688,35 @@ def one_per_sheet(table: pa.Table, cat: Optional[dict] = None, min_share: float 
                          "measure (`same_sheet` of the catalogue: along_normal_um, in_plane_um)")
     files = np.asarray(table.column("source_file").to_pylist(), dtype=object)
     index = {f: np.flatnonzero(files == f) for f in sorted(set(files.tolist()) & set(pairs))}
-    flat = {}
-
-    def points_of(f):
-        if f not in flat:
-            flat[f] = _flat_points(table.take(pa.array(index[f])))
-        return flat[f]
-
     keep = np.ones(table.num_rows, bool)
-    for f, rows in index.items():
+    held = {}                                            # file -> (points, normals) of its rows that stay
+
+    def stays(f):
+        if f not in held:
+            p, n, owner = _flat_points(table.take(pa.array(index[f])))
+            ok = keep[index[f]][owner]
+            held[f] = (p[ok], n[ok])
+        return held[f]
+
+    for f, rows in index.items():                        # by name: every file before `f` is settled when `f` is looked at
         before = [b for b in sorted(pairs[f]) if b in index and b < f]
         if not before:
             continue
         first = table.slice(int(rows[0]), 1)
         um = _voxel_um(table, first.column("scroll")[0].as_py(), first.column("zone")[0].as_py(), cat)
         along, plane = rule["along_normal_um"] / um, rule["in_plane_um"] / um
-        p, _, owner = points_of(f)
+        p, n, owner = _flat_points(table.take(pa.array(rows)))
         on = np.zeros(len(p), bool)
         for b in before:
-            bp, bn, _ = points_of(b)
+            bp, bn = stays(b)
             on |= _on_sheet(p, bp, bn, along, plane)
         count = np.bincount(owner, minlength=len(rows))
         share = np.bincount(owner, weights=on, minlength=len(rows)) / np.maximum(count, 1)
-        keep[rows[share > max_share]] = False
+        gone = share > max_share
+        keep[rows[gone]] = False
+        if any(c in index and c > f for c in pairs[f]):  # a later file of its pair is judged against what stays here
+            ok = ~gone[owner]
+            held[f] = (p[ok], n[ok])
     return _filter_rows(table, keep)
 
 

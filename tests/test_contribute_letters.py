@@ -65,6 +65,80 @@ class Letters(unittest.TestCase):
             _, problems = N.prepare_letters(self.cat, [dict(BASE, box_yx=[60, 60, 90, 90])], root=d)
             self.assertTrue(any("no ink" in p for p in problems))
 
+    def data_copy(self, d, canvas=CANVAS, folder="2d/8.64um/PHerc0306B/pherc0306b_demeij_w040", ink=None, mask=None,
+                  scale=(0.05, 0.05)):
+        """A canvas folder as the dataset holds it, in the folder `d`."""
+        from PIL import Image
+        import tifffile
+        c = Path(d) / folder / canvas
+        (c / "surface").mkdir(parents=True)
+        (c / "record.json").write_text(json.dumps({"pixel_um": 8.64}))
+        if ink is None:
+            ink = np.zeros((100, 100), np.uint8)
+            ink[30:40, 30:40] = 255
+        Image.fromarray(ink).save(c / "ink.png")
+        if mask is not None:
+            Image.fromarray(mask).save(c / "prize_3d.png")
+        tifffile.imwrite(c / "surface" / "z.tif", np.full((5, 5), 1234.0, np.float32))
+        (c / "surface" / "meta.json").write_text(json.dumps({"scale": scale if scale is None else
+                                                             (list(scale) if isinstance(scale, tuple) else scale)}))
+        return d
+
+    def test_a_canvas_larger_than_the_picture_library_refuses_by_default(self):
+        """The library's large canvases (over 300 million pixels) are read: the picture library's ceiling is lifted."""
+        from unittest import mock
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(Image, "MAX_IMAGE_PIXELS", 2000):
+            t, problems = N.prepare_letters(self.cat, [BASE], root=self.data_copy(d))
+            self.assertEqual(problems, [])
+            self.assertEqual(t.num_rows, 1)
+
+    def test_a_box_beyond_the_canvas_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.data_copy(d)
+            for box in ([10, 20, 60, 170], [10, 20, 160, 70], [0, 0, 999999, 999999]):
+                t, problems = N.prepare_letters(self.cat, [dict(BASE, box_yx=box)], root=d)
+                self.assertIsNone(t)
+                self.assertTrue(any("beyond the canvas" in p and "100 x 100" in p for p in problems), problems)
+            t, problems = N.prepare_letters(self.cat, [dict(BASE, box_yx=[0, 0, 100, 100])], root=d)
+            self.assertEqual(problems, [])                 # the whole canvas is inside the canvas
+
+    def test_true_and_false_are_not_pixels(self):
+        t, problems = N.prepare_letters(self.cat, [dict(BASE, box_yx=[False, True, 60, 70])])
+        self.assertIsNone(t)
+        self.assertTrue(any("box_yx" in p for p in problems), problems)
+
+    def test_the_grid_scale_given_as_one_number(self):
+        with tempfile.TemporaryDirectory() as d:
+            t, problems = N.prepare_letters(self.cat, [BASE], root=self.data_copy(d, scale=0.05))
+            self.assertEqual(problems, [])
+            self.assertEqual((t.to_pylist()[0]["z_min"], t.to_pylist()[0]["z_max"]), (1234.0, 1234.0))
+
+    def test_a_canvas_whose_files_cannot_be_read_is_a_problem_not_a_crash(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.data_copy(d, scale="wide")
+            t, problems = N.prepare_letters(self.cat, [BASE], root=d)
+            self.assertIsNone(t)
+            self.assertTrue(any("meta.json" in p for p in problems), problems)
+
+    def test_a_letter_without_ink_on_a_grand_prize_scroll_follows_its_box(self):
+        """On a Grand Prize scroll the flag is read on the canvas's prize_3d.png: under the ink of the box, or, for a
+        letter the canvas's labels do not cover (no ink in its box), under the whole box."""
+        canvas, folder = "pommeret-PHerc0358_siteB_X5c", "2d/9.36um/PHerc0358/pherc0358_siteB_X5c"
+        self.assertIn("PHerc0358", self.cat["grand_prize_scrolls"])
+        ink = np.zeros((100, 100), np.uint8)
+        ink[30:40, 30:40] = 255
+        mask = np.zeros((100, 100), np.uint8)
+        mask[:, :50] = 255                                 # the left half is allowed
+        base = dict(BASE, canvas=canvas)
+        with tempfile.TemporaryDirectory() as d:
+            self.data_copy(d, canvas, folder, ink, mask)
+            flag = lambda **kw: N.prepare_letters(self.cat, [dict(base, **kw)], root=d)[0].to_pylist()[0]["prize_3d"]
+            self.assertTrue(flag(box_yx=[20, 20, 45, 45]))                          # ink, all of it allowed
+            self.assertTrue(flag(box_yx=[20, 20, 45, 70]))                          # ink allowed, the box goes further
+            self.assertTrue(flag(box_yx=[60, 10, 90, 40], no_ink_known=True))       # no ink, the whole box allowed
+            self.assertFalse(flag(box_yx=[60, 30, 90, 70], no_ink_known=True))      # no ink, part of the box is not
+
     def test_problems_are_named(self):
         for kw, word in ((dict(canvas="no-such-canvas"), "canvas"), (dict(box_yx=[60, 20, 10, 70]), "box_yx"),
                          (dict(letter="ab"), "letter"), (dict(read_by=""), "read_by"),

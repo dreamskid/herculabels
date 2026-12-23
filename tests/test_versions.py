@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 import numpy as np
+import pyarrow as pa
 import pyarrow.parquet as pq
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -193,6 +194,59 @@ class Versions(Base):
                    note="category corrected", replace={"rows": new})
         self.assertEqual((n, V.entry(self.vs, "cv-two")["changes"]), (2, ["provenance"]))
 
+    def test_a_replacement_that_is_not_there_moves_nothing(self):
+        """A new version whose new content cannot be found is refused before any file moves: the live file stays,
+        nothing appears under versions/, the register is as it was, on disk and in memory."""
+        live = self.root / "3d/9.36um/PHercB/za/cv-two.parquet"
+        before, register = live.read_bytes(), (self.root / "versions.json").read_text()
+        memory = json.dumps(self.vs, sort_keys=True)
+        new = self.tmp / "new.parquet"
+        shutil.copy(live, new)
+        for kw in ({"replace": {"rows": self.tmp / "DOES_NOT_EXIST.parquet"}},
+                   {"replace": {"rows": new}, "add": {"geometry": "geometry/not/there.geometry.parquet"}}):
+            with self.assertRaises(FileNotFoundError):
+                V.bump(self.root, self.vs, "cv-two", "provenance", by="library", date="d", commit="c", **kw)
+            self.assertEqual(live.read_bytes(), before)
+            self.assertFalse((self.root / "versions" / "cv-two").exists())
+            self.assertEqual((self.root / "versions.json").read_text(), register)
+            self.assertEqual(json.dumps(self.vs, sort_keys=True), memory)
+            self.assertEqual(V.check(self.root, self.vs), [])
+
+    def test_a_folder_added_is_recorded_file_by_file(self):
+        """A canvas folder given as a new role is recorded like one given at version 1: with the hash of each mask."""
+        from PIL import Image
+        d = self.root / "2d/9.36um/PHercB/za/cv-two"
+        d.mkdir(parents=True)
+        Image.fromarray((ink_image() * 255).astype(np.uint8)).save(d / "ink.png")
+        V.bump(self.root, self.vs, "cv-two", "provenance", by="library", date="d", commit="c",
+               add={"canvas_2d": "2d/9.36um/PHercB/za/cv-two"})
+        self.assertIn("ink.png", V.entry(self.vs, "cv-two")["files"]["canvas_2d"]["contents"])
+        self.assertEqual(V.check(self.root, self.vs), [])
+
+    def test_a_missing_canvas_folder_is_named_not_a_crash(self):
+        shutil.rmtree(self.root / "2d/9.36um/PHercB/za/cv-one")
+        problems = [p for p in V.check(self.root, self.vs) if "cv-one" in p and "canvas_2d" in p]
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("missing", problems[0])
+
+    def test_a_mask_taken_out_of_its_canvas_is_named(self):
+        (self.root / "2d/9.36um/PHercB/za/cv-one/ink.png").unlink()
+        self.assertTrue(any("ink.png" in p and "missing" in p for p in V.check(self.root, self.vs)))
+
+    def test_the_register_is_written_whole_or_not_at_all(self):
+        """A register that cannot be written (a value JSON does not hold) leaves the one on disk as it was, and no
+        half-written file beside it."""
+        register = (self.root / "versions.json").read_text()
+        broken = json.loads(register)
+        broken["annotations"]["cv-one"]["versions"][0]["note"] = {1, 2}
+        with self.assertRaises(TypeError):
+            V.save(self.root, broken)
+        self.assertEqual((self.root / "versions.json").read_text(), register)
+        self.assertEqual(sorted(p.name for p in self.root.iterdir() if "versions.json" in p.name), ["versions.json"])
+        V.save(self.root, self.vs)
+        self.assertEqual(sorted(p.name for p in self.root.iterdir() if "versions.json" in p.name), ["versions.json"])
+
+
 class Superseded(Base):
     """An author redraws an annotation on another canvas, under another file name: it is a new version of the same
     annotation. Nothing is deleted: the old files move under versions/ and a pinned load still reads them."""
@@ -359,20 +413,81 @@ class Joins(Base):
     """Loaded rows say where they come from (file, row), so the per-point sidecars join to them after any filter;
     with_geometry does the join (finding of the audit of 2026-12-20)."""
 
-    def geometry_sidecar(self):
+    def geometry_sidecar(self, left_out=(), no_basis=()):
+        """The geometry file of cv-one: one line per point; `left_out`: (row, point) pairs with no line (not measured);
+        `no_basis`: pairs whose face_basis is missing."""
         import pyarrow as pa
         rel = "geometry/3d/9.36um/PHercB/za/cv-one.geometry.parquet"
         t = pq.read_table(self.root / "3d/9.36um/PHercB/za/cv-one.parquet")
         rows, pts, off, basis, pk = [], [], [], [], []
         for r, p in enumerate(t.column("points_zyx").to_pylist()):
             for k in range(len(p)):
-                rows.append(r); pts.append(k); off.append(float(r * 1000 + k)); basis.append(1); pk.append(1)
+                if (r, k) in left_out:
+                    continue
+                rows.append(r); pts.append(k); off.append(float(r * 1000 + k)); pk.append(1)
+                basis.append(None if (r, k) in no_basis else 1)
         (self.root / rel).parent.mkdir(parents=True, exist_ok=True)
         pq.write_table(pa.table({"row": pa.array(rows, pa.int32()), "point": pa.array(pts, pa.int32()),
                                  "face_offset": pa.array(off, pa.float32()), "face_basis": pa.array(basis, pa.int8()),
                                  "packing": pa.array(pk, pa.int8())}), self.root / rel)
         self.vs["annotations"]["cv-one"]["versions"][-1]["files"]["geometry"] = {"path": rel, "sha256": V.sha256(self.root / rel)}
         V.save(self.root, self.vs)
+
+    def of_cv_one(self, t, column):
+        return [v for f, v in zip(t.column("source_file").to_pylist(), t.column(column).to_pylist())
+                if f.endswith("cv-one.parquet")]
+
+    def test_geometry_asked_twice_is_there_once(self):
+        self.geometry_sidecar()
+        t = Q.with_geometry(self.root, Q.load(self.root, zones=["za"]))
+        again = Q.with_geometry(self.root, t)
+        self.assertEqual(again.column_names, t.column_names)
+        self.assertEqual(again.column("face_offset").to_pylist(), t.column("face_offset").to_pylist())
+
+    def test_a_whole_number_column_keeps_its_gaps_and_its_type(self):
+        """A value missing in a whole-number column of the geometry file stays missing, in a column of whole numbers."""
+        self.geometry_sidecar(no_basis={(0, 1)})
+        t = Q.with_geometry(self.root, Q.load(self.root, zones=["za"]))
+        self.assertEqual(str(t.schema.field("face_basis").type.value_type), "int8")
+        got = self.of_cv_one(t, "face_basis")
+        self.assertEqual(got[0][:3], [1, None, 1])
+        self.assertEqual(sum(b.count(None) for b in got), 1)
+
+    def test_a_point_not_measured_is_null_among_the_points_of_its_row(self):
+        self.geometry_sidecar(left_out={(1, 0), (1, 2)})
+        t = Q.with_geometry(self.root, Q.load(self.root, zones=["za"]))
+        rows = t.column("source_row").to_pylist()
+        for r, off, pts in zip(self.of_cv_one(t, "source_row"), self.of_cv_one(t, "face_offset"),
+                               self.of_cv_one(t, "points_zyx")):
+            want = [None if (r, k) in {(1, 0), (1, 2)} else float(r * 1000 + k) for k in range(len(pts))]
+            self.assertEqual(off, want)
+        self.assertTrue(rows)
+
+    def test_the_values_follow_the_rows_in_any_order(self):
+        self.geometry_sidecar()
+        t = Q.load(self.root, zones=["za"])
+        mixed = t.take(pa.array(list(range(t.num_rows))[::-1]))
+        g = Q.with_geometry(self.root, mixed)
+        for f, r, off in zip(g.column("source_file").to_pylist(), g.column("source_row").to_pylist(),
+                             g.column("face_offset").to_pylist()):
+            if f.endswith("cv-one.parquet"):
+                self.assertEqual(off, [float(r * 1000 + k) for k in range(len(off))])
+            else:
+                self.assertIsNone(off)
+
+    def test_an_empty_table_takes_the_types_of_the_data(self):
+        self.geometry_sidecar()
+        t = Q.load(self.root, zones=["za"])
+        self.assertEqual(Q.with_geometry(self.root, t.slice(0, 0)).schema, Q.with_geometry(self.root, t).schema)
+
+    def test_a_row_without_points_keeps_an_empty_list(self):
+        self.geometry_sidecar()
+        t = Q.load(self.root, zones=["za"])
+        k = t.column("source_file").to_pylist().index("3d/9.36um/PHercB/za/cv-one.parquet")
+        pts = t.column("points_zyx").to_pylist()
+        pts[k] = []
+        t = t.set_column(t.column_names.index("points_zyx"), "points_zyx", pa.array(pts, t.schema.field("points_zyx").type))
+        self.assertEqual(Q.with_geometry(self.root, t).column("face_offset").to_pylist()[k], [])
 
     def test_rows_carry_their_source(self):
         t = Q.load(self.root, zones=["za"])

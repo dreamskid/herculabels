@@ -235,6 +235,21 @@ class ZoneScan(unittest.TestCase):
         self.assertTrue(any("z2" in p and "series" in p for p in C.scan_problems(cat)))
         self.assertEqual(C.scan_problems(self.cat()), [])
 
+    def test_a_file_on_the_shelf_of_the_other_prize_setting_is_a_problem(self):
+        """The two prize settings (8.64 um and 9.36 um) are two shelves: a file of a zone scanned at one of them does
+        not sit on the other's."""
+        cat = self.cat()
+        cat["volumes"]["PHercN"] = {"volume": "444", "um": 9.366, "kev": 113}
+        cat["zones"].append({"id": "zn", "scroll": "PHercN"})
+        cat["files"] = [{"path": "3d/9.36um/PHercX/z9/c.parquet", "zone": "z9"},
+                        {"path": "3d/8.64um/PHercX/z9/d.parquet", "zone": "z9"},
+                        {"path": "3d/9.36um/PHercN/zn/e.parquet", "zone": "zn"},
+                        {"path": "3d/8.64um/PHercN/zn/g.parquet", "zone": "zn"}]
+        probs = C.scan_problems(cat)
+        self.assertTrue(any("c.parquet" in p and "8.64" in p for p in probs), probs)
+        self.assertTrue(any("g.parquet" in p and "9.36" in p for p in probs), probs)
+        self.assertFalse(any("d.parquet" in p or "e.parquet" in p for p in probs), probs)
+
     def test_a_file_on_the_wrong_shelf_for_its_zone_is_a_problem(self):
         cat = self.cat()
         cat["files"] = [{"path": "3d/8.64um/PHercX/z2/a.parquet", "zone": "z2"},
@@ -260,6 +275,29 @@ class RescaleLengths(unittest.TestCase):
         self.assertEqual(t.column("packing").to_pylist(), [[2]])
         self.assertAlmostEqual(t.column("written_contrast").to_pylist()[0][0], 0.4, places=6)
         self.assertEqual(t.column("ink_depth_vx").to_pylist(), [1.0])
+
+    def test_rows_and_values_that_are_missing_stay_missing(self):
+        """A row without points, a row whose list is missing, a length that is missing: each comes back as it was."""
+        t = pa.table({"points_zyx": pa.array([[[3.5, 7.5, 11.5], [7.5, 3.5, -0.5]], None, []],
+                                              pa.list_(pa.list_(pa.float32(), 3))),
+                      "face_offset": pa.array([[8.0, None], None, []], pa.list_(pa.float32())),
+                      "packing": pa.array([[2, 1], None, []], pa.list_(pa.int8())),
+                      "ink_depth_vx": pa.array([4.0, None, -2.0], pa.float32())})
+        r = Q.rescale(t, 2)
+        self.assertEqual(r.schema.types, t.schema.types)
+        self.assertEqual(r.column("points_zyx").to_pylist(), [[[0.5, 1.5, 2.5], [1.5, 0.5, -0.5]], None, []])
+        self.assertEqual(r.column("face_offset").to_pylist(), [[2.0, None], None, []])
+        self.assertEqual(r.column("packing").to_pylist(), [[2, 1], None, []])
+        self.assertEqual(r.column("ink_depth_vx").to_pylist(), [1.0, None, -0.5])
+
+    def test_a_table_in_several_pieces(self):
+        one = pa.table({"points_zyx": pa.array([[[3.5, 7.5, 11.5]]], pa.list_(pa.list_(pa.float32(), 3))),
+                        "face_offset": pa.array([[8.0]], pa.list_(pa.float32()))})
+        two = pa.table({"points_zyx": pa.array([[[7.5, 7.5, 7.5]], [[-0.5, 3.5, 3.5]]], pa.list_(pa.list_(pa.float32(), 3))),
+                        "face_offset": pa.array([[4.0], [None]], pa.list_(pa.float32()))})
+        r = Q.rescale(pa.concat_tables([one, two.slice(1)]), 1)
+        self.assertEqual(r.column("points_zyx").to_pylist(), [[[1.5, 3.5, 5.5]], [[-0.5, 1.5, 1.5]]])
+        self.assertEqual(r.column("face_offset").to_pylist(), [[4.0], [None]])
 
     def test_twice_or_geometry_after_is_refused(self):
         t = Q.rescale(self.table(), 2)

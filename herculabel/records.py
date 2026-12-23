@@ -79,9 +79,33 @@ def from_rows(cat: dict, rows: list) -> pa.Table:
     return with_prize_flags(cat, t)
 
 
+NORMAL_TOL = 1e-3   # a stored normal is a direction: its length is 1 within this
+
+
+def _triples(values):
+    """The points (or the normals) of one row as an N x 3 array; None when one of them is not given, or is not three
+    numbers."""
+    try:
+        a = np.asarray(values, np.float64)
+    except (TypeError, ValueError):
+        return None
+    return a if a.ndim == 2 and a.shape[1] == 3 else None
+
+
+def unit_normals(normals) -> bool:
+    """True when every normal is finite and of unit length (a null normal, from a collapsed mesh cell, is no
+    direction)."""
+    n = _triples(normals)
+    if n is None:
+        return False
+    with np.errstate(invalid="ignore"):
+        return bool(np.isfinite(n).all() and (np.abs(np.linalg.norm(n, axis=1) - 1.0) <= NORMAL_TOL).all())
+
+
 def check(cat: dict, table: pa.Table) -> List[str]:
     """Problems of a table (empty list: good): columns, categories and labels, zone and scroll, catalogued scan, points
-    and normals, and prize flags equal to the rule."""
+    (three numbers each) and normals (none, or one per point, each a direction of unit length), and prize flags equal
+    to the rule."""
     bad = [f"missing column {c}" for c in SCHEMA.names if c not in table.column_names]
     if bad:
         return bad
@@ -116,6 +140,10 @@ def check(cat: dict, table: pa.Table) -> List[str]:
             bad.append(f"{where}: category {cat_} not declared for zone {zid}")
         if not pts[i] or (nrm[i] and len(pts[i]) != len(nrm[i])):
             bad.append(f"{where}: {len(pts[i] or [])} points and {len(nrm[i] or [])} normals")
-        elif not np.isfinite(np.asarray(pts[i], np.float64)).all():
+        elif _triples(pts[i]) is None:
+            bad.append(f"{where}: a point that is not three numbers")
+        elif not np.isfinite(_triples(pts[i])).all():
             bad.append(f"{where}: non-finite point")
+        elif nrm[i] and not unit_normals(nrm[i]):
+            bad.append(f"{where}: a normal that is not finite and of unit length")
     return bad

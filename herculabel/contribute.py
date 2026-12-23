@@ -46,31 +46,45 @@ def _canvas_files(cat: dict, canvas: str, zone=None) -> list:
 
 
 def _canvas_facts(root: Path, path: str):
-    """(pixel_um, ink, prize mask or None, z grid, grid scale) of a library canvas in a local copy of the dataset."""
+    """(pixel_um, ink, prize mask or None, z grid, grid scale) of a library canvas in a local copy of the dataset.
+    ValueError, naming the file, when one of its files does not hold what is read there."""
     import numpy as np
     import tifffile
     from PIL import Image
 
+    Image.MAX_IMAGE_PIXELS = None                        # the library's canvases go beyond 300 million pixels
     p = PurePosixPath(path)
     d = Path(root) / "2d" / Path(*p.parts[1:-1]) / p.stem
     if not d.is_dir():
         raise FileNotFoundError(f"{d}: the canvas folder is not in this copy of the dataset")
-    pum = float(json.loads((d / "record.json").read_text())["pixel_um"])
+    try:
+        pum = float(json.loads((d / "record.json").read_text())["pixel_um"])
+    except (KeyError, TypeError, ValueError) as x:
+        raise ValueError(f"{d / 'record.json'}: no pixel size (pixel_um) can be read ({type(x).__name__}: {x})")
     ink = np.asarray(Image.open(d / "ink.png")) > 0
     ink = ink[..., 0] if ink.ndim == 3 else ink
     mask = None
     if (d / "prize_3d.png").exists():
         mask = np.asarray(Image.open(d / "prize_3d.png")) > 0
         mask = mask[..., 0] if mask.ndim == 3 else mask
+        if mask.shape != ink.shape:
+            raise ValueError(f"{d / 'prize_3d.png'}: {mask.shape[0]} x {mask.shape[1]} pixels, but ink.png has "
+                             f"{ink.shape[0]} x {ink.shape[1]}")
     z = tifffile.imread(d / "surface" / "z.tif")
-    scale = float(json.loads((d / "surface" / "meta.json").read_text()).get("scale", [0.05, 0.05])[0])
+    try:
+        scale = json.loads((d / "surface" / "meta.json").read_text()).get("scale", [0.05, 0.05])
+        scale = float(scale[0] if isinstance(scale, (list, tuple)) else scale)      # one number, or one per axis
+    except (AttributeError, IndexError, TypeError, ValueError) as x:
+        raise ValueError(f"{d / 'surface' / 'meta.json'}: no grid scale can be read ({type(x).__name__}: {x})")
     return pum, ink, mask, z, scale
 
 
 def prepare_letters(cat: dict, entries: list, root=None):
     """(letters table in letters.SCHEMA, problems) for signs read on canvases of the library; table None when a
     problem is found. Scroll, zone, annotation and the 3D-prize flag come from the catalogue (on a Grand Prize scroll the
-    flag needs the canvas's prize_3d.png, so --root; without it the flag is left empty and set by the library)."""
+    flag needs the canvas's prize_3d.png, so --root; without it the flag is left empty and set by the library: there
+    a letter is allowed when every ink pixel of its box is, and a letter given with `no_ink_known` when its whole box
+    is). With --root a box that goes beyond the canvas is refused."""
     import numpy as np
 
     ids = V.ids(cat)
@@ -94,7 +108,7 @@ def prepare_letters(cat: dict, entries: list, root=None):
             bad.append(f"{tag}: letter: {x}")
             continue
         b = e.get("box_yx")
-        if not (isinstance(b, list) and len(b) == 4 and all(isinstance(v, int) for v in b)
+        if not (isinstance(b, list) and len(b) == 4 and all(isinstance(v, int) and not isinstance(v, bool) for v in b)
                 and 0 <= b[0] < b[2] and 0 <= b[1] < b[3]):
             bad.append(f"{tag}: box_yx {b} is not [y0, x0, y1, x1] in whole canvas pixels (y0 < y1, x0 < x1)")
             continue
@@ -110,17 +124,22 @@ def prepare_letters(cat: dict, entries: list, root=None):
         if root is not None:
             try:
                 pum, ink, mask, z, scale = _canvas_facts(root, f["path"])
-            except (FileNotFoundError, KeyError) as x:
+            except (FileNotFoundError, KeyError, ValueError) as x:
                 bad.append(f"{tag}: {x}")
                 continue
             y0, x0, y1, x1 = b
+            if y1 > ink.shape[0] or x1 > ink.shape[1]:
+                bad.append(f"{tag}: box_yx {b} goes beyond the canvas ({ink.shape[0]} x {ink.shape[1]} pixels, "
+                           "rows then columns)")
+                continue
             box = ink[y0:y1, x0:x1]
             if not box.any() and not e.get("no_ink_known"):
                 bad.append(f"{tag}: no ink in box {b} on the canvas (a misplaced box?); give `no_ink_known` if the "
                            "canvas's labels do not cover this letter")
                 continue
-            if mask is not None:
-                prize = bool(box.any() and mask[y0:y1, x0:x1][box].all())
+            if mask is not None:                         # under the ink of the box; without ink, under the whole box
+                allowed = mask[y0:y1, x0:x1]
+                prize = bool(allowed[box].all() if box.any() else allowed.all())
             zz = z[int(y0 * scale):int(np.ceil(y1 * scale)) + 1, int(x0 * scale):int(np.ceil(x1 * scale)) + 1]
             zz = zz[zz > 0]
             zmin, zmax = (float(zz.min()), float(zz.max())) if zz.size else (None, None)

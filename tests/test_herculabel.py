@@ -69,6 +69,34 @@ class Rules(unittest.TestCase):
         self.assertTrue(any("3D-prize flag" in b for b in R.check(CAT, forged)))
 
 
+    def test_a_normal_is_finite_and_of_unit_length(self):
+        for wrong in ([0.0, 0.0, 0.0], [2.0, 0.0, 0.0], [float("nan"), 0.0, 1.0], [0.6, 0.6, 0.6]):
+            r = row("PHercB", "zb", 5.0)
+            r["normals_zyx"] = [[1.0, 0.0, 0.0], wrong]
+            bad = R.check(CAT, R.from_rows(CAT, [r]))
+            self.assertTrue(any("normal" in b and "unit length" in b for b in bad), (wrong, bad))
+        r = row("PHercB", "zb", 5.0)
+        r["normals_zyx"] = [[0.6, 0.8, 0.0], [0.0, 0.6, 0.8]]
+        self.assertEqual(R.check(CAT, R.from_rows(CAT, [r])), [])
+        r["normals_zyx"] = None                                     # an annotation that lies on no surface
+        self.assertEqual(R.check(CAT, R.from_rows(CAT, [r])), [])
+
+    def test_a_point_or_a_normal_that_is_missing_is_named(self):
+        """A null in place of a point or of a normal (a table built by hand) is a problem of that row, not a crash."""
+        r = row("PHercB", "zb", 5.0)
+        good = R.from_rows(CAT, [r])
+        pts = good.column("points_zyx").to_pylist()
+        pts[0][1] = None
+        t = good.set_column(good.schema.get_field_index("points_zyx"), "points_zyx",
+                            pa.array(pts, good.schema.field("points_zyx").type))
+        self.assertTrue(any("not three numbers" in b for b in R.check(CAT, t)), R.check(CAT, t))
+        nrm = good.column("normals_zyx").to_pylist()
+        nrm[0][1] = None
+        t = good.set_column(good.schema.get_field_index("normals_zyx"), "normals_zyx",
+                            pa.array(nrm, good.schema.field("normals_zyx").type))
+        self.assertTrue(any("normal" in b for b in R.check(CAT, t)), R.check(CAT, t))
+
+
 class Guards(unittest.TestCase):
     def test_grand_prize_scroll_marked_not_gp_is_a_problem(self):
         cat = json.loads(json.dumps(CAT))

@@ -187,16 +187,49 @@ class OnePerSheet(unittest.TestCase):
         rows[B] = [holed, line("b-next-1", 112.0, 2)]
         self.assertEqual([i for i in ids(Q.one_per_sheet(table(cat, rows=rows), cat)) if i.startswith("b")], ["b-next-1"])
 
-    def test_a_chain_of_files_keeps_one_label_per_place(self):
-        """Three traces of one sheet, the third paired with the second only: its rows go with the second's place."""
+    def test_a_row_leaves_only_for_rows_that_stay(self):
+        """Three files in a chain, the third paired with the second only. A row of the second that left for the first
+        holds no place any more: a row of the third that lies on it stays, or the place would have no label at all.
+        A row of the third that lies on a row of the second that stayed leaves."""
         cat = catalogue()
         c = f"3d/9.36um/PHercB/{ZONE}/20260501-third.parquet"
-        cat["files"].append({"path": c, "zone": ZONE, "rows": 1, "same_sheet": [{"file": B, "share": 0.6}]})
+        cat["files"].append({"path": c, "zone": ZONE, "rows": 2, "same_sheet": [{"file": B, "share": 0.6}]})
         cat["files"][1]["same_sheet"].append({"file": c, "share": 0.6})
         rows = dict(ROWS)
-        rows[c] = [line("c-same", 102.0, 2), line("c-next", 124.0, 2)]
+        rows[B] = [line("b-on-first", 101.0, 2, n=8) | {"points_zyx": [[101.0, float(i), 2.0] for i in range(8)]
+                                                        + [[101.0, 400.0 + i, 2.0] for i in range(4)],
+                                                        "normals_zyx": [[1.0, 0.0, 0.0]] * 12},
+                   line("b-next-1", 112.0, 2)]
+        rows[c] = [line("c-where-b-left", 101.0, 2, y0=400.0, n=4),      # on the part of b-on-first that the first does not hold
+                   line("c-on-b-that-stays", 113.0, 2)]                  # on b-next-1, which stays
         t = Q.one_per_sheet(table(cat, files=(A, B, N, c), rows=rows), cat)
-        self.assertEqual([i for i in ids(t) if i.startswith("c")], ["c-next"])
+        self.assertNotIn("b-on-first", ids(t))                           # two thirds of it lie on the first trace
+        self.assertEqual([i for i in ids(t) if i.startswith("c")], ["c-where-b-left"])
+
+    def test_a_second_pass_changes_nothing(self):
+        cat = catalogue()
+        c = f"3d/9.36um/PHercB/{ZONE}/20260501-third.parquet"
+        cat["files"].append({"path": c, "zone": ZONE, "rows": 2, "same_sheet": [{"file": B, "share": 0.6}]})
+        cat["files"][1]["same_sheet"].append({"file": c, "share": 0.6})
+        rows = dict(ROWS)
+        rows[c] = [line("c-same", 102.0, 2), line("c-next", 113.0, 2)]
+        once = Q.one_per_sheet(table(cat, files=(A, B, N, c), rows=rows), cat)
+        self.assertEqual(ids(Q.one_per_sheet(once, cat)), ids(once))
+
+    def test_a_point_that_is_null_is_not_a_number(self):
+        """A row with a null in place of a point (a table built by hand): the point counts as one that is not a
+        number, the row keeps its other points and nothing is shifted to the next row."""
+        cat = catalogue()
+        t = table(cat)
+        pts = t.column("points_zyx").to_pylist()
+        k = t.column("scribble_id").to_pylist().index("b-same-1")
+        pts[k][3] = None
+        t = t.set_column(t.column_names.index("points_zyx"), "points_zyx", pa.array(pts, R.SCHEMA.field("points_zyx").type))
+        out = Q.one_per_sheet(t, cat)
+        self.assertEqual([i for i in ids(out) if i.startswith("b")], ["b-far", "b-next-1", "b-next-2"])
+        self.assertEqual(Q._rows_with_points(t).tolist(), [True] * t.num_rows)
+        only = t.slice(k, 1)
+        self.assertEqual(Q.one_per_place(only, cat=cat).num_rows, 1)
 
     def test_nothing_changes_without_a_pair_in_the_table(self):
         cat = catalogue()
@@ -269,6 +302,18 @@ class ThroughOnePerPlace(unittest.TestCase):
         self.assertNotIn("b-same-2", ids(t))
         self.assertIn("b-next-1", ids(t))
         self.assertIn("n-touch", ids(t))
+
+    def test_the_share_asked_of_one_per_place_holds_inside_a_zone_too(self):
+        """A row of the second trace with two fifths of its points on the first: kept at the default (half), dropped
+        when the caller asks for a stricter share."""
+        cat = catalogue()
+        rows = dict(ROWS)
+        part = line("b-part", 101.0, 2, n=10)
+        part["points_zyx"] = [[101.0, float(i), 2.0] for i in range(4)] + [[101.0, 400.0 + i, 2.0] for i in range(6)]
+        rows[B] = [part]
+        t = table(cat, files=(A, B), rows=rows)
+        self.assertIn("b-part", ids(Q.one_per_place(t, cat=cat)))
+        self.assertNotIn("b-part", ids(Q.one_per_place(t, cat=cat, max_share=0.2)))
 
     def test_a_table_without_its_files_passes_as_before(self):
         """Rows built by hand carry no file: the zones are still compared, the files of one zone are not."""

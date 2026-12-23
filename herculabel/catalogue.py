@@ -174,8 +174,9 @@ def zone_series(cat: dict, z: dict) -> str:
 
 def scan_problems(cat: dict) -> list:
     """A zone whose scan is not catalogued, whose declared series is not its scan's, or a file on a shelf of another
-    series than its zone's: one line per problem."""
-    out, series = [], {}
+    series than its zone's, or on the shelf of the other setting of the prize scans (8.64 um, 9.36 um): one line per
+    problem."""
+    out, series, um = [], {}, {}
     for z in cat["zones"]:
         zid = z.get("id") or "?"
         if z.get("scroll") not in cat["volumes"]:
@@ -187,7 +188,7 @@ def scan_problems(cat: dict) -> list:
             continue
         if z.get("series") not in (None, s):
             out.append(f"{zid}: series {z['series']!r} but its scan is {s!r}")
-        series[zid] = s
+        series[zid], um[zid] = s, float(zone_scan(cat, z)["um"])
     for f in cat.get("files", []):
         s = series.get(f.get("zone"))
         try:
@@ -196,6 +197,12 @@ def scan_problems(cat: dict) -> list:
             continue                                   # a path with no resolution folder takes its zone's series
         if s is not None and fs != s:
             out.append(f"{f['path']}: on a {fs} shelf but zone {f['zone']} is {s}")
+        elif s is not None:                            # the right series: the shelf of its scan's setting too
+            folder = next(x for x in f["path"].split("/")[:3] if x in SERIES)
+            want = part_of_um(um[f["zone"]])
+            if want is not None and PARTS.get(folder) != want:
+                out.append(f"{f['path']}: on the {folder} shelf but the scan of zone {f['zone']} is "
+                           f"{um[f['zone']]} um ({want})")
     return out
 
 

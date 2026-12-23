@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import shutil
 from collections import Counter
 from pathlib import Path
@@ -116,8 +117,16 @@ def add(root, vs: dict, cat: dict, aid: str, date: str, by: str, commit: str, no
 
 
 def save(root, vs: dict) -> Path:
+    """versions.json written whole or not at all: to a file beside it first, which then takes its place."""
     p = Path(root) / "versions.json"
-    p.write_text(json.dumps(vs, indent=1, sort_keys=True))
+    text = json.dumps(vs, indent=1, sort_keys=True)
+    tmp = p.with_name(f".versions.json.{os.getpid()}.tmp")
+    try:
+        tmp.write_text(text)
+        os.replace(tmp, p)
+    finally:
+        if tmp.exists():
+            tmp.unlink()
     return p
 
 
@@ -167,7 +176,9 @@ def bump(root, vs: dict, aid: str, change: str, by: str, date: str, commit: str,
          geometry_version: Optional[int] = None) -> int:
     """A new version of `aid`. replace: role -> a file (or folder) holding the new content; the current one moves to
     versions/<aid>/v<n>/ and the new content takes its place. add: role -> a path at the data root already written
-    (a new measure). Returns the new version number; versions.json is saved."""
+    (a new measure). Refused before any file moves when a new content, a current file or a path of `add` is not
+    there, or when the current version is already kept under versions/. Returns the new version number;
+    versions.json is saved."""
     if change not in CHANGES[1:]:
         raise ValueError(f"change {change!r}: one of {CHANGES[1:]}")
     root = Path(root)
@@ -177,6 +188,18 @@ def bump(root, vs: dict, aid: str, change: str, by: str, date: str, commit: str,
     missing = [r for r in replace if r not in old["files"]]
     if missing:
         raise ValueError(f"{aid}: nothing to replace for {missing}; give new roles in `add`")
+    for role, src in replace.items():                    # everything is looked at before any file moves
+        rel = old["files"][role]["path"]
+        if not src.exists():
+            raise FileNotFoundError(f"{src}: the new content of {role} is not there; nothing was moved")
+        if not (root / rel).exists():
+            raise FileNotFoundError(f"{root / rel}: the current {role} of {aid} is not there; nothing was moved")
+        if (root / f"versions/{aid}/v{n}/{rel}").exists():
+            raise FileExistsError(f"{root / f'versions/{aid}/v{n}/{rel}'}: version {n} of {aid} is already kept "
+                                  "there; nothing was moved")
+    for role, rel in (add or {}).items():
+        if not (root / rel).exists():
+            raise FileNotFoundError(f"{root / rel}: the new {role} of {aid} is not there; nothing was moved")
     files = json.loads(json.dumps(old["files"]))
     for role, src in replace.items():
         rel = old["files"][role]["path"]
@@ -192,9 +215,9 @@ def bump(root, vs: dict, aid: str, change: str, by: str, date: str, commit: str,
         if (root / rel).is_dir():
             files[role]["contents"] = masks_of(root / rel)
     for role, rel in (add or {}).items():
-        if not (root / rel).exists():
-            raise FileNotFoundError(root / rel)
         files[role] = {"path": rel, "sha256": sha256(root / rel)}
+        if (root / rel).is_dir():
+            files[role]["contents"] = masks_of(root / rel)
     vs["annotations"][aid]["versions"].append({
         "version": n + 1, "date": date, "by": by, "commit": commit, "changes": [change], "note": note,
         "geometry_version": old.get("geometry_version") if geometry_version is None else geometry_version,
@@ -263,10 +286,13 @@ def check(root, vs: dict) -> List[str]:
                 p = root / f["path"]
                 if not p.exists():
                     out.append(f"{aid} v{e['version']}: {role} {f['path']} is missing")
-                elif f.get("sha256") and sha256(p) != f["sha256"]:
+                    continue
+                if f.get("sha256") and sha256(p) != f["sha256"]:
                     out.append(f"{aid} v{e['version']}: {role} {f['path']} changed without a new version")
                 for m, h in (f.get("contents") or {}).items():
-                    if sha256(p / m) != h:
+                    if not (p / m).is_file():
+                        out.append(f"{aid} v{e['version']}: {role} {f['path']}/{m} is missing")
+                    elif sha256(p / m) != h:
                         out.append(f"{aid} v{e['version']}: {role} {f['path']}/{m} changed without a new version")
     return out
 
