@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.23.3** · latest change: [5954242](https://github.com/dreamskid/herculabels/commit/5954242) The figures on the model maps judged by a person's labels, and the number of atlas scrolls, are counted at each release<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.23.3** · latest change: [25e450a](https://github.com/dreamskid/herculabels/commit/25e450a) Version 2026.12.23.3: normals that rested on a missing or collapsed vertex of a surface mesh<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. Labels on other scans of
 the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) sit on shelves of their own,
