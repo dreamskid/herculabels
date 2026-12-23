@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.23.2** · latest change: [e7c8ea1](https://github.com/dreamskid/herculabels/commit/e7c8ea1) The two settings of the prize scans (8.64 um at 116 keV, 9.36 um at 113 keV) can be read apart<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.23.2** · latest change: [c66ccbb](https://github.com/dreamskid/herculabels/commit/c66ccbb) Version 2026.12.23.2: the two settings of the prize scans (8.64 um at 116 keV, 9.36 um at 113 keV) are told apart in the loader, the viewer and the README<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. Labels on other scans of
 the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) sit on shelves of their own,
