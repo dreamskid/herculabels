@@ -287,6 +287,8 @@ are never mixed with the prize scans:
 - Points and every length (`ink_depth_vx`, the geometry's faces, gaps and thicknesses) are in level-0 voxels of their
   own scan. On the 2.40 um scans the CT is read at pyramid level 2 (9.6 um, the prize scans' scale) and the lengths
   are written back in level-0 voxels; `query.rescale(table, 2)` gives points and lengths in level-2 voxels, once.
+  The tolerances the measures state in voxels (3 voxels, 10 voxels, 64 voxels) are counted at the level read: on
+  these scans 3 voxels are 12 voxels of the scan, about the same length as on the prize scans.
 - The sheet geometry of these scans is measured with their own CT thresholds (catalogue `volumes`, `ct_thresholds`:
   air, papyrus, minimum edge), set from the grey levels of each scan along the normals of its labels.
 - `prize_3d` follows the same rule as on the prize scans (a model chain cleared of the reserved thirds, outside the
@@ -358,7 +360,9 @@ person drew or checked them.
   | PHerc. 0841 | `20260319124803`, 2.403 um | 9.366 um, `3d/9.36um/` | `20260319124803-to-20250821151531-r2` |
 
   The written face is `face_offset`, measured per point as for every zone. File by file, the points of a map lie
-  this far from it (the voxel is the one of the shelf's scan):
+  this far from it (the voxel is the one of the shelf's scan). The last column counts the files whose median is above
+  3 voxels of the pyramid level the CT was read at, the length `share_over_3vx` counts in `catalogue.json`: 3 voxels
+  of an 8.64 or 9.36 µm scan, 12 voxels of a 2.40 µm scan (read at level 2):
 
 <!-- MAPFACE -->
 | Zone | Scroll | Files | Median distance from a file's points to the written face, smallest to largest file | Files above 3 voxels |
@@ -716,8 +720,8 @@ The sheet's thickness is not a condition: it is read on the back of the sheet, w
 the written face (`merged_suspect` reports a thick sheet). A point then keeps its class only where, among the decided
 points of the 9 around it on its row (3 × 3 cells in 2D), at least 3 are decided and 2/3 hold it; undecided points do
 not vote. A packed contact is a patch, not a point. Per row, `geometry/<same path>.packing.parquet` gives one class when
-at least 5 decided points spanning 10 voxels or more agree at 75 %, else undecided, with the share of each class: a
-long stroke can cross both air and a pack.
+it holds at least 75 % of the row's points, at least 5 of them are decided and the row spans 10 voxels or more, else
+undecided, with the share of each class: a long stroke can cross both air and a pack.
 
 By scroll, on the ink points (face measured: read on the stroke, else the trace; against the ink: what lies against
 the written face; behind the sheet: air or a neighbouring sheet behind it):
