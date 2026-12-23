@@ -90,7 +90,8 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
     is set or `zones` names them. include_model_maps: also the team's model maps (see `files`); they are read too when
     `zones` names them or `categories` asks "model_labels". documented_only: keep only
     zones whose clean model chain is documented (reserved_model_basis "documented"), not inferred. one_per_place: where
-    several sources annotate the same papyrus, keep one (the zones in `prefer` first; see `one_per_place`).
+    several sources annotate the same papyrus, keep one (the zones in `prefer` first; see `one_per_place`), and where
+    two files of a model-map zone trace the same sheet, keep one label per place (see `one_per_sheet`).
     versions: annotation id -> version to read (the latest elsewhere); every row carries `annotation`,
     `annotation_version` and `geometry_version` (see `versions_read`), and `source_file` (the catalogue path; for an
     earlier version read by a pin, the path it had when it was current) and `source_row` (its row in that file), the
@@ -359,7 +360,9 @@ def one_per_place(table: pa.Table, prefer: Optional[Iterable[str]] = None, near_
     `across_vx` voxels along the normal (sheets lie 5 to 6 voxels apart, so the next sheet is another place) and within
     `near_vx` voxels along the sheet (a source whose lines lie up to about 2 near_vx apart still holds the papyrus
     between them). A point without a normal on either side is near within `across_vx` in every direction. Rows of the
-    same source never remove each other. `near_vx` and `across_vx` are voxels of the prize scans (each in its own
+    same source never remove each other, with one exception taken first: the files of a model-map zone that the
+    catalogue states on one sheet (`one_per_sheet`; needs the `source_file` column that `load` gives, and is left out
+    for a table without it). `near_vx` and `across_vx` are voxels of the prize scans (each in its own
     voxels, 8.64 um or 9.36 um): on a scan of
     another series, or a rescaled table, they are turned into the table's voxels (voxel_factor; `cat` gives the scans'
     voxel sizes, the package's catalogue by default). Needs scipy."""
@@ -367,8 +370,15 @@ def one_per_place(table: pa.Table, prefer: Optional[Iterable[str]] = None, near_
     from scipy.spatial import cKDTree
     if table.num_rows == 0:
         return table
+    if "source_file" in table.column_names:              # two traces of one sheet inside a zone, first
+        table = one_per_sheet(table, cat)
+        if table.num_rows == 0:
+            return table
     prefer = list(prefer or [])
     zones = table.column("zone").to_pylist()
+    if len(set(zones)) == 1:                             # one source: its rows never remove each other; as below,
+        has = _rows_with_points(table)                   # a row without a point that is a number leaves
+        return _filter_rows(table, has)
     cats = table.column("category").to_pylist()
     scrolls = table.column("scroll").to_pylist()
     pts = table.column("points_zyx").to_pylist()
@@ -428,6 +438,168 @@ def one_per_place(table: pa.Table, prefer: Optional[Iterable[str]] = None, near_
 
 
 _keep_one_per_place = one_per_place
+
+
+# Two files of a zone that the catalogue states on one sheet for this share or more of either file's points are two
+# traces of that sheet; under it, two neighbouring sheets pressed together in places, which stay two places.
+SAME_SHEET_SHARE = 0.2
+_BLOCK = 50_000                                          # points compared at a time (bounds the memory of a large file)
+
+
+def same_sheet_pairs(cat: dict, min_share: float = SAME_SHEET_SHARE) -> Dict[str, set]:
+    """file path -> the files the catalogue states on one sheet with it (`same_sheet` of each file) for `min_share` or
+    more of either file's points. Empty for a catalogue without that measure."""
+    out: Dict[str, set] = {}
+    for f in list(cat.get("files", [])) + list(cat.get(C.MODEL_MAP_FILES, [])):
+        listed = f.get("same_sheet")
+        if not isinstance(listed, list):                 # absent, or "not measured"
+            continue
+        for e in listed:
+            if e["share"] >= min_share:
+                out.setdefault(f["path"], set()).add(e["file"])
+                out.setdefault(e["file"], set()).add(f["path"])
+    return out
+
+
+def _filter_rows(table: pa.Table, keep, stretch: int = 4096) -> pa.Table:
+    """`table.filter(keep)` that copies only the stretches of rows where a row leaves (rows dropped less than
+    `stretch` rows apart are one stretch); the rest are slices of the table, so a large table that loses the rows of
+    two files is not held twice."""
+    import numpy as np
+    keep = np.asarray(keep, bool)
+    gone = np.flatnonzero(~keep)
+    if not len(gone):
+        return table
+    first = np.concatenate([[0], np.flatnonzero(np.diff(gone) > stretch) + 1])
+    last = np.concatenate([first[1:], [len(gone)]])
+    pieces, at = [], 0
+    for a, b in zip(first, last):
+        lo, hi = int(gone[a]), int(gone[b - 1]) + 1
+        if lo > at:
+            pieces.append(table.slice(at, lo - at))
+        pieces.append(table.slice(lo, hi - lo).filter(pa.array(keep[lo:hi])))
+        at = hi
+    if at < table.num_rows:
+        pieces.append(table.slice(at))
+    return pa.concat_tables(pieces)
+
+
+def _rows_with_points(table: pa.Table):
+    """For each row, whether it has a point that is a number (chunk by chunk: a large table is never held twice)."""
+    import numpy as np
+    out = []
+    for chunk in table.column("points_zyx").chunks:
+        n_p = pc.list_value_length(chunk).fill_null(0).to_numpy(zero_copy_only=False).astype(np.int64)
+        ok = np.isfinite(chunk.flatten().flatten().to_numpy(zero_copy_only=False).reshape(-1, 3)).all(1)
+        out.append(np.bincount(np.repeat(np.arange(len(n_p)), n_p), weights=ok, minlength=len(n_p)) > 0)
+    return np.concatenate(out) if out else np.zeros(0, bool)
+
+
+def _flat_points(table: pa.Table):
+    """(points [n, 3], normals [n, 3] with NaN where a row has none, the row of each point) of a table's rows; points
+    that are not numbers are left out."""
+    import numpy as np
+    pts, nrm = table.column("points_zyx").combine_chunks(), table.column("normals_zyx").combine_chunks()
+    n_p = pc.list_value_length(pts).fill_null(0).to_numpy(zero_copy_only=False).astype(np.int64)
+    n_n = pc.list_value_length(nrm).fill_null(0).to_numpy(zero_copy_only=False).astype(np.int64)
+    p = pts.flatten().flatten().to_numpy(zero_copy_only=False).reshape(-1, 3)
+    q = nrm.flatten().flatten().to_numpy(zero_copy_only=False).reshape(-1, 3)
+    n = np.full(p.shape, np.nan, p.dtype)
+    same = n_n == n_p                                    # a row whose normals do not match its points has none
+    n[np.repeat(same, n_p)] = q[np.repeat(same, n_n)]
+    owner = np.repeat(np.arange(table.num_rows), n_p)
+    ok = np.isfinite(p).all(1)
+    return p[ok], n[ok], owner[ok]
+
+
+def _on_sheet(points, other_points, other_normals, along: float, plane: float, neighbours: int = 8):
+    """For each point, whether the other file has a point within `along` voxels of it along that point's normal and
+    `plane` voxels in its plane (the `neighbours` nearest are looked at). A point of the other file without a normal
+    counts within `along` in every direction. The rule of the catalogue's `same_sheet` measure."""
+    import numpy as np
+    from scipy.spatial import cKDTree
+    out = np.zeros(len(points), bool)
+    if not len(points) or not len(other_points):
+        return out
+    tree, k = cKDTree(other_points), min(neighbours, len(other_points))
+    reach = float(np.hypot(along, plane))
+    for a in range(0, len(points), _BLOCK):
+        s = np.asarray(points[a:a + _BLOCK], np.float64)
+        d, i = tree.query(s, k=k, distance_upper_bound=reach)
+        d, i = d.reshape(len(s), k), i.reshape(len(s), k)
+        found = np.isfinite(d)
+        j = np.where(found, i, 0)
+        v = s[:, None, :] - other_points[j]
+        n = np.asarray(other_normals[j], np.float64)
+        has = np.isfinite(n).all(2)
+        across = np.abs((v * np.where(has[..., None], n, 0)).sum(2))
+        side = np.sqrt(np.maximum((v ** 2).sum(2) - across ** 2, 0))
+        out[a:a + _BLOCK] = (found & np.where(has, (across <= along) & (side <= plane), d <= along)).any(1)
+    return out
+
+
+def _voxel_um(table: pa.Table, scroll: str, zone: str, cat: dict) -> float:
+    """The size in micrometres of one voxel of the table's points for `zone` on `scroll`: its scan's (C.zone_scan),
+    times 2**level for a rescaled table."""
+    z = next((x for x in cat.get("zones", []) if x.get("id") == zone), None)
+    try:
+        v = C.zone_scan(cat, z) if z is not None else cat["volumes"][scroll]
+    except KeyError:                                     # a scan not catalogued: the scroll's catalogued scan
+        v = cat["volumes"][scroll]
+    lv = (table.schema.metadata or {}).get(LEVEL_KEY)
+    return float(v["um"]) * (2 ** int(lv) if lv else 1)
+
+
+def one_per_sheet(table: pa.Table, cat: Optional[dict] = None, min_share: float = SAME_SHEET_SHARE,
+                  max_share: float = 0.5) -> pa.Table:
+    """One label per place among the files of a zone that trace the same sheet. A model map comes one file per segment;
+    where a sheet was traced twice, the catalogue says so per file (`same_sheet`) and the map's ink of that place is in
+    the zone twice. Among the files the catalogue states on one sheet for `min_share` or more of either file's points,
+    the file that comes first by name is kept whole (the names begin with the date of the trace: the earlier trace),
+    and a row of a later file is dropped when more than `max_share` of its points lie on the sheet of a file of its
+    pair that comes before it. "On the sheet" is the catalogue's own rule (`same_sheet` of the catalogue: 28 um along
+    the other file's normal, 56 um in its plane), in micrometres, so it means the same on every scan and on a rescaled
+    table. Rows of the later file that lie on another sheet stay; files that only touch a neighbour in places are not
+    compared. The pairs are the catalogue's (`cat`, the package's by default), measured on the current version of each
+    file. Needs the `source_file` column that `load` gives (the catalogue path of each row's file), and scipy."""
+    import numpy as np
+    if "source_file" not in table.column_names:
+        raise ValueError("one_per_sheet needs the `source_file` column that load() gives each row (the catalogue path "
+                         "of its file)")
+    cat = C.load() if cat is None else cat
+    pairs = same_sheet_pairs(cat, min_share)
+    if table.num_rows == 0 or not pairs:
+        return table
+    rule = cat.get("same_sheet") or {}
+    if not {"along_normal_um", "in_plane_um"} <= set(rule):
+        raise ValueError("the catalogue lists files on one sheet (`same_sheet` of its files) without the rule of that "
+                         "measure (`same_sheet` of the catalogue: along_normal_um, in_plane_um)")
+    files = np.asarray(table.column("source_file").to_pylist(), dtype=object)
+    index = {f: np.flatnonzero(files == f) for f in sorted(set(files.tolist()) & set(pairs))}
+    flat = {}
+
+    def points_of(f):
+        if f not in flat:
+            flat[f] = _flat_points(table.take(pa.array(index[f])))
+        return flat[f]
+
+    keep = np.ones(table.num_rows, bool)
+    for f, rows in index.items():
+        before = [b for b in sorted(pairs[f]) if b in index and b < f]
+        if not before:
+            continue
+        first = table.slice(int(rows[0]), 1)
+        um = _voxel_um(table, first.column("scroll")[0].as_py(), first.column("zone")[0].as_py(), cat)
+        along, plane = rule["along_normal_um"] / um, rule["in_plane_um"] / um
+        p, _, owner = points_of(f)
+        on = np.zeros(len(p), bool)
+        for b in before:
+            bp, bn, _ = points_of(b)
+            on |= _on_sheet(p, bp, bn, along, plane)
+        count = np.bincount(owner, minlength=len(rows))
+        share = np.bincount(owner, weights=on, minlength=len(rows)) / np.maximum(count, 1)
+        keep[rows[share > max_share]] = False
+    return _filter_rows(table, keep)
 
 
 def to_stos(table: pa.Table, out) -> Path:

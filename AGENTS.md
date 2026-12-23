@@ -72,7 +72,9 @@
   `reserved_model` is `no` for every model map; `reserved_model_basis` is `documented` only for the scrolls the
   organisers were asked about, `inferred` for the others (`documented_only=True` leaves those out).
   Two files of a zone can lie on one sheet (the same ink twice): per file, `same_sheet` in the catalogue lists the
-  other files it lies on and the share of its points that do. `one_per_place` never removes rows of one zone.
+  other files it lies on and the share of its points that do. `one_per_place=True` (or `query.one_per_sheet(rows)`)
+  keeps one label per place there: the first file by name whole, and of a later file the rows with half or less of
+  their points on its sheet (pairs on one sheet for a fifth or more only).
 - Trust modes: `query.with_mode(root, rows)` appends `mode` (`sure_human`: drawn, read or approved by a person, the
   viewer's « Sure · human » line; `sure_model`: a model-map row a person's labels of the same segment confirm;
   `not_sure`: a model's label nobody checked, or a zone under its author's caution; `junk`: a model-map row a
@@ -83,7 +85,8 @@
   what a person stands behind: `modes=["sure_human", "sure_model"]`.
 - Density: sources differ in points per voxel of stroke (`ink_point_spacing_vx` per file in the catalogue); weight per
   point only after accounting for it.
-- One per place: `one_per_place=True` (needs scipy) compares points on the sheet: 2.5 voxels across, 14 along.
+- One per place: `one_per_place=True` (needs scipy) compares points on the sheet: 2.5 voxels across, 14 along,
+  between sources; inside a model-map zone, between the files the catalogue states on one sheet (28 um, 56 um).
 - Never treat `halo` (unlabelled) as a negative.
 - `prize_3d` is computed from the catalogue; recompute with `herculabel.records.with_prize_flags` after editing zones.
 - 3D prize in 2D: `prize_3d.png` on each canvas of a Grand Prize scroll; take paint only where it is white.

@@ -384,11 +384,17 @@ person drew or checked them.
   point within 28 µm of it along the normal and within 56 µm in its plane; one point in ten is measured, and shares
   under 2 % are not listed. A share of a few percent is not by itself a second trace: on PHerc. 1667 neighbouring
   segments lie a median 113 to 130 µm apart, and about a tenth of the footprint two of them have in common is closer
-  than 28 µm. Nothing is removed, and `one_per_place` never removes rows of one zone: to keep one label per place,
-  leave out one file of a pair. A person's labels judge a file, not its twin: on PHerc. 0139, `20260126000000` is
-  judged and `20260325000000`, on the same sheet for seven tenths of its points, is not, so the same ink can be
-  `sure_model` in the first and `not_sure` in the second. Where a zone has more than four such pairs (the many
-  small segments of a fragment overlap), the table counts them and names the largest; every pair is in the catalogue.
+  than 28 µm. Nothing is removed from the files. To keep one label per place, `query.load(..., one_per_place=True)`,
+  or `query.one_per_sheet(rows)` alone, takes the files the catalogue states on one sheet for a fifth or more of
+  either file's points: the file that comes first by name (the earlier trace) is kept whole, and a row of a later
+  file is dropped when more than half of its points lie on the earlier file's sheet. A row with half or less of its
+  points there stays whole, so a part of the doubling remains at the edges of the shared area; files that only touch
+  a neighbour in places are not compared. A person's labels judge a file, not its twin: on PHerc. 0139,
+  `20260126000000` (the team's trace w045) is judged and `20260325000000` (w046), on the same sheet for seven tenths
+  of its points, is not, so the same ink can be `sure_model` in the first and `not_sure` in the second; the other
+  pair there is `20260108000000` (w041) and `20260206000000` (w042). Where a zone has more than four such pairs (the
+  many small segments of a fragment overlap), the table counts them and names the largest; every pair is in the
+  catalogue.
 
 <!-- SAME_SHEET -->
 | Zone | Files | On one sheet for a fifth or more (share of each file) | Other files within 28 µm of a neighbour in places (largest share) |
@@ -860,7 +866,9 @@ annotation per place, `query.load(..., one_per_place=True)` takes the sources in
 first, then ink drawn on a fine scan, drawn by hand, read letters, painted with a model's help, winners' maps, labels
 placed by a program. A row is dropped when more than half of its points lie near a point of a source already kept on
 the same scroll, "near" measured on the sheet: within 2.5 voxels along the normal (the next sheet, 5 to 6 voxels away,
-is another place) and 14 voxels along the sheet (`across_vx`, `near_vx` of `query.one_per_place`).
+is another place) and 14 voxels along the sheet (`across_vx`, `near_vx` of `query.one_per_place`). Rows of one source
+never remove each other, with one exception taken first: two files of a model-map zone that trace the same sheet
+(`query.one_per_sheet`, under « On one sheet twice » above).
 
 ```python
 rows = query.load(root, scroll="PHerc0009B", one_per_place=True, prefer=["studio_pherc0009b"])
@@ -882,6 +890,7 @@ rows = query.with_geometry(root, query.load(root, scroll="PHerc0814", prize_3d=T
 maps = query.load(root, series="fine_2.4um", zones=["team_2um_map_pherc1667"])    # the zone named: its maps only
 maps = query.with_scores(root, maps)            # adds `score`: the map's 0-255 value at every point
 maps = query.load(root, zones=["team_2um_map_pherc0814"])      # a scroll of the prize scans: no series to name
+maps = query.load(root, zones=["team_2um_map_pherc0139"], one_per_place=True)   # a sheet traced twice: one label per place
 ```
 
 **Trust modes.** Who stands behind each row, and a load by mode:
