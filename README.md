@@ -263,7 +263,7 @@ voxels of another ink row of the same file, so no ink is lost; the catalogue cou
 ## The two settings of the prize scans (`8.64um/`, `9.36um/`)
 
 The prize scans come at two settings, each on its own shelf: 8.64 um at 116 keV and 9.36 um at 113 keV. A scroll lies
-in one of them. The hand labels each holds in this release (the model maps are counted apart):
+in one of them. The labels each holds in this release (the model maps are counted apart):
 
 <!-- SCANS -->
 | Shelf | `query.load(series=...)` | Scan | Scrolls | Files | Rows | Ink rows | Blank rows | Allowed for the 3D prize | Letters |

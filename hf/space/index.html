@@ -1439,6 +1439,13 @@ function scrollsOfSeries(series, canvases, files, zones){
   return [...out].sort();
 }
 // the same for one tab of the viewer: a scan setting of the prize series, or another shelf
+// the shelf to open for a scroll: the wanted one when the scroll has a canvas or a file there, else the first shelf
+// (in the order of the tabs) that holds it; an unknown scroll keeps the wanted one. A link made before each prize
+// setting had its shelf names a scroll of the 8.64 um scans without a shelf, or with the joint one.
+function shelfOfScroll(scroll, wanted, canvases, files, zones){
+  const held = SHELVES.map(s => s[0]).filter(k => scrollsOfShelf(k, canvases, files, zones).includes(scroll));
+  return !held.length || held.includes(wanted) ? wanted : held[0];
+}
 function scrollsOfShelf(shelf, canvases, files, zones){
   const out = new Set();
   for (const c of canvases) if (shelfOfUm((zones[c.zone] && zones[c.zone].um) || 9) === shelf) out.add(c.scroll);
@@ -1750,6 +1757,8 @@ function applyHash(p){
         ST.viewMode = 'ct';
       }
       ST.depth = DEPTH_KEYS.includes(p.depth) ? p.depth : 'mean';
+    } else if (ST.scroll) {
+      ST.series = shelfOfScroll(ST.scroll, ST.series, C, ONLY3D, Z);
     }
   }
   ST.letterGlyph = GREEK.includes(p.glyph) ? p.glyph : 'ALL';
