@@ -600,7 +600,8 @@ scan (32 voxels a side), in two ways:
   direction of the axis (|cos| ≥ 0.3). On a flattened scroll the axis can lie in the plane of the sheet, and this
   measure then abstains;
 - each measure gives +1 when at least 75 % of the voting points have their normal pointing into the roll, −1 at most
-  25 %, else no decision; it abstains when fewer than half of the points vote. Where both decide, they agree on every
+  25 %, else no decision; it abstains when fewer than half of the points whose normal can be used vote (a mostly
+  horizontal normal for the exit distance, a normal with a horizontal part for the axis). Where both decide, they agree on every
   canvas of this release. Per file, `written_side_detail.toward_axis_voters` gives the share of points that can vote
   on the axis, and `axis_basis` says why the axis measure abstains where it does.
 
