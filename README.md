@@ -317,6 +317,11 @@ person drew or checked them.
   lines and blank lines, lifted on the segment's mesh). Holes of a stroke narrower than 0.10 mm are filled before
   its centre line is taken, as for hand labels, so a few ink points lie where the map is under 128 (last column of
   the table); no blank point is above 50.
+- **Canvas pixel.** The rules above are lengths on the papyrus, so they need the size of a canvas pixel there. It is
+  measured on the segment's mesh: a segment is not always drawn one voxel of its fine scan to the pixel. The segments
+  drawn coarser are named in their zone's `note` (`catalogue.json`, `zones`) with the measured pixel and what their
+  map holds; their files were built again with it, and the note of their current version (`versions.json`) states
+  the pixel and the rows of both versions.
 - **Scores.** The map's own value (0 to 255) at every point is in `scores/<rows path>.scores.parquet` (`source_file`,
   `source_row`, `score`: one list per row, aligned with `points_zyx`); `query.with_scores(root, rows)` appends it to
   loaded rows. A stricter cut can be drawn from it; a looser one cannot (no point exists in the unlabelled band).

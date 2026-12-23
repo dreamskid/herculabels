@@ -537,6 +537,41 @@ class Version(unittest.TestCase):
         self.assertEqual(herculabel.__version__, re.search(r'^version = "([^"]+)"', pyproject, re.M).group(1))
 
 
+
+class SaveThroughALink(unittest.TestCase):
+    """versions.json of a data root may be a link to the record kept elsewhere (a stage folder linking the kept
+    record): saving writes the record the link points to and leaves the link in place. Found 2026-12-23: the save
+    put a separate file in place of the link, and the kept record no longer followed."""
+
+    def test_the_kept_record_is_written_and_the_link_stays(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from herculabel import versions as V
+        with tempfile.TemporaryDirectory() as d:
+            kept, stage = Path(d) / "kept", Path(d) / "stage"
+            kept.mkdir(); stage.mkdir()
+            (kept / "versions.json").write_text(json.dumps({"annotations": {}}))
+            (stage / "versions.json").symlink_to(kept / "versions.json")
+            V.save(stage, {"annotations": {"a": {"versions": []}}})
+            self.assertTrue((stage / "versions.json").is_symlink())
+            self.assertEqual(json.loads((kept / "versions.json").read_text()), {"annotations": {"a": {"versions": []}}})
+            self.assertEqual(sorted(p.name for p in kept.iterdir()), ["versions.json"])        # no temporary file left
+            self.assertEqual(sorted(p.name for p in stage.iterdir()), ["versions.json"])
+
+    def test_a_plain_file_is_replaced_whole(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from herculabel import versions as V
+        with tempfile.TemporaryDirectory() as d:
+            V.save(d, {"annotations": {}})
+            V.save(d, {"annotations": {"a": {"versions": []}}})
+            self.assertFalse((Path(d) / "versions.json").is_symlink())
+            self.assertEqual(json.loads((Path(d) / "versions.json").read_text()), {"annotations": {"a": {"versions": []}}})
+            self.assertEqual(sorted(p.name for p in Path(d).iterdir()), ["versions.json"])
+
+
 if __name__ == "__main__":
     unittest.main()
 

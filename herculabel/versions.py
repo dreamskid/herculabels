@@ -117,13 +117,15 @@ def add(root, vs: dict, cat: dict, aid: str, date: str, by: str, commit: str, no
 
 
 def save(root, vs: dict) -> Path:
-    """versions.json written whole or not at all: to a file beside it first, which then takes its place."""
+    """versions.json written whole or not at all: to a file beside it first, which then takes its place. Where
+    versions.json is a link to a record kept elsewhere, that record is the one written and the link stays."""
     p = Path(root) / "versions.json"
+    real = p.resolve() if p.is_symlink() else p
     text = json.dumps(vs, indent=1, sort_keys=True)
-    tmp = p.with_name(f".versions.json.{os.getpid()}.tmp")
+    tmp = real.with_name(f".versions.json.{os.getpid()}.tmp")
     try:
         tmp.write_text(text)
-        os.replace(tmp, p)
+        os.replace(tmp, real)
     finally:
         if tmp.exists():
             tmp.unlink()
