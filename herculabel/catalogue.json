@@ -1047,7 +1047,7 @@
     "https://huggingface.co/datasets/paranke/vesuvius-814-841-9b-studio-training-data"
    ],
    "status": "built",
-   "note": "",
+   "note": "on 48 of the zone's 57 winding canvases (full-814-native-acw-20260921-wNNN) a canvas pixel is not square on the papyrus by more than 10 %, as the source's meshes are (measured between neighbouring vertices of each kept surface): 46 are 10 to 24 % longer along the rows than down the columns, and w019 and w020 are 17 and 12 % longer down the columns. Each canvas's pixel_um is the mean of the two sides, within 2 %. The 3D points are placed vertex by vertex and do not depend on it; a length read on the 2D canvas with pixel_um alone does",
    "credits": {
     "model_assisted_strokes": "Priyank Aranke (Studio training data)",
     "halo": "Priyank Aranke (Studio training data)",
@@ -1104,7 +1104,7 @@
     "https://huggingface.co/datasets/paranke/vesuvius-814-841-9b-studio-training-data"
    ],
    "status": "built",
-   "note": "",
+   "note": "on 47 of the zone's 55 winding canvases (full-841-native-acw-20260921-wNNN) a canvas pixel is 10 to 18 % longer along the rows than down the columns on the papyrus, as the source's meshes are (measured between neighbouring vertices of each kept surface). Each canvas's pixel_um is the mean of the two sides, within 3 %. The 3D points are placed vertex by vertex and do not depend on it; a length read on the 2D canvas with pixel_um alone does",
    "credits": {
     "model_assisted_strokes": "Priyank Aranke (Studio training data)",
     "halo": "Priyank Aranke (Studio training data)",
@@ -2343,7 +2343,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1667/segments/"
    ],
    "status": "built",
-   "note": "ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's 2.399 um canvas); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.399 um scan and kept there, in its level-0 voxels (no registration). Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added",
+   "note": "ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's canvas on the 2.399 um scan); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.399 um scan and kept there, in its level-0 voxels (no registration). Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added",
    "credits": {
     "model_labels": "Vesuvius Challenge team (map); placed in 3D by this library"
    },
@@ -2380,7 +2380,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHercParis4/segments/"
    ],
    "status": "ready",
-   "note": "ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's 2.4 um canvas); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.4 um scan 20260411134726 and kept there, in its level-0 voxels (no registration). Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added",
+   "note": "ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's canvas on the 2.4 um scan); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.4 um scan 20260411134726 and kept there, in its level-0 voxels (no registration). Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added",
    "credits": {
     "model_labels": "Vesuvius Challenge team (map); placed in 3D by this library"
    },
@@ -2417,7 +2417,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0139/segments/"
    ],
    "status": "built",
-   "note": "ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's 2.399 um canvas); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.399 um scan and carried to the 9.362 um scan by the team's registration 20260102150214-to-20250728140407-r2; the points lie a median 1 to 2 voxels from the written face, file by file (measured per point: face_offset in geometry/). Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added",
+   "note": "ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's canvas on the 2.399 um scan); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.399 um scan and carried to the 9.362 um scan by the team's registration 20260102150214-to-20250728140407-r2; the points lie a median 1 to 2 voxels from the written face, file by file (measured per point: face_offset in geometry/). Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added",
    "credits": {
     "model_labels": "Vesuvius Challenge team (map); placed in 3D by this library"
    },
@@ -2454,7 +2454,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0500P2/segments/"
    ],
    "status": "built",
-   "note": "ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's 2.215 um canvas); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.215 um scan 20250526151718 and carried to the 9.362 um scan by the team's registration 20250526151718-to-20250820143440-r2, the one this library uses for the scroll's fine labels; the distance to the written face is measured per point (face_offset in geometry/). Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added",
+   "note": "ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's canvas on the 2.215 um scan); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.215 um scan 20250526151718 and carried to the 9.362 um scan by the team's registration 20250526151718-to-20250820143440-r2, the one this library uses for the scroll's fine labels; the distance to the written face is measured per point (face_offset in geometry/). Segment 20250611171318 is drawn 1.40 voxels of the fine scan to the canvas pixel (3.11 um, measured on its mesh): built again on 2026-12-23 with that pixel (version 2). The other files, but 20250611171745 (2.38 um to the pixel), were converted with a pixel of 2.399 um where their canvases have about 2.2 um (their points lie 23 to 24 um apart, 26 on the other scrolls): blank is kept 0.14 mm or more from ink and strokes 0.09 mm wide or more are taught. Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added",
    "credits": {
     "model_labels": "Vesuvius Challenge team (map); placed in 3D by this library"
    },
@@ -2491,7 +2491,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0814/segments/"
    ],
    "status": "built",
-   "note": "ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's 2.399 um canvas); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.399 um scan 20260309142202 and carried to the 9.362 um scan by the team's registration 20260309142202-to-20250804134230-r2, the one this library uses for the scroll's fine labels; the distance to the written face is measured per point (face_offset in geometry/). Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added",
+   "note": "ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's canvas on the 2.399 um scan); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.399 um scan 20260309142202 and carried to the 9.362 um scan by the team's registration 20260309142202-to-20250804134230-r2, the one this library uses for the scroll's fine labels; the distance to the written face is measured per point (face_offset in geometry/). Six segments (20250928235954, 20260225160055, 20260226110425, 20260226113324, 20260226121302, 20260226123353) are drawn 3.9 voxels of the fine scan to the canvas pixel (9.4 um, measured on their mesh): the 2 um model read them four times coarser than the scale it was trained at. Their maps hold 2 to 23 ink rows each over 316 to 482 mm2 (0.7 to 1.1 ink rows per mm2 on the 13 other segments), and four of them lie on a sheet another segment of the zone also traces (same_sheet). Built again on 2026-12-23 with the measured pixel (version 2; version 1 applied the rules in millimetres 3.9 times too large). Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added",
    "credits": {
     "model_labels": "Vesuvius Challenge team (map); placed in 3D by this library"
    },
@@ -2528,7 +2528,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0009B/segments/"
    ],
    "status": "built",
-   "note": "ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's 2.401 um canvas); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.401 um scan 20250820154339 and carried to the 8.64 um scan by the team's registration 20250521125136-to-20250820154339-r2 (run backward), the one this library uses for the scroll's fine labels; the distance to the written face is measured per point (face_offset in geometry/). Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added",
+   "note": "ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's canvas on the 2.401 um scan); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.401 um scan 20250820154339 and carried to the 8.64 um scan by the team's registration 20250521125136-to-20250820154339-r2 (run backward), the one this library uses for the scroll's fine labels; the distance to the written face is measured per point (face_offset in geometry/). Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added",
    "credits": {
     "model_labels": "Vesuvius Challenge team (map); placed in 3D by this library"
    },
@@ -2565,7 +2565,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0343P/segments/"
    ],
    "status": "built",
-   "note": "ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's 2.215 um canvas); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.215 um scan 20260304131111 and carried to the 8.64 um scan by the team's registration 20250521134555-to-20260304131111-r2 (run backward), the one this library uses for the scroll's fine labels; the distance to the written face is measured per point (face_offset in geometry/). Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added",
+   "note": "ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's canvas on the 2.215 um scan); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.215 um scan 20260304131111 and carried to the 8.64 um scan by the team's registration 20250521134555-to-20260304131111-r2 (run backward), the one this library uses for the scroll's fine labels; the distance to the written face is measured per point (face_offset in geometry/). The files were converted with a pixel of 2.399 um where their canvases have about 2.2 um (their points lie 23 to 24 um apart, 26 on the other scrolls): blank is kept 0.14 mm or more from ink and strokes 0.09 mm wide or more are taught. Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added",
    "credits": {
     "model_labels": "Vesuvius Challenge team (map); placed in 3D by this library"
    },
@@ -2602,7 +2602,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/"
    ],
    "status": "built",
-   "note": "ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's 2.403 um canvas); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.403 um scan 20260319124803 and carried to the 9.366 um scan by the team's registration 20260319124803-to-20250821151531-r2, the one this library uses for the scroll's fine labels; the distance to the written face is measured per point (face_offset in geometry/). Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added",
+   "note": "ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's canvas on the 2.403 um scan); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.403 um scan 20260319124803 and carried to the 9.366 um scan by the team's registration 20260319124803-to-20250821151531-r2, the one this library uses for the scroll's fine labels; the distance to the written face is measured per point (face_offset in geometry/). Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added",
    "credits": {
     "model_labels": "Vesuvius Challenge team (map); placed in 3D by this library"
    },
@@ -2655,12 +2655,12 @@
     "toward_axis_share": null,
     "measured": 1,
     "source_states": null,
-    "points": 6873,
+    "points": 6855,
     "toward_axis_voters": 0.194,
     "axis_basis": "only 19% of the points have a normal along the direction of the axis (at least 50% needed): the axis runs along the sheet here, as on a flattened or crumpled part of a roll or a detached fragment, and a few voxels of error on the axis would decide the sign",
     "per_point": {
-     "points_with_local_side": 0.997,
-     "local_plus": 0.997,
+     "points_with_local_side": 1.0,
+     "local_plus": 1.0,
      "local_minus": 0.0
     }
    },
@@ -2821,7 +2821,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.002,
+    "inward_share": 0.001,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -3140,7 +3140,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.02,
+    "inward_share": 0.019,
     "toward_axis_share": 0.001,
     "measured": -1,
     "source_states": null,
@@ -3282,7 +3282,7 @@
    "overlaps": [
     {
      "zone": "organisers_fine_pherc0139",
-     "share_of_points_within_4vx": 0.2426141713747646,
+     "share_of_points_within_4vx": 0.24204478491455508,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -3304,13 +3304,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 33984,
+    "points": 33940,
     "toward_axis_voters": 0.962,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.967,
+     "points_with_local_side": 0.969,
      "local_plus": 0.015,
-     "local_minus": 0.952
+     "local_minus": 0.953
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/chen_pherc0139_hand/chen-20250108000005.side.parquet",
@@ -3454,12 +3454,12 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.064,
+    "inward_share": 0.063,
     "toward_axis_share": 0.006,
     "measured": -1,
     "source_states": null,
     "points": 27080,
-    "toward_axis_voters": 0.883,
+    "toward_axis_voters": 0.884,
     "axis_basis": null,
     "per_point": {
      "points_with_local_side": 0.856,
@@ -3596,7 +3596,7 @@
    "overlaps": [
     {
      "zone": "pherc0306b_warner_bodill",
-     "share_of_points_within_4vx": 0.010042359290841324,
+     "share_of_points_within_4vx": 0.009689987013419466,
      "opposite_label_points_within_1vx": 39
     }
    ],
@@ -3618,12 +3618,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": null,
-    "points": 90417,
+    "points": 90093,
     "toward_axis_voters": 0.992,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.939,
-     "local_plus": 0.939,
+     "points_with_local_side": 0.942,
+     "local_plus": 0.942,
      "local_minus": 0.0
     }
    },
@@ -3772,12 +3772,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": null,
-    "points": 43468,
-    "toward_axis_voters": 0.942,
+    "points": 43336,
+    "toward_axis_voters": 0.941,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.997,
-     "local_plus": 0.997,
+     "points_with_local_side": 1.0,
+     "local_plus": 1.0,
      "local_minus": 0.0
     }
    },
@@ -3928,7 +3928,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.979,
+    "inward_share": 0.983,
     "toward_axis_share": null,
     "measured": 1,
     "source_states": null,
@@ -4230,12 +4230,12 @@
    "overlaps": [
     {
      "zone": "studio_pherc0814",
-     "share_of_points_within_4vx": 0.09470627652445834,
+     "share_of_points_within_4vx": 0.09418734630002236,
      "opposite_label_points_within_1vx": 3
     },
     {
      "zone": "stos_pherc0814",
-     "share_of_points_within_4vx": 0.0013401831583649765,
+     "share_of_points_within_4vx": 0.0013413816230717639,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -4253,7 +4253,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.033,
+    "inward_share": 0.031,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -4422,13 +4422,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 52985,
+    "points": 52937,
     "toward_axis_voters": 0.999,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.963,
+     "points_with_local_side": 0.964,
      "local_plus": 0.0,
-     "local_minus": 0.963
+     "local_minus": 0.964
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0841/chen_pherc0841_hand/chen-20260220213127.side.parquet",
@@ -4587,13 +4587,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 39815,
+    "points": 39711,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.982,
+     "points_with_local_side": 0.984,
      "local_plus": 0.0,
-     "local_minus": 0.982
+     "local_minus": 0.984
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0841/chen_pherc0841_hand/chen-20260221022814.side.parquet",
@@ -5064,7 +5064,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.969,
+    "inward_share": 0.975,
     "toward_axis_share": 0.802,
     "measured": 1,
     "source_states": null,
@@ -5227,7 +5227,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.883,
+    "inward_share": 0.89,
     "toward_axis_share": 0.268,
     "measured": 1,
     "source_states": null,
@@ -5536,13 +5536,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 46892,
+    "points": 46818,
     "toward_axis_voters": 0.985,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.958,
+     "points_with_local_side": 0.96,
      "local_plus": 0.0,
-     "local_minus": 0.958
+     "local_minus": 0.96
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc1447/nader_pherc1447_w060/nader-w060.side.parquet",
@@ -5864,7 +5864,7 @@
    "overlaps": [
     {
      "zone": "chen_pherc0139_hand",
-     "share_of_points_within_4vx": 0.6331102924592136,
+     "share_of_points_within_4vx": 0.6314139328592184,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -5886,13 +5886,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 13301,
+    "points": 13077,
     "toward_axis_voters": 0.992,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.975,
+     "points_with_local_side": 0.991,
      "local_plus": 0.002,
-     "local_minus": 0.973
+     "local_minus": 0.99
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/organisers_fine_pherc0139/20250108000005-2.399um-20260918.side.parquet",
@@ -6038,13 +6038,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 5401,
-    "toward_axis_voters": 0.955,
+    "points": 5331,
+    "toward_axis_voters": 0.956,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.986,
+     "points_with_local_side": 0.999,
      "local_plus": 0.0,
-     "local_minus": 0.986
+     "local_minus": 0.999
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/organisers_fine_pherc0139/20260112000000-2.399um-20260918.side.parquet",
@@ -6190,13 +6190,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 8759,
+    "points": 8685,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.991,
+     "points_with_local_side": 1.0,
      "local_plus": 0.0,
-     "local_minus": 0.991
+     "local_minus": 1.0
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/organisers_fine_pherc0139/20260126000000-2.399um-20260918.side.parquet",
@@ -6342,13 +6342,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 1235,
+    "points": 1207,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.977,
+     "points_with_local_side": 1.0,
      "local_plus": 0.0,
-     "local_minus": 0.977
+     "local_minus": 1.0
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/organisers_fine_pherc0139_validation/20260126000000-2.399um-20260918-validation.side.parquet",
@@ -6495,7 +6495,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.977,
+    "inward_share": 0.979,
     "toward_axis_share": null,
     "measured": 1,
     "source_states": null,
@@ -6562,7 +6562,7 @@
    "overlaps": [
     {
      "zone": "organisers_fine_pherc0814_validation",
-     "share_of_points_within_4vx": 0.0014500395465330872,
+     "share_of_points_within_4vx": 0.0015139003578309937,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -6584,13 +6584,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 7586,
+    "points": 7266,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.948,
+     "points_with_local_side": 0.989,
      "local_plus": 0.0,
-     "local_minus": 0.948
+     "local_minus": 0.989
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0814/organisers_fine_pherc0814/20260226000000-2.399um-20260918.side.parquet",
@@ -6719,12 +6719,12 @@
    "overlaps": [
     {
      "zone": "studio_pherc0814",
-     "share_of_points_within_4vx": 0.08179315768777035,
+     "share_of_points_within_4vx": 0.08641462401329456,
      "opposite_label_points_within_1vx": 0
     },
     {
      "zone": "organisers_fine_pherc0814",
-     "share_of_points_within_4vx": 0.003539127015336217,
+     "share_of_points_within_4vx": 0.003739094308267553,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -7162,17 +7162,17 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.01,
+    "inward_share": 0.008,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 16990,
+    "points": 16934,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.982,
+     "points_with_local_side": 0.985,
      "local_plus": 0.01,
-     "local_minus": 0.972
+     "local_minus": 0.975
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/organisers_pherc0139/org-w035.side.parquet",
@@ -7304,7 +7304,7 @@
    "overlaps": [
     {
      "zone": "stos_pherc0139",
-     "share_of_points_within_4vx": 0.015756064384493312,
+     "share_of_points_within_4vx": 0.015158422612263505,
      "opposite_label_points_within_1vx": 11
     }
    ],
@@ -7326,13 +7326,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 8822,
+    "points": 8774,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.99,
+     "points_with_local_side": 0.995,
      "local_plus": 0.0,
-     "local_minus": 0.99
+     "local_minus": 0.995
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/organisers_pherc0139/org-w039.side.parquet",
@@ -7464,7 +7464,7 @@
    "overlaps": [
     {
      "zone": "stos_pherc0139",
-     "share_of_points_within_4vx": 0.031189374720191017,
+     "share_of_points_within_4vx": 0.031213988676787416,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -7486,13 +7486,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 20103,
+    "points": 19959,
     "toward_axis_voters": 0.985,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.94,
+     "points_with_local_side": 0.947,
      "local_plus": 0.004,
-     "local_minus": 0.936
+     "local_minus": 0.943
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/organisers_pherc0139/org-w040.side.parquet",
@@ -7624,7 +7624,7 @@
    "overlaps": [
     {
      "zone": "stos_pherc0139",
-     "share_of_points_within_4vx": 0.06221610461114935,
+     "share_of_points_within_4vx": 0.06131224857816618,
      "opposite_label_points_within_1vx": 7
     }
    ],
@@ -7646,13 +7646,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 7265,
+    "points": 7209,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.992,
+     "points_with_local_side": 1.0,
      "local_plus": 0.0,
-     "local_minus": 0.992
+     "local_minus": 1.0
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/organisers_pherc0139/org-w041.side.parquet",
@@ -7800,13 +7800,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 15987,
+    "points": 15803,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.987,
+     "points_with_local_side": 0.999,
      "local_plus": 0.0,
-     "local_minus": 0.987
+     "local_minus": 0.999
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/organisers_pherc0139/org-w044.side.parquet",
@@ -7949,17 +7949,17 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "decided on the CT: under the marked letters the grey exceeds the surrounding by +7 at -2 voxels, +3 at 0, 0 at +2 and falls below it further out (viewer depths of zone 2); an independent check found the largest excess at -3 to -2; both geometric measures give -1. The source's outer face (+1) is the depth where its reader's prediction is brightest, not the CT",
-    "inward_share": 0.272,
+    "inward_share": 0.287,
     "toward_axis_share": null,
     "measured": null,
     "source_states": 1,
-    "points": 251,
-    "toward_axis_voters": 0.378,
-    "axis_basis": "only 38% of the points have a normal along the direction of the axis (at least 50% needed): the axis runs along the sheet here, as on a flattened or crumpled part of a roll or a detached fragment, and a few voxels of error on the axis would decide the sign",
+    "points": 171,
+    "toward_axis_voters": 0.427,
+    "axis_basis": "only 43% of the points have a normal along the direction of the axis (at least 50% needed): the axis runs along the sheet here, as on a flattened or crumpled part of a roll or a detached fragment, and a few voxels of error on the axis would decide the sign",
     "per_point": {
-     "points_with_local_side": 0.458,
-     "local_plus": 0.1,
-     "local_minus": 0.359
+     "points_with_local_side": 0.673,
+     "local_plus": 0.146,
+     "local_minus": 0.526
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc0306B/pherc0306b_demeij_w040/demeij-w040-letters-maybe.side.parquet",
@@ -8101,17 +8101,17 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "decided on the CT: under the marked letters the grey exceeds the surrounding by +7 at -2 voxels, +3 at 0, 0 at +2 and falls below it further out (viewer depths of zone 2); an independent check found the largest excess at -3 to -2; both geometric measures give -1. The source's outer face (+1) is the depth where its reader's prediction is brightest, not the CT",
-    "inward_share": 0.173,
+    "inward_share": 0.212,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": 1,
-    "points": 586,
-    "toward_axis_voters": 0.58,
+    "points": 394,
+    "toward_axis_voters": 0.513,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.408,
-     "local_plus": 0.08,
-     "local_minus": 0.328
+     "points_with_local_side": 0.607,
+     "local_plus": 0.119,
+     "local_minus": 0.487
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc0306B/pherc0306b_demeij_w040/demeij-w040-letters-sure.side.parquet",
@@ -8243,7 +8243,7 @@
    "overlaps": [
     {
      "zone": "chen_pherc0306b_hand",
-     "share_of_points_within_4vx": 0.12715547455488574,
+     "share_of_points_within_4vx": 0.12733522642355402,
      "opposite_label_points_within_1vx": 38
     }
    ],
@@ -8264,12 +8264,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": null,
-    "points": 7133,
+    "points": 6691,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.836,
-     "local_plus": 0.836,
+     "points_with_local_side": 0.891,
+     "local_plus": 0.891,
      "local_minus": 0.0
     }
    },
@@ -8413,7 +8413,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.832,
+    "inward_share": 0.824,
     "toward_axis_share": 0.91,
     "measured": 1,
     "source_states": 1,
@@ -8567,7 +8567,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.998,
+    "inward_share": 0.996,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -8721,7 +8721,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.992,
+    "inward_share": 0.987,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -8875,7 +8875,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.995,
+    "inward_share": 0.996,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -9032,7 +9032,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.002,
+    "inward_share": 0.0,
     "toward_axis_share": 0.001,
     "measured": -1,
     "source_states": null,
@@ -9185,17 +9185,17 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.025,
-    "toward_axis_share": 0.066,
+    "inward_share": 0.027,
+    "toward_axis_share": 0.071,
     "measured": -1,
     "source_states": null,
-    "points": 1826,
-    "toward_axis_voters": 0.87,
+    "points": 1714,
+    "toward_axis_voters": 0.866,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.821,
-     "local_plus": 0.033,
-     "local_minus": 0.789
+     "points_with_local_side": 0.875,
+     "local_plus": 0.035,
+     "local_minus": 0.84
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0358/pherc0358_siteB_X5c/pommeret-PHerc0358_siteB_X5c.side.parquet",
@@ -9342,7 +9342,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.962,
+    "inward_share": 0.97,
     "toward_axis_share": 0.977,
     "measured": 1,
     "source_states": 1,
@@ -9506,7 +9506,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.006,
+    "inward_share": 0.003,
     "toward_axis_share": 0.004,
     "measured": -1,
     "source_states": null,
@@ -9675,7 +9675,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.004,
+    "inward_share": 0.002,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -9844,7 +9844,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.003,
+    "inward_share": 0.002,
     "toward_axis_share": 0.023,
     "measured": -1,
     "source_states": null,
@@ -10688,13 +10688,13 @@
     "toward_axis_share": 0.021,
     "measured": -1,
     "source_states": null,
-    "points": 40632,
+    "points": 40592,
     "toward_axis_voters": 0.703,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.999,
+     "points_with_local_side": 1.0,
      "local_plus": 0.0,
-     "local_minus": 0.999
+     "local_minus": 1.0
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261014084611.side.parquet",
@@ -10842,7 +10842,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.001,
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -11169,7 +11169,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.008,
+    "inward_share": 0.005,
     "toward_axis_share": 0.009,
     "measured": -1,
     "source_states": null,
@@ -11817,7 +11817,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.143,
+    "inward_share": 0.148,
     "toward_axis_share": 0.017,
     "measured": -1,
     "source_states": null,
@@ -11908,17 +11908,17 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.064,
-    "toward_axis_share": 0.035,
+    "inward_share": 0.05,
+    "toward_axis_share": 0.041,
     "measured": -1,
     "source_states": null,
-    "points": 10167,
-    "toward_axis_voters": 0.887,
+    "points": 8377,
+    "toward_axis_voters": 0.89,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.728,
-     "local_plus": 0.038,
-     "local_minus": 0.69
+     "points_with_local_side": 0.884,
+     "local_plus": 0.046,
+     "local_minus": 0.838
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0846B/pherc0846b_koenders/koenders-PHerc0846B-s20mm-b03-g08-t2-01-grow20261020153902-grow20261021205750.side.parquet",
@@ -12218,7 +12218,7 @@
    "overlaps": [
     {
      "zone": "organisers_pherc0139",
-     "share_of_points_within_4vx": 0.026424169997704045,
+     "share_of_points_within_4vx": 0.02641204849172814,
      "opposite_label_points_within_1vx": 55
     }
    ],
@@ -12393,7 +12393,7 @@
     "measured": 1,
     "source_states": null,
     "points": 18838,
-    "toward_axis_voters": 0.641,
+    "toward_axis_voters": 0.643,
     "axis_basis": null,
     "per_point": {
      "points_with_local_side": 0.994,
@@ -12528,7 +12528,7 @@
    "overlaps": [
     {
      "zone": "studio_pherc0814",
-     "share_of_points_within_4vx": 0.3044252722231688,
+     "share_of_points_within_4vx": 0.30437880454144145,
      "opposite_label_points_within_1vx": 4
     },
     {
@@ -12551,7 +12551,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.993,
+    "inward_share": 0.996,
     "toward_axis_share": 0.988,
     "measured": 1,
     "source_states": null,
@@ -12861,13 +12861,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
-    "points": 5205,
+    "points": 5179,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.995,
+     "points_with_local_side": 1.0,
      "local_plus": 0.0,
-     "local_minus": 0.995
+     "local_minus": 1.0
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-hr-20260923-wide025-boundary-down-r001-legacyuv20-v1.side.parquet",
@@ -13015,12 +13015,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 2714,
+    "points": 2684,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.982,
-     "local_plus": 0.982,
+     "points_with_local_side": 0.993,
+     "local_plus": 0.993,
      "local_minus": 0.0
     }
    },
@@ -13318,7 +13318,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.998,
+    "inward_share": 0.999,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -13634,12 +13634,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 21202,
+    "points": 21084,
     "toward_axis_voters": 0.995,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.993,
-     "local_plus": 0.993,
+     "points_with_local_side": 0.999,
+     "local_plus": 0.999,
      "local_minus": 0.0
     }
    },
@@ -14103,17 +14103,17 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "the source chose this side where its ink model read the text; the geometric measure gives -1 (a fold or crushed region can turn a winding over)",
-    "inward_share": 0.005,
+    "inward_share": 0.004,
     "toward_axis_share": null,
     "measured": -1,
     "source_states": 1,
-    "points": 4104,
+    "points": 4082,
     "toward_axis_voters": 0.278,
     "axis_basis": "only 28% of the points have a normal along the direction of the axis (at least 50% needed): the axis runs along the sheet here, as on a flattened or crumpled part of a roll or a detached fragment, and a few voxels of error on the axis would decide the sign",
     "per_point": {
-     "points_with_local_side": 0.827,
+     "points_with_local_side": 0.831,
      "local_plus": 0.006,
-     "local_minus": 0.821
+     "local_minus": 0.825
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b04-s001-legacyuv20-v1.side.parquet",
@@ -14415,12 +14415,12 @@
     "toward_axis_share": null,
     "measured": 1,
     "source_states": -1,
-    "points": 5017,
+    "points": 4969,
     "toward_axis_voters": 0.337,
     "axis_basis": "only 34% of the points have a normal along the direction of the axis (at least 50% needed): the axis runs along the sheet here, as on a flattened or crumpled part of a roll or a detached fragment, and a few voxels of error on the axis would decide the sign",
     "per_point": {
-     "points_with_local_side": 0.99,
-     "local_plus": 0.99,
+     "points_with_local_side": 1.0,
+     "local_plus": 1.0,
      "local_minus": 0.0
     }
    },
@@ -14569,13 +14569,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
-    "points": 5543,
+    "points": 5533,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.998,
+     "points_with_local_side": 1.0,
      "local_plus": 0.0,
-     "local_minus": 0.998
+     "local_minus": 1.0
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b07-s007-legacyuv20-v1.side.parquet",
@@ -14723,13 +14723,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
-    "points": 7790,
+    "points": 7778,
     "toward_axis_voters": 0.684,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.998,
+     "points_with_local_side": 1.0,
      "local_plus": 0.0,
-     "local_minus": 0.998
+     "local_minus": 1.0
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b08-s001-legacyuv20-v1.side.parquet",
@@ -14872,18 +14872,18 @@
    "junction_stubs_removed": 22,
    "written_side": 1,
    "written_side_detail": {
-    "basis": "measured; the source agrees",
-    "inward_share": 0.759,
+    "basis": "stated by the source; the measure does not decide",
+    "inward_share": 0.75,
     "toward_axis_share": null,
-    "measured": 1,
+    "measured": null,
     "source_states": 1,
-    "points": 4914,
+    "points": 4870,
     "toward_axis_voters": 0.486,
     "axis_basis": "only 49% of the points have a normal along the direction of the axis (at least 50% needed): the axis runs along the sheet here, as on a flattened or crumpled part of a roll or a detached fragment, and a few voxels of error on the axis would decide the sign",
     "per_point": {
-     "points_with_local_side": 0.857,
-     "local_plus": 0.612,
-     "local_minus": 0.245
+     "points_with_local_side": 0.864,
+     "local_plus": 0.617,
+     "local_minus": 0.247
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-061027-p100-s002-legacyuv20-v1.side.parquet",
@@ -15338,13 +15338,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
-    "points": 12944,
+    "points": 12896,
     "toward_axis_voters": 0.695,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.995,
+     "points_with_local_side": 0.999,
      "local_plus": 0.0,
-     "local_minus": 0.995
+     "local_minus": 0.999
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-093417-p100-f50-s002-legacyuv20-v1.side.parquet",
@@ -15492,12 +15492,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 11275,
-    "toward_axis_voters": 0.716,
+    "points": 11241,
+    "toward_axis_voters": 0.715,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.997,
-     "local_plus": 0.997,
+     "points_with_local_side": 1.0,
+     "local_plus": 1.0,
      "local_minus": 0.0
     }
    },
@@ -15646,13 +15646,13 @@
     "toward_axis_share": null,
     "measured": -1,
     "source_states": -1,
-    "points": 7822,
+    "points": 7780,
     "toward_axis_voters": 0.448,
     "axis_basis": "only 45% of the points have a normal along the direction of the axis (at least 50% needed): the axis runs along the sheet here, as on a flattened or crumpled part of a roll or a detached fragment, and a few voxels of error on the axis would decide the sign",
     "per_point": {
-     "points_with_local_side": 0.988,
+     "points_with_local_side": 0.994,
      "local_plus": 0.0,
-     "local_minus": 0.988
+     "local_minus": 0.994
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-154139-p50-s012-legacyuv20-v1.side.parquet",
@@ -15799,13 +15799,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
-    "points": 2980,
+    "points": 2960,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.993,
+     "points_with_local_side": 0.999,
      "local_plus": 0.0,
-     "local_minus": 0.993
+     "local_minus": 0.999
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-155708-p50-s007-legacyuv20-v1.side.parquet",
@@ -16261,12 +16261,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 1309,
+    "points": 1299,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.992,
-     "local_plus": 0.992,
+     "points_with_local_side": 1.0,
+     "local_plus": 1.0,
      "local_minus": 0.0
     }
    },
@@ -16414,13 +16414,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
-    "points": 4544,
+    "points": 4528,
     "toward_axis_voters": 0.74,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.996,
+     "points_with_local_side": 1.0,
      "local_plus": 0.0,
-     "local_minus": 0.996
+     "local_minus": 1.0
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-162604-p50-s005-legacyuv20-v1.side.parquet",
@@ -16563,17 +16563,17 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "the source chose this side where its ink model read the text; the geometric measure gives -1 (a fold or crushed region can turn a winding over)",
-    "inward_share": 0.092,
+    "inward_share": 0.093,
     "toward_axis_share": null,
     "measured": -1,
     "source_states": 1,
-    "points": 2118,
+    "points": 2104,
     "toward_axis_voters": 0.025,
     "axis_basis": "only 3% of the points have a normal along the direction of the axis (at least 50% needed): the axis runs along the sheet here, as on a flattened or crumpled part of a roll or a detached fragment, and a few voxels of error on the axis would decide the sign",
     "per_point": {
-     "points_with_local_side": 0.932,
-     "local_plus": 0.086,
-     "local_minus": 0.846
+     "points_with_local_side": 0.938,
+     "local_plus": 0.087,
+     "local_minus": 0.851
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-164016-p50-s001-legacyuv20-v1.side.parquet",
@@ -16722,7 +16722,7 @@
     "measured": 1,
     "source_states": -1,
     "points": 1634,
-    "toward_axis_voters": 0.149,
+    "toward_axis_voters": 0.151,
     "axis_basis": "only 15% of the points have a normal along the direction of the axis (at least 50% needed): the axis runs along the sheet here, as on a flattened or crumpled part of a roll or a detached fragment, and a few voxels of error on the axis would decide the sign",
     "per_point": {
      "points_with_local_side": 1.0,
@@ -16874,13 +16874,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
-    "points": 8915,
+    "points": 8885,
     "toward_axis_voters": 0.708,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.994,
+     "points_with_local_side": 0.997,
      "local_plus": 0.0,
-     "local_minus": 0.994
+     "local_minus": 0.997
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-170020-p50-s006-legacyuv20-v1.side.parquet",
@@ -17028,13 +17028,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
-    "points": 14973,
+    "points": 14913,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.996,
+     "points_with_local_side": 1.0,
      "local_plus": 0.0,
-     "local_minus": 0.996
+     "local_minus": 1.0
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s002-legacyuv20-v1.side.parquet",
@@ -17182,13 +17182,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
-    "points": 2131,
-    "toward_axis_voters": 0.627,
+    "points": 2119,
+    "toward_axis_voters": 0.625,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.471,
+     "points_with_local_side": 0.473,
      "local_plus": 0.0,
-     "local_minus": 0.471
+     "local_minus": 0.473
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s006-legacyuv20-v1.side.parquet",
@@ -17335,13 +17335,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
-    "points": 5204,
+    "points": 5196,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.998,
+     "points_with_local_side": 1.0,
      "local_plus": 0.0,
-     "local_minus": 0.998
+     "local_minus": 1.0
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s009-legacyuv20-v1.side.parquet",
@@ -17494,13 +17494,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
-    "points": 22466,
+    "points": 22398,
     "toward_axis_voters": 0.843,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.991,
+     "points_with_local_side": 0.994,
      "local_plus": 0.0,
-     "local_minus": 0.991
+     "local_minus": 0.994
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s010-legacyuv20-v1.side.parquet",
@@ -17648,12 +17648,12 @@
     "toward_axis_share": null,
     "measured": 1,
     "source_states": -1,
-    "points": 1243,
-    "toward_axis_voters": 0.459,
+    "points": 1237,
+    "toward_axis_voters": 0.456,
     "axis_basis": "only 46% of the points have a normal along the direction of the axis (at least 50% needed): the axis runs along the sheet here, as on a flattened or crumpled part of a roll or a detached fragment, and a few voxels of error on the axis would decide the sign",
     "per_point": {
-     "points_with_local_side": 0.648,
-     "local_plus": 0.648,
+     "points_with_local_side": 0.652,
+     "local_plus": 0.652,
      "local_minus": 0.0
     }
    },
@@ -18121,12 +18121,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 4031,
-    "toward_axis_voters": 0.971,
+    "points": 3987,
+    "toward_axis_voters": 0.97,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.989,
-     "local_plus": 0.989,
+     "points_with_local_side": 0.999,
+     "local_plus": 0.999,
      "local_minus": 0.0
     }
    },
@@ -18276,7 +18276,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.001,
+    "inward_share": 0.003,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
@@ -18434,13 +18434,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
-    "points": 1018,
+    "points": 1008,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.99,
+     "points_with_local_side": 1.0,
      "local_plus": 0.0,
-     "local_minus": 0.99
+     "local_minus": 1.0
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-published-20250919131642-legacyuv20-v1.side.parquet",
@@ -18604,13 +18604,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 71607,
+    "points": 71453,
     "toward_axis_voters": 0.988,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.997,
+     "points_with_local_side": 0.999,
      "local_plus": 0.0,
-     "local_minus": 0.997
+     "local_minus": 0.999
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-expanded-20250919125754-approved-r000001.side.parquet",
@@ -18774,13 +18774,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 90890,
+    "points": 90628,
     "toward_axis_voters": 0.918,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.988,
+     "points_with_local_side": 0.99,
      "local_plus": 0.003,
-     "local_minus": 0.985
+     "local_minus": 0.987
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-expanded-20250919131352-approved-r000002.side.parquet",
@@ -18930,16 +18930,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.993,
+    "inward_share": 0.995,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": null,
-    "points": 52768,
+    "points": 52664,
     "toward_axis_voters": 0.841,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.986,
-     "local_plus": 0.979,
+     "points_with_local_side": 0.988,
+     "local_plus": 0.981,
      "local_minus": 0.007
     }
    },
@@ -19094,13 +19094,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 11441,
+    "points": 11425,
     "toward_axis_voters": 0.802,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.998,
+     "points_with_local_side": 0.999,
      "local_plus": 0.0,
-     "local_minus": 0.998
+     "local_minus": 0.999
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-001-approved-r000002.side.parquet",
@@ -19254,12 +19254,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": null,
-    "points": 48507,
+    "points": 48407,
     "toward_axis_voters": 0.748,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.99,
-     "local_plus": 0.99,
+     "points_with_local_side": 0.992,
+     "local_plus": 0.992,
      "local_minus": 0.0
     }
    },
@@ -19410,17 +19410,17 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.036,
+    "inward_share": 0.03,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 29780,
+    "points": 29728,
     "toward_axis_voters": 0.533,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.778,
+     "points_with_local_side": 0.78,
      "local_plus": 0.041,
-     "local_minus": 0.737
+     "local_minus": 0.738
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-003-approved-r000007.side.parquet",
@@ -19724,16 +19724,16 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.076,
+    "inward_share": 0.071,
     "toward_axis_share": null,
     "measured": -1,
     "source_states": null,
-    "points": 10386,
+    "points": 10378,
     "toward_axis_voters": 0.378,
     "axis_basis": "only 38% of the points have a normal along the direction of the axis (at least 50% needed): the axis runs along the sheet here, as on a flattened or crumpled part of a roll or a detached fragment, and a few voxels of error on the axis would decide the sign",
     "per_point": {
-     "points_with_local_side": 0.649,
-     "local_plus": 0.075,
+     "points_with_local_side": 0.65,
+     "local_plus": 0.076,
      "local_minus": 0.574
     }
    },
@@ -19888,13 +19888,13 @@
     "toward_axis_share": null,
     "measured": -1,
     "source_states": null,
-    "points": 14969,
+    "points": 14929,
     "toward_axis_voters": 0.175,
     "axis_basis": "only 17% of the points have a normal along the direction of the axis (at least 50% needed): the axis runs along the sheet here, as on a flattened or crumpled part of a roll or a detached fragment, and a few voxels of error on the axis would decide the sign",
     "per_point": {
-     "points_with_local_side": 0.726,
+     "points_with_local_side": 0.728,
      "local_plus": 0.0,
-     "local_minus": 0.726
+     "local_minus": 0.728
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-010-approved-r000006.side.parquet",
@@ -20042,12 +20042,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": null,
-    "points": 2244,
+    "points": 2242,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.999,
-     "local_plus": 0.999,
+     "points_with_local_side": 1.0,
+     "local_plus": 1.0,
      "local_minus": 0.0
     }
    },
@@ -20349,12 +20349,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 4324,
+    "points": 4312,
     "toward_axis_voters": 0.996,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.916,
-     "local_plus": 0.916,
+     "points_with_local_side": 0.919,
+     "local_plus": 0.919,
      "local_minus": 0.0
     }
    },
@@ -20498,16 +20498,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.996,
+    "inward_share": 0.994,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 15062,
+    "points": 14992,
     "toward_axis_voters": 0.994,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.958,
-     "local_plus": 0.954,
+     "points_with_local_side": 0.962,
+     "local_plus": 0.958,
      "local_minus": 0.004
     }
    },
@@ -20652,16 +20652,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.953,
+    "inward_share": 0.961,
     "toward_axis_share": 0.977,
     "measured": 1,
     "source_states": 1,
-    "points": 8867,
-    "toward_axis_voters": 0.667,
+    "points": 8839,
+    "toward_axis_voters": 0.666,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.882,
-     "local_plus": 0.859,
+     "points_with_local_side": 0.884,
+     "local_plus": 0.861,
      "local_minus": 0.023
     }
    },
@@ -20793,7 +20793,7 @@
    "overlaps": [
     {
      "zone": "chen_pherc0814_hand",
-     "share_of_points_within_4vx": 0.0018554199671733391,
+     "share_of_points_within_4vx": 0.0018599327562772731,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -20811,16 +20811,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.963,
+    "inward_share": 0.966,
     "toward_axis_share": 0.982,
     "measured": 1,
     "source_states": 1,
-    "points": 28026,
+    "points": 27958,
     "toward_axis_voters": 0.943,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.921,
-     "local_plus": 0.894,
+     "points_with_local_side": 0.923,
+     "local_plus": 0.896,
      "local_minus": 0.027
     }
    },
@@ -20952,7 +20952,7 @@
    "overlaps": [
     {
      "zone": "chen_pherc0814_hand",
-     "share_of_points_within_4vx": 0.12318226740081886,
+     "share_of_points_within_4vx": 0.1233196547332673,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -20970,16 +20970,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.982,
+    "inward_share": 0.986,
     "toward_axis_share": 0.997,
     "measured": 1,
     "source_states": 1,
-    "points": 14166,
+    "points": 14134,
     "toward_axis_voters": 0.973,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.967,
-     "local_plus": 0.963,
+     "points_with_local_side": 0.969,
+     "local_plus": 0.965,
      "local_minus": 0.004
     }
    },
@@ -21111,12 +21111,12 @@
    "overlaps": [
     {
      "zone": "chen_pherc0814_hand",
-     "share_of_points_within_4vx": 0.2669807616804083,
+     "share_of_points_within_4vx": 0.26568047337278106,
      "opposite_label_points_within_1vx": 3
     },
     {
      "zone": "stos_pherc0814",
-     "share_of_points_within_4vx": 0.012760109933254809,
+     "share_of_points_within_4vx": 0.01282051282051282,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -21134,17 +21134,17 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.957,
+    "inward_share": 0.953,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 10188,
+    "points": 10140,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.953,
-     "local_plus": 0.923,
-     "local_minus": 0.029
+     "points_with_local_side": 0.957,
+     "local_plus": 0.928,
+     "local_minus": 0.03
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w024.side.parquet",
@@ -21287,17 +21287,17 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.809,
-    "toward_axis_share": 0.929,
+    "inward_share": 0.812,
+    "toward_axis_share": 0.93,
     "measured": 1,
     "source_states": 1,
-    "points": 9758,
+    "points": 9722,
     "toward_axis_voters": 0.82,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.849,
-     "local_plus": 0.723,
-     "local_minus": 0.126
+     "points_with_local_side": 0.852,
+     "local_plus": 0.726,
+     "local_minus": 0.127
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w025.side.parquet",
@@ -21440,17 +21440,17 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.929,
-    "toward_axis_share": 0.985,
+    "inward_share": 0.938,
+    "toward_axis_share": 0.984,
     "measured": 1,
     "source_states": 1,
-    "points": 19816,
+    "points": 19698,
     "toward_axis_voters": 0.929,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.943,
-     "local_plus": 0.87,
-     "local_minus": 0.073
+     "points_with_local_side": 0.949,
+     "local_plus": 0.875,
+     "local_minus": 0.074
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w026.side.parquet",
@@ -21593,16 +21593,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.935,
+    "inward_share": 0.937,
     "toward_axis_share": 0.919,
     "measured": 1,
     "source_states": 1,
-    "points": 25911,
+    "points": 25785,
     "toward_axis_voters": 0.928,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.964,
-     "local_plus": 0.89,
+     "points_with_local_side": 0.968,
+     "local_plus": 0.894,
      "local_minus": 0.074
     }
    },
@@ -21747,17 +21747,17 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.852,
+    "inward_share": 0.853,
     "toward_axis_share": 0.813,
     "measured": 1,
     "source_states": 1,
-    "points": 21510,
+    "points": 21430,
     "toward_axis_voters": 0.875,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.954,
-     "local_plus": 0.802,
-     "local_minus": 0.152
+     "points_with_local_side": 0.958,
+     "local_plus": 0.805,
+     "local_minus": 0.153
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w028.side.parquet",
@@ -21901,16 +21901,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.896,
+    "inward_share": 0.884,
     "toward_axis_share": 0.69,
     "measured": 1,
     "source_states": 1,
-    "points": 23326,
-    "toward_axis_voters": 0.8,
+    "points": 23292,
+    "toward_axis_voters": 0.799,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.936,
-     "local_plus": 0.846,
+     "points_with_local_side": 0.937,
+     "local_plus": 0.847,
      "local_minus": 0.09
     }
    },
@@ -22055,16 +22055,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.993,
+    "inward_share": 0.995,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 34516,
-    "toward_axis_voters": 0.963,
+    "points": 34354,
+    "toward_axis_voters": 0.962,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.941,
-     "local_plus": 0.938,
+     "points_with_local_side": 0.946,
+     "local_plus": 0.942,
      "local_minus": 0.004
     }
    },
@@ -22209,7 +22209,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.971,
+    "inward_share": 0.974,
     "toward_axis_share": 0.999,
     "measured": 1,
     "source_states": 1,
@@ -22363,16 +22363,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.966,
+    "inward_share": 0.965,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 14935,
-    "toward_axis_voters": 0.987,
+    "points": 14809,
+    "toward_axis_voters": 0.986,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.942,
-     "local_plus": 0.916,
+     "points_with_local_side": 0.95,
+     "local_plus": 0.924,
      "local_minus": 0.026
     }
    },
@@ -22517,17 +22517,17 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.858,
+    "inward_share": 0.87,
     "toward_axis_share": 0.996,
     "measured": 1,
     "source_states": 1,
-    "points": 16659,
-    "toward_axis_voters": 0.853,
+    "points": 16601,
+    "toward_axis_voters": 0.854,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.917,
-     "local_plus": 0.798,
-     "local_minus": 0.119
+     "points_with_local_side": 0.92,
+     "local_plus": 0.801,
+     "local_minus": 0.12
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w033.side.parquet",
@@ -22671,16 +22671,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.928,
+    "inward_share": 0.926,
     "toward_axis_share": 0.925,
     "measured": 1,
     "source_states": 1,
-    "points": 20113,
+    "points": 20011,
     "toward_axis_voters": 0.961,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.95,
-     "local_plus": 0.882,
+     "points_with_local_side": 0.955,
+     "local_plus": 0.887,
      "local_minus": 0.068
     }
    },
@@ -22825,16 +22825,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.997,
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 26815,
+    "points": 26695,
     "toward_axis_voters": 0.993,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.94,
-     "local_plus": 0.939,
+     "points_with_local_side": 0.944,
+     "local_plus": 0.943,
      "local_minus": 0.001
     }
    },
@@ -22979,7 +22979,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.961,
+    "inward_share": 0.963,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -23132,16 +23132,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.993,
+    "inward_share": 0.989,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 17421,
+    "points": 17321,
     "toward_axis_voters": 0.997,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.895,
-     "local_plus": 0.894,
+     "points_with_local_side": 0.9,
+     "local_plus": 0.899,
      "local_minus": 0.001
     }
    },
@@ -23285,16 +23285,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.994,
+    "inward_share": 0.989,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 28327,
+    "points": 28221,
     "toward_axis_voters": 0.971,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.925,
-     "local_plus": 0.919,
+     "points_with_local_side": 0.929,
+     "local_plus": 0.922,
      "local_minus": 0.006
     }
    },
@@ -23443,12 +23443,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 29265,
+    "points": 29189,
     "toward_axis_voters": 0.974,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.951,
-     "local_plus": 0.951,
+     "points_with_local_side": 0.954,
+     "local_plus": 0.954,
      "local_minus": 0.0
     }
    },
@@ -23594,15 +23594,15 @@
    "written_side_detail": {
     "basis": "measured; the source agrees",
     "inward_share": 0.995,
-    "toward_axis_share": 0.963,
+    "toward_axis_share": 0.964,
     "measured": 1,
     "source_states": 1,
-    "points": 22984,
+    "points": 22918,
     "toward_axis_voters": 0.901,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.953,
-     "local_plus": 0.952,
+     "points_with_local_side": 0.956,
+     "local_plus": 0.955,
      "local_minus": 0.001
     }
    },
@@ -23751,12 +23751,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 20988,
+    "points": 20876,
     "toward_axis_voters": 0.953,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.993,
-     "local_plus": 0.993,
+     "points_with_local_side": 0.998,
+     "local_plus": 0.998,
      "local_minus": 0.0
     }
    },
@@ -23901,16 +23901,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.997,
+    "inward_share": 0.993,
     "toward_axis_share": 0.99,
     "measured": 1,
     "source_states": 1,
-    "points": 24988,
+    "points": 24818,
     "toward_axis_voters": 0.933,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.974,
-     "local_plus": 0.97,
+     "points_with_local_side": 0.981,
+     "local_plus": 0.976,
      "local_minus": 0.005
     }
    },
@@ -24055,16 +24055,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.988,
+    "inward_share": 0.983,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 18668,
+    "points": 18548,
     "toward_axis_voters": 0.977,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.98,
-     "local_plus": 0.974,
+     "points_with_local_side": 0.986,
+     "local_plus": 0.981,
      "local_minus": 0.006
     }
    },
@@ -24212,12 +24212,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 15202,
+    "points": 15130,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.931,
-     "local_plus": 0.931,
+     "points_with_local_side": 0.935,
+     "local_plus": 0.935,
      "local_minus": 0.0
     }
    },
@@ -24366,12 +24366,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 13789,
+    "points": 13717,
     "toward_axis_voters": 0.987,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.973,
-     "local_plus": 0.973,
+     "points_with_local_side": 0.978,
+     "local_plus": 0.978,
      "local_minus": 0.0
     }
    },
@@ -24520,12 +24520,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 11911,
+    "points": 11863,
     "toward_axis_voters": 0.987,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.99,
-     "local_plus": 0.99,
+     "points_with_local_side": 0.994,
+     "local_plus": 0.994,
      "local_minus": 0.0
     }
    },
@@ -24669,17 +24669,17 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.816,
-    "toward_axis_share": 0.931,
+    "inward_share": 0.821,
+    "toward_axis_share": 0.933,
     "measured": 1,
     "source_states": 1,
-    "points": 8190,
+    "points": 8126,
     "toward_axis_voters": 0.701,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.963,
-     "local_plus": 0.773,
-     "local_minus": 0.19
+     "points_with_local_side": 0.971,
+     "local_plus": 0.779,
+     "local_minus": 0.192
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w048.side.parquet",
@@ -24827,12 +24827,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 7711,
-    "toward_axis_voters": 0.937,
+    "points": 7689,
+    "toward_axis_voters": 0.936,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.903,
-     "local_plus": 0.901,
+     "points_with_local_side": 0.905,
+     "local_plus": 0.903,
      "local_minus": 0.002
     }
    },
@@ -24981,12 +24981,12 @@
     "toward_axis_share": 0.977,
     "measured": 1,
     "source_states": 1,
-    "points": 12098,
-    "toward_axis_voters": 0.928,
+    "points": 12012,
+    "toward_axis_voters": 0.927,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.875,
-     "local_plus": 0.828,
+     "points_with_local_side": 0.882,
+     "local_plus": 0.834,
      "local_minus": 0.048
     }
    },
@@ -25131,16 +25131,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.937,
+    "inward_share": 0.941,
     "toward_axis_share": 0.99,
     "measured": 1,
     "source_states": 1,
-    "points": 24193,
-    "toward_axis_voters": 0.827,
+    "points": 24093,
+    "toward_axis_voters": 0.826,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.906,
-     "local_plus": 0.85,
+     "points_with_local_side": 0.91,
+     "local_plus": 0.853,
      "local_minus": 0.056
     }
    },
@@ -25285,16 +25285,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.998,
+    "inward_share": 0.999,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 22281,
+    "points": 22091,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.953,
-     "local_plus": 0.951,
+     "points_with_local_side": 0.961,
+     "local_plus": 0.959,
      "local_minus": 0.001
     }
    },
@@ -25426,7 +25426,7 @@
    "overlaps": [
     {
      "zone": "organisers_fine_pherc0814_validation",
-     "share_of_points_within_4vx": 0.006774488861763808,
+     "share_of_points_within_4vx": 0.006798138167564919,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -25444,7 +25444,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.999,
+    "inward_share": 1.0,
     "toward_axis_share": 0.989,
     "measured": 1,
     "source_states": 1,
@@ -25598,15 +25598,15 @@
    "written_side_detail": {
     "basis": "measured; the source agrees",
     "inward_share": 1.0,
-    "toward_axis_share": 0.975,
+    "toward_axis_share": 0.974,
     "measured": 1,
     "source_states": 1,
-    "points": 16418,
+    "points": 16320,
     "toward_axis_voters": 0.987,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.921,
-     "local_plus": 0.921,
+     "points_with_local_side": 0.927,
+     "local_plus": 0.927,
      "local_minus": 0.0
     }
    },
@@ -25755,12 +25755,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 1138,
+    "points": 1118,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.982,
-     "local_plus": 0.982,
+     "points_with_local_side": 1.0,
+     "local_plus": 1.0,
      "local_minus": 0.0
     }
    },
@@ -25908,12 +25908,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 13903,
+    "points": 13839,
     "toward_axis_voters": 0.987,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.924,
-     "local_plus": 0.922,
+     "points_with_local_side": 0.928,
+     "local_plus": 0.926,
      "local_minus": 0.002
     }
    },
@@ -26045,7 +26045,7 @@
    "overlaps": [
     {
      "zone": "stos_pherc0814",
-     "share_of_points_within_4vx": 0.0016185851661430068,
+     "share_of_points_within_4vx": 0.0016257052691976666,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -26063,16 +26063,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 1.0,
+    "inward_share": 0.999,
     "toward_axis_share": 0.984,
     "measured": 1,
     "source_states": 1,
-    "points": 10503,
-    "toward_axis_voters": 0.983,
+    "points": 10457,
+    "toward_axis_voters": 0.982,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.967,
-     "local_plus": 0.967,
+     "points_with_local_side": 0.972,
+     "local_plus": 0.972,
      "local_minus": 0.0
     }
    },
@@ -26204,7 +26204,7 @@
    "overlaps": [
     {
      "zone": "stos_pherc0814",
-     "share_of_points_within_4vx": 0.004303190508391222,
+     "share_of_points_within_4vx": 0.004236852388885461,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -26226,12 +26226,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 48801,
+    "points": 48621,
     "toward_axis_voters": 0.997,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.97,
-     "local_plus": 0.969,
+     "points_with_local_side": 0.974,
+     "local_plus": 0.972,
      "local_minus": 0.002
     }
    },
@@ -26379,12 +26379,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 40447,
+    "points": 40245,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.95,
-     "local_plus": 0.95,
+     "points_with_local_side": 0.955,
+     "local_plus": 0.955,
      "local_minus": 0.0
     }
    },
@@ -26533,12 +26533,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 32188,
+    "points": 32040,
     "toward_axis_voters": 0.989,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.975,
-     "local_plus": 0.975,
+     "points_with_local_side": 0.979,
+     "local_plus": 0.979,
      "local_minus": 0.0
     }
    },
@@ -26682,16 +26682,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.999,
+    "inward_share": 0.998,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 26916,
+    "points": 26790,
     "toward_axis_voters": 0.988,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.952,
-     "local_plus": 0.952,
+     "points_with_local_side": 0.956,
+     "local_plus": 0.956,
      "local_minus": 0.0
     }
    },
@@ -26989,16 +26989,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 1.0,
+    "inward_share": 0.999,
     "toward_axis_share": 0.996,
     "measured": 1,
     "source_states": 1,
-    "points": 10129,
+    "points": 10091,
     "toward_axis_voters": 0.998,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.953,
-     "local_plus": 0.953,
+     "points_with_local_side": 0.956,
+     "local_plus": 0.956,
      "local_minus": 0.0
     }
    },
@@ -27143,16 +27143,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.999,
+    "inward_share": 1.0,
     "toward_axis_share": 0.999,
     "measured": 1,
     "source_states": 1,
-    "points": 32587,
+    "points": 32419,
     "toward_axis_voters": 0.996,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.985,
-     "local_plus": 0.985,
+     "points_with_local_side": 0.99,
+     "local_plus": 0.99,
      "local_minus": 0.0
     }
    },
@@ -27297,17 +27297,17 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.988,
+    "inward_share": 0.985,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 38790,
+    "points": 38630,
     "toward_axis_voters": 0.989,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.966,
-     "local_plus": 0.956,
-     "local_minus": 0.01
+     "points_with_local_side": 0.97,
+     "local_plus": 0.96,
+     "local_minus": 0.011
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w065.side.parquet",
@@ -27455,12 +27455,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 22248,
+    "points": 22134,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.972,
-     "local_plus": 0.972,
+     "points_with_local_side": 0.977,
+     "local_plus": 0.977,
      "local_minus": 0.0
     }
    },
@@ -27608,12 +27608,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 18808,
+    "points": 18736,
     "toward_axis_voters": 0.999,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.96,
-     "local_plus": 0.96,
+     "points_with_local_side": 0.964,
+     "local_plus": 0.964,
      "local_minus": 0.0
     }
    },
@@ -27759,15 +27759,15 @@
    "written_side_detail": {
     "basis": "measured; the source agrees",
     "inward_share": 1.0,
-    "toward_axis_share": 0.98,
+    "toward_axis_share": 0.979,
     "measured": 1,
     "source_states": 1,
-    "points": 13056,
-    "toward_axis_voters": 0.984,
+    "points": 12988,
+    "toward_axis_voters": 0.983,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.95,
-     "local_plus": 0.95,
+     "points_with_local_side": 0.955,
+     "local_plus": 0.955,
      "local_minus": 0.0
     }
    },
@@ -27916,12 +27916,12 @@
     "toward_axis_share": 0.998,
     "measured": 1,
     "source_states": 1,
-    "points": 7552,
+    "points": 7488,
     "toward_axis_voters": 0.998,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.963,
-     "local_plus": 0.963,
+     "points_with_local_side": 0.971,
+     "local_plus": 0.971,
      "local_minus": 0.0
     }
    },
@@ -28069,12 +28069,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 10918,
+    "points": 10850,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.973,
-     "local_plus": 0.973,
+     "points_with_local_side": 0.979,
+     "local_plus": 0.979,
      "local_minus": 0.0
     }
    },
@@ -28218,16 +28218,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.999,
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 13961,
+    "points": 13829,
     "toward_axis_voters": 0.992,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.958,
-     "local_plus": 0.958,
+     "points_with_local_side": 0.967,
+     "local_plus": 0.967,
      "local_minus": 0.0
     }
    },
@@ -28375,12 +28375,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 11649,
+    "points": 11555,
     "toward_axis_voters": 0.96,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.985,
-     "local_plus": 0.985,
+     "points_with_local_side": 0.993,
+     "local_plus": 0.993,
      "local_minus": 0.0
     }
    },
@@ -28529,12 +28529,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 6436,
+    "points": 6396,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.99,
-     "local_plus": 0.99,
+     "points_with_local_side": 0.996,
+     "local_plus": 0.996,
      "local_minus": 0.0
     }
    },
@@ -28683,12 +28683,12 @@
     "toward_axis_share": 0.99,
     "measured": 1,
     "source_states": 1,
-    "points": 32121,
+    "points": 31979,
     "toward_axis_voters": 0.988,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.964,
-     "local_plus": 0.96,
+     "points_with_local_side": 0.968,
+     "local_plus": 0.964,
      "local_minus": 0.005
     }
    },
@@ -28834,15 +28834,15 @@
    "written_side_detail": {
     "basis": "measured; the source agrees",
     "inward_share": 1.0,
-    "toward_axis_share": 0.991,
+    "toward_axis_share": 0.99,
     "measured": 1,
     "source_states": 1,
-    "points": 20384,
+    "points": 20238,
     "toward_axis_voters": 0.972,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.948,
-     "local_plus": 0.948,
+     "points_with_local_side": 0.954,
+     "local_plus": 0.954,
      "local_minus": 0.0
     }
    },
@@ -28990,12 +28990,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 13684,
-    "toward_axis_voters": 0.986,
+    "points": 13614,
+    "toward_axis_voters": 0.985,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.955,
-     "local_plus": 0.955,
+     "points_with_local_side": 0.96,
+     "local_plus": 0.96,
      "local_minus": 0.0
     }
    },
@@ -29127,7 +29127,7 @@
    "overlaps": [
     {
      "zone": "stos_pherc0814",
-     "share_of_points_within_4vx": 0.0043282972641894655,
+     "share_of_points_within_4vx": 0.004185336550297897,
      "opposite_label_points_within_1vx": 2
     }
    ],
@@ -29149,13 +29149,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 61225,
+    "points": 60927,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.98,
+     "points_with_local_side": 0.985,
      "local_plus": 0.001,
-     "local_minus": 0.979
+     "local_minus": 0.983
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0814/studio_pherc0814/older-814-expanded-20250926051122-approved-r000001.side.parquet",
@@ -29286,7 +29286,7 @@
    "overlaps": [
     {
      "zone": "stos_pherc0814",
-     "share_of_points_within_4vx": 0.009455952852179266,
+     "share_of_points_within_4vx": 0.009254749147588894,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -29304,17 +29304,17 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.007,
+    "inward_share": 0.005,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 22737,
+    "points": 22583,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.987,
+     "points_with_local_side": 0.993,
      "local_plus": 0.003,
-     "local_minus": 0.984
+     "local_minus": 0.99
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0814/studio_pherc0814/older-814-expanded-20250928235953.side.parquet",
@@ -29461,13 +29461,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 2081,
+    "points": 2079,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.999,
+     "points_with_local_side": 1.0,
      "local_plus": 0.0,
-     "local_minus": 0.999
+     "local_minus": 1.0
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0814/studio_pherc0814/older-814-reviewgrow-20260908-002-large-approved-r000003.side.parquet",
@@ -29615,13 +29615,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 9682,
+    "points": 9666,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.998,
+     "points_with_local_side": 0.999,
      "local_plus": 0.0,
-     "local_minus": 0.998
+     "local_minus": 0.999
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-004-approved-r000004.side.parquet",
@@ -29768,12 +29768,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": null,
-    "points": 6840,
+    "points": 6818,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.996,
-     "local_plus": 0.996,
+     "points_with_local_side": 1.0,
+     "local_plus": 1.0,
      "local_minus": 0.0
     }
    },
@@ -29922,12 +29922,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": null,
-    "points": 19305,
+    "points": 19247,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.997,
-     "local_plus": 0.997,
+     "points_with_local_side": 1.0,
+     "local_plus": 1.0,
      "local_minus": 0.0
     }
    },
@@ -30071,17 +30071,17 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.006,
+    "inward_share": 0.007,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 7299,
+    "points": 7271,
     "toward_axis_voters": 0.968,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.971,
+     "points_with_local_side": 0.974,
      "local_plus": 0.0,
-     "local_minus": 0.971
+     "local_minus": 0.974
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-032-approved-r000001.side.parquet",
@@ -30228,12 +30228,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": null,
-    "points": 8452,
+    "points": 8422,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.996,
-     "local_plus": 0.996,
+     "points_with_local_side": 1.0,
+     "local_plus": 1.0,
      "local_minus": 0.0
     }
    },
@@ -30377,17 +30377,17 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.607,
-    "toward_axis_share": 0.881,
+    "inward_share": 0.599,
+    "toward_axis_share": 0.882,
     "measured": 1,
     "source_states": 1,
-    "points": 12232,
-    "toward_axis_voters": 0.948,
+    "points": 12206,
+    "toward_axis_voters": 0.949,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.899,
-     "local_plus": 0.548,
-     "local_minus": 0.351
+     "points_with_local_side": 0.901,
+     "local_plus": 0.549,
+     "local_minus": 0.352
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w017.side.parquet",
@@ -30532,15 +30532,15 @@
    "written_side_detail": {
     "basis": "measured; the source agrees",
     "inward_share": 0.998,
-    "toward_axis_share": 0.987,
+    "toward_axis_share": 0.988,
     "measured": 1,
     "source_states": 1,
-    "points": 3252,
-    "toward_axis_voters": 0.66,
+    "points": 3246,
+    "toward_axis_voters": 0.659,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.998,
-     "local_plus": 0.998,
+     "points_with_local_side": 1.0,
+     "local_plus": 1.0,
      "local_minus": 0.0
     }
    },
@@ -30685,16 +30685,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.99,
+    "inward_share": 0.988,
     "toward_axis_share": 0.996,
     "measured": 1,
     "source_states": 1,
-    "points": 13876,
-    "toward_axis_voters": 0.885,
+    "points": 13854,
+    "toward_axis_voters": 0.884,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.95,
-     "local_plus": 0.937,
+     "points_with_local_side": 0.952,
+     "local_plus": 0.939,
      "local_minus": 0.013
     }
    },
@@ -30839,16 +30839,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.709,
+    "inward_share": 0.705,
     "toward_axis_share": 0.78,
     "measured": 1,
     "source_states": 1,
-    "points": 14467,
+    "points": 14445,
     "toward_axis_voters": 0.834,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.987,
-     "local_plus": 0.682,
+     "points_with_local_side": 0.989,
+     "local_plus": 0.683,
      "local_minus": 0.306
     }
    },
@@ -30997,12 +30997,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 2637,
+    "points": 2627,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.898,
-     "local_plus": 0.892,
+     "points_with_local_side": 0.901,
+     "local_plus": 0.896,
      "local_minus": 0.005
     }
    },
@@ -31304,12 +31304,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 11101,
+    "points": 11085,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.995,
-     "local_plus": 0.995,
+     "points_with_local_side": 0.997,
+     "local_plus": 0.997,
      "local_minus": 0.0
     }
    },
@@ -31458,12 +31458,12 @@
     "toward_axis_share": 0.997,
     "measured": 1,
     "source_states": 1,
-    "points": 24215,
-    "toward_axis_voters": 0.91,
+    "points": 24131,
+    "toward_axis_voters": 0.911,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.989,
-     "local_plus": 0.989,
+     "points_with_local_side": 0.993,
+     "local_plus": 0.993,
      "local_minus": 0.0
     }
    },
@@ -31612,12 +31612,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 19088,
+    "points": 19042,
     "toward_axis_voters": 0.991,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.997,
-     "local_plus": 0.997,
+     "points_with_local_side": 1.0,
+     "local_plus": 1.0,
      "local_minus": 0.0
     }
    },
@@ -31766,12 +31766,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 1005,
+    "points": 989,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.984,
-     "local_plus": 0.984,
+     "points_with_local_side": 1.0,
+     "local_plus": 1.0,
      "local_minus": 0.0
     }
    },
@@ -31915,16 +31915,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.967,
-    "toward_axis_share": 0.873,
+    "inward_share": 0.964,
+    "toward_axis_share": 0.872,
     "measured": 1,
     "source_states": 1,
-    "points": 6328,
+    "points": 6284,
     "toward_axis_voters": 0.764,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.833,
-     "local_plus": 0.819,
+     "points_with_local_side": 0.838,
+     "local_plus": 0.824,
      "local_minus": 0.014
     }
    },
@@ -32073,12 +32073,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 5622,
+    "points": 5612,
     "toward_axis_voters": 0.935,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.997,
-     "local_plus": 0.997,
+     "points_with_local_side": 0.999,
+     "local_plus": 0.999,
      "local_minus": 0.0
     }
    },
@@ -32223,16 +32223,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 1.0,
+    "inward_share": 0.999,
     "toward_axis_share": 0.999,
     "measured": 1,
     "source_states": 1,
-    "points": 40133,
-    "toward_axis_voters": 0.92,
+    "points": 40049,
+    "toward_axis_voters": 0.919,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.993,
-     "local_plus": 0.993,
+     "points_with_local_side": 0.995,
+     "local_plus": 0.995,
      "local_minus": 0.0
     }
    },
@@ -32381,12 +32381,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 18553,
+    "points": 18529,
     "toward_axis_voters": 0.995,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.987,
-     "local_plus": 0.987,
+     "points_with_local_side": 0.988,
+     "local_plus": 0.988,
      "local_minus": 0.0
     }
    },
@@ -32535,12 +32535,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 14088,
+    "points": 14054,
     "toward_axis_voters": 0.996,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.997,
-     "local_plus": 0.997,
+     "points_with_local_side": 1.0,
+     "local_plus": 1.0,
      "local_minus": 0.0
     }
    },
@@ -32688,12 +32688,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 17619,
+    "points": 17577,
     "toward_axis_voters": 0.998,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.998,
-     "local_plus": 0.998,
+     "points_with_local_side": 1.0,
+     "local_plus": 1.0,
      "local_minus": 0.0
     }
    },
@@ -32841,12 +32841,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 45762,
+    "points": 45638,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.997,
-     "local_plus": 0.997,
+     "points_with_local_side": 0.999,
+     "local_plus": 0.999,
      "local_minus": 0.0
     }
    },
@@ -32994,12 +32994,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 8248,
+    "points": 8210,
     "toward_axis_voters": 0.995,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.962,
-     "local_plus": 0.962,
+     "points_with_local_side": 0.966,
+     "local_plus": 0.966,
      "local_minus": 0.0
     }
    },
@@ -33143,16 +33143,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.993,
+    "inward_share": 0.994,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 12802,
+    "points": 12734,
     "toward_axis_voters": 0.974,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.977,
-     "local_plus": 0.973,
+     "points_with_local_side": 0.983,
+     "local_plus": 0.979,
      "local_minus": 0.004
     }
    },
@@ -33300,12 +33300,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 25382,
+    "points": 25288,
     "toward_axis_voters": 0.963,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.996,
-     "local_plus": 0.996,
+     "points_with_local_side": 0.999,
+     "local_plus": 0.999,
      "local_minus": 0.0
     }
    },
@@ -33454,12 +33454,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 25850,
+    "points": 25762,
     "toward_axis_voters": 0.919,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.961,
-     "local_plus": 0.961,
+     "points_with_local_side": 0.964,
+     "local_plus": 0.964,
      "local_minus": 0.0
     }
    },
@@ -33603,16 +33603,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 0.997,
+    "inward_share": 0.998,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 75160,
+    "points": 74930,
     "toward_axis_voters": 0.943,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.975,
-     "local_plus": 0.971,
+     "points_with_local_side": 0.978,
+     "local_plus": 0.974,
      "local_minus": 0.003
     }
    },
@@ -33761,12 +33761,12 @@
     "toward_axis_share": 0.995,
     "measured": 1,
     "source_states": 1,
-    "points": 31092,
+    "points": 30992,
     "toward_axis_voters": 0.973,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.983,
-     "local_plus": 0.983,
+     "points_with_local_side": 0.986,
+     "local_plus": 0.986,
      "local_minus": 0.0
     }
    },
@@ -33915,12 +33915,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 37836,
+    "points": 37692,
     "toward_axis_voters": 0.999,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.995,
-     "local_plus": 0.995,
+     "points_with_local_side": 0.999,
+     "local_plus": 0.999,
      "local_minus": 0.0
     }
    },
@@ -34074,12 +34074,12 @@
     "toward_axis_share": 0.999,
     "measured": 1,
     "source_states": 1,
-    "points": 42509,
+    "points": 42369,
     "toward_axis_voters": 0.987,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.987,
-     "local_plus": 0.987,
+     "points_with_local_side": 0.991,
+     "local_plus": 0.991,
      "local_minus": 0.0
     }
    },
@@ -34233,12 +34233,12 @@
     "toward_axis_share": 0.999,
     "measured": 1,
     "source_states": 1,
-    "points": 48187,
+    "points": 48089,
     "toward_axis_voters": 0.981,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.984,
-     "local_plus": 0.984,
+     "points_with_local_side": 0.986,
+     "local_plus": 0.986,
      "local_minus": 0.0
     }
    },
@@ -34398,12 +34398,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 95407,
+    "points": 95221,
     "toward_axis_voters": 0.983,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.993,
-     "local_plus": 0.993,
+     "points_with_local_side": 0.995,
+     "local_plus": 0.995,
      "local_minus": 0.0
     }
    },
@@ -34551,12 +34551,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 164689,
+    "points": 164459,
     "toward_axis_voters": 0.98,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.964,
-     "local_plus": 0.964,
+     "points_with_local_side": 0.965,
+     "local_plus": 0.965,
      "local_minus": 0.0
     }
    },
@@ -34705,12 +34705,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 75284,
+    "points": 75114,
     "toward_axis_voters": 0.992,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.955,
-     "local_plus": 0.955,
+     "points_with_local_side": 0.958,
+     "local_plus": 0.957,
      "local_minus": 0.001
     }
    },
@@ -34859,12 +34859,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 32932,
-    "toward_axis_voters": 0.959,
+    "points": 32834,
+    "toward_axis_voters": 0.96,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.996,
-     "local_plus": 0.996,
+     "points_with_local_side": 0.998,
+     "local_plus": 0.998,
      "local_minus": 0.0
     }
    },
@@ -35012,12 +35012,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 28781,
+    "points": 28719,
     "toward_axis_voters": 0.997,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.986,
-     "local_plus": 0.986,
+     "points_with_local_side": 0.988,
+     "local_plus": 0.988,
      "local_minus": 0.0
     }
    },
@@ -35177,12 +35177,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 55172,
+    "points": 55094,
     "toward_axis_voters": 0.972,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.986,
-     "local_plus": 0.986,
+     "points_with_local_side": 0.988,
+     "local_plus": 0.988,
      "local_minus": 0.0
     }
    },
@@ -35496,12 +35496,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 11447,
-    "toward_axis_voters": 0.982,
+    "points": 11439,
+    "toward_axis_voters": 0.983,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.999,
-     "local_plus": 0.999,
+     "points_with_local_side": 1.0,
+     "local_plus": 1.0,
      "local_minus": 0.0
     }
    },
@@ -35650,12 +35650,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 61709,
+    "points": 61593,
     "toward_axis_voters": 0.974,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.95,
-     "local_plus": 0.95,
+     "points_with_local_side": 0.952,
+     "local_plus": 0.952,
      "local_minus": 0.0
     }
    },
@@ -35804,12 +35804,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 34711,
+    "points": 34669,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.964,
-     "local_plus": 0.964,
+     "points_with_local_side": 0.965,
+     "local_plus": 0.965,
      "local_minus": 0.0
     }
    },
@@ -35957,12 +35957,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 18254,
+    "points": 18210,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.995,
-     "local_plus": 0.995,
+     "points_with_local_side": 0.997,
+     "local_plus": 0.997,
      "local_minus": 0.0
     }
    },
@@ -36111,12 +36111,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 33703,
+    "points": 33595,
     "toward_axis_voters": 0.984,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.984,
-     "local_plus": 0.984,
+     "points_with_local_side": 0.987,
+     "local_plus": 0.987,
      "local_minus": 0.0
     }
    },
@@ -36265,12 +36265,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 49120,
+    "points": 49030,
     "toward_axis_voters": 0.987,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.996,
-     "local_plus": 0.996,
+     "points_with_local_side": 0.997,
+     "local_plus": 0.997,
      "local_minus": 0.0
     }
    },
@@ -36418,12 +36418,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 24975,
+    "points": 24943,
     "toward_axis_voters": 0.979,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.983,
-     "local_plus": 0.983,
+     "points_with_local_side": 0.984,
+     "local_plus": 0.984,
      "local_minus": 0.0
     }
    },
@@ -36571,12 +36571,12 @@
     "toward_axis_share": 0.994,
     "measured": 1,
     "source_states": 1,
-    "points": 40689,
+    "points": 40643,
     "toward_axis_voters": 0.978,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.98,
-     "local_plus": 0.98,
+     "points_with_local_side": 0.981,
+     "local_plus": 0.981,
      "local_minus": 0.0
     }
    },
@@ -36725,12 +36725,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 43779,
+    "points": 43687,
     "toward_axis_voters": 0.999,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.978,
-     "local_plus": 0.978,
+     "points_with_local_side": 0.98,
+     "local_plus": 0.98,
      "local_minus": 0.0
     }
    },
@@ -36878,12 +36878,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 32179,
+    "points": 32093,
     "toward_axis_voters": 0.982,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.996,
-     "local_plus": 0.996,
+     "points_with_local_side": 0.999,
+     "local_plus": 0.999,
      "local_minus": 0.0
     }
    },
@@ -37032,12 +37032,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 35635,
+    "points": 35511,
     "toward_axis_voters": 0.999,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.992,
-     "local_plus": 0.992,
+     "points_with_local_side": 0.996,
+     "local_plus": 0.996,
      "local_minus": 0.0
     }
    },
@@ -37186,12 +37186,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 46797,
+    "points": 46697,
     "toward_axis_voters": 0.995,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.963,
-     "local_plus": 0.963,
+     "points_with_local_side": 0.965,
+     "local_plus": 0.965,
      "local_minus": 0.0
     }
    },
@@ -37339,12 +37339,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 26824,
+    "points": 26796,
     "toward_axis_voters": 0.978,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.999,
-     "local_plus": 0.999,
+     "points_with_local_side": 1.0,
+     "local_plus": 1.0,
      "local_minus": 0.0
     }
    },
@@ -37492,12 +37492,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 18164,
+    "points": 18090,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.995,
-     "local_plus": 0.995,
+     "points_with_local_side": 0.999,
+     "local_plus": 0.999,
      "local_minus": 0.0
     }
    },
@@ -37646,12 +37646,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 62241,
+    "points": 62089,
     "toward_axis_voters": 0.999,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.963,
-     "local_plus": 0.963,
+     "points_with_local_side": 0.965,
+     "local_plus": 0.965,
      "local_minus": 0.0
     }
    },
@@ -37795,16 +37795,16 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "inward_share": 1.0,
+    "inward_share": 0.999,
     "toward_axis_share": 0.967,
     "measured": 1,
     "source_states": 1,
-    "points": 35099,
+    "points": 34973,
     "toward_axis_voters": 0.988,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.912,
-     "local_plus": 0.909,
+     "points_with_local_side": 0.915,
+     "local_plus": 0.912,
      "local_minus": 0.003
     }
    },
@@ -37953,12 +37953,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 64913,
+    "points": 64701,
     "toward_axis_voters": 0.973,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.956,
-     "local_plus": 0.956,
+     "points_with_local_side": 0.959,
+     "local_plus": 0.959,
      "local_minus": 0.0
     }
    },
@@ -38106,12 +38106,12 @@
     "toward_axis_share": 0.999,
     "measured": 1,
     "source_states": 1,
-    "points": 74908,
+    "points": 74758,
     "toward_axis_voters": 0.989,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.961,
-     "local_plus": 0.961,
+     "points_with_local_side": 0.963,
+     "local_plus": 0.963,
      "local_minus": 0.0
     }
    },
@@ -38259,12 +38259,12 @@
     "toward_axis_share": 0.999,
     "measured": 1,
     "source_states": 1,
-    "points": 22168,
+    "points": 22102,
     "toward_axis_voters": 0.998,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.965,
-     "local_plus": 0.965,
+     "points_with_local_side": 0.968,
+     "local_plus": 0.968,
      "local_minus": 0.0
     }
    },
@@ -38413,12 +38413,12 @@
     "toward_axis_share": 0.991,
     "measured": 1,
     "source_states": 1,
-    "points": 64028,
+    "points": 63820,
     "toward_axis_voters": 0.994,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.954,
-     "local_plus": 0.954,
+     "points_with_local_side": 0.957,
+     "local_plus": 0.957,
      "local_minus": 0.0
     }
    },
@@ -38567,12 +38567,12 @@
     "toward_axis_share": 0.999,
     "measured": 1,
     "source_states": 1,
-    "points": 37021,
+    "points": 36921,
     "toward_axis_voters": 0.958,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.957,
-     "local_plus": 0.957,
+     "points_with_local_side": 0.959,
+     "local_plus": 0.959,
      "local_minus": 0.0
     }
    },
@@ -38720,12 +38720,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
-    "points": 13223,
+    "points": 13193,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.994,
-     "local_plus": 0.994,
+     "points_with_local_side": 0.996,
+     "local_plus": 0.996,
      "local_minus": 0.0
     }
    },
@@ -39048,13 +39048,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 24123,
+    "points": 24039,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.982,
+     "points_with_local_side": 0.985,
      "local_plus": 0.0,
-     "local_minus": 0.982
+     "local_minus": 0.985
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-grown-b-approved-r000001.side.parquet",
@@ -39356,12 +39356,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": null,
-    "points": 16148,
+    "points": 16108,
     "toward_axis_voters": 0.99,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.98,
-     "local_plus": 0.98,
+     "points_with_local_side": 0.982,
+     "local_plus": 0.982,
      "local_minus": 0.0
     }
    },
@@ -39509,12 +39509,12 @@
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": null,
-    "points": 16536,
+    "points": 16490,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.979,
-     "local_plus": 0.979,
+     "points_with_local_side": 0.982,
+     "local_plus": 0.982,
      "local_minus": 0.0
     }
    },
@@ -39980,13 +39980,13 @@
     "toward_axis_share": 0.009,
     "measured": -1,
     "source_states": null,
-    "points": 7370,
+    "points": 7356,
     "toward_axis_voters": 0.994,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.953,
+     "points_with_local_side": 0.955,
      "local_plus": 0.0,
-     "local_minus": 0.953
+     "local_minus": 0.955
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0841/studio_pherc0841/older-841-more-20260907-030-approved-r000006.side.parquet",
@@ -40283,7 +40283,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.001,
+    "inward_share": 0.003,
     "toward_axis_share": 0.004,
     "measured": -1,
     "source_states": null,
@@ -40594,13 +40594,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 2685,
+    "points": 2667,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.993,
+     "points_with_local_side": 1.0,
      "local_plus": 0.0,
-     "local_minus": 0.993
+     "local_minus": 1.0
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-040-approved-r000001.side.parquet",
@@ -40747,13 +40747,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 13847,
+    "points": 13817,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.968,
+     "points_with_local_side": 0.97,
      "local_plus": 0.0,
-     "local_minus": 0.968
+     "local_minus": 0.97
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-120-approved-r000001.side.parquet",
@@ -41055,13 +41055,13 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 13496,
+    "points": 13468,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.998,
+     "points_with_local_side": 1.0,
      "local_plus": 0.0,
-     "local_minus": 0.998
+     "local_minus": 1.0
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-160-approved-r000001.side.parquet",
@@ -41205,17 +41205,17 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "the zone's author settled on CT cuts (2026-11-18) that the ink of sheet A lies on the face looking outward, the floor of the gap between two sheets, and traced the zone on that face; the CT profile along the normal shows papyrus on -normal and air on +normal; three ink models read it air -> face -> papyrus. The axis measure gives the inward face (-1)",
-    "inward_share": 0.028,
-    "toward_axis_share": 0.009,
+    "inward_share": 0.027,
+    "toward_axis_share": 0.006,
     "measured": -1,
     "source_states": 1,
-    "points": 7683,
+    "points": 7383,
     "toward_axis_voters": 0.92,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.909,
-     "local_plus": 0.023,
-     "local_minus": 0.886
+     "points_with_local_side": 0.946,
+     "local_plus": 0.024,
+     "local_minus": 0.922
     },
     "author_settled_on_ct": true
    },
@@ -41359,12 +41359,12 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "the zone's author settled on CT cuts (2026-11-18) that the ink of sheet A lies on the face looking outward, the floor of the gap between two sheets, and traced the zone on that face; the CT profile along the normal shows papyrus on -normal and air on +normal; three ink models read it air -> face -> papyrus. The axis measure gives the inward face (-1)",
-    "inward_share": 0.04,
+    "inward_share": 0.043,
     "toward_axis_share": 0.021,
     "measured": -1,
     "source_states": 1,
     "points": 9346,
-    "toward_axis_voters": 0.872,
+    "toward_axis_voters": 0.871,
     "axis_basis": null,
     "per_point": {
      "points_with_local_side": 0.885,
@@ -41578,7 +41578,7 @@
    "prize_3d_rows": 1425,
    "has_normals": true,
    "rows_with_normals": 1425,
-   "ink_point_spacing_vx": 4.399,
+   "ink_point_spacing_vx": 10.964,
    "rows_by_category": {
     "fine_scan_labels": 1425
    },
@@ -41666,7 +41666,7 @@
    "prize_3d_rows": 5478,
    "has_normals": true,
    "rows_with_normals": 5478,
-   "ink_point_spacing_vx": 4.015,
+   "ink_point_spacing_vx": 11.062,
    "rows_by_category": {
     "fine_scan_labels": 5478
    },
@@ -41754,7 +41754,7 @@
    "prize_3d_rows": 2059,
    "has_normals": true,
    "rows_with_normals": 2059,
-   "ink_point_spacing_vx": 4.914,
+   "ink_point_spacing_vx": 11.103,
    "rows_by_category": {
     "fine_scan_labels": 2059
    },
@@ -41842,7 +41842,7 @@
    "prize_3d_rows": 335,
    "has_normals": true,
    "rows_with_normals": 335,
-   "ink_point_spacing_vx": 3.9,
+   "ink_point_spacing_vx": 10.955,
    "rows_by_category": {
     "fine_scan_labels": 335
    },
@@ -41935,7 +41935,7 @@
    "prize_3d_rows": 528,
    "has_normals": true,
    "rows_with_normals": 528,
-   "ink_point_spacing_vx": 4.018,
+   "ink_point_spacing_vx": 11.125,
    "rows_by_category": {
     "fine_scan_labels": 528
    },
@@ -42028,7 +42028,7 @@
    "prize_3d_rows": 1057,
    "has_normals": true,
    "rows_with_normals": 1057,
-   "ink_point_spacing_vx": 3.972,
+   "ink_point_spacing_vx": 10.923,
    "rows_by_category": {
     "fine_scan_labels": 1057
    },
@@ -42116,7 +42116,7 @@
    "prize_3d_rows": 676,
    "has_normals": true,
    "rows_with_normals": 676,
-   "ink_point_spacing_vx": 4.043,
+   "ink_point_spacing_vx": 11.019,
    "rows_by_category": {
     "fine_scan_labels": 676
    },
@@ -42204,7 +42204,7 @@
    "prize_3d_rows": 217,
    "has_normals": true,
    "rows_with_normals": 217,
-   "ink_point_spacing_vx": 4.868,
+   "ink_point_spacing_vx": 11.028,
    "rows_by_category": {
     "fine_scan_labels": 217
    },
@@ -42292,7 +42292,7 @@
    "prize_3d_rows": 174,
    "has_normals": true,
    "rows_with_normals": 174,
-   "ink_point_spacing_vx": null,
+   "ink_point_spacing_vx": 10.884,
    "rows_by_category": {
     "fine_scan_labels": 174
    },
@@ -42374,7 +42374,7 @@
    "prize_3d_rows": 167,
    "has_normals": true,
    "rows_with_normals": 167,
-   "ink_point_spacing_vx": null,
+   "ink_point_spacing_vx": 11.118,
    "rows_by_category": {
     "fine_scan_labels": 167
    },
@@ -42462,7 +42462,7 @@
    "prize_3d_rows": 246,
    "has_normals": true,
    "rows_with_normals": 246,
-   "ink_point_spacing_vx": 4.908,
+   "ink_point_spacing_vx": 10.85,
    "rows_by_category": {
     "fine_scan_labels": 246
    },
@@ -42544,7 +42544,7 @@
    "prize_3d_rows": 15126,
    "has_normals": true,
    "rows_with_normals": 15033,
-   "ink_point_spacing_vx": 3.0,
+   "ink_point_spacing_vx": 4.0,
    "rows_by_category": {
     "fine_scan_labels": 15126
    },
@@ -42638,7 +42638,7 @@
    "prize_3d_rows": 3569,
    "has_normals": true,
    "rows_with_normals": 3569,
-   "ink_point_spacing_vx": 4.035,
+   "ink_point_spacing_vx": 11.062,
    "rows_by_category": {
     "fine_scan_labels": 3569
    },
@@ -42726,7 +42726,7 @@
    "prize_3d_rows": 1970,
    "has_normals": true,
    "rows_with_normals": 1970,
-   "ink_point_spacing_vx": 4.119,
+   "ink_point_spacing_vx": 11.086,
    "rows_by_category": {
     "fine_scan_labels": 1970
    },
@@ -42808,7 +42808,7 @@
    "prize_3d_rows": 6230,
    "has_normals": true,
    "rows_with_normals": 6230,
-   "ink_point_spacing_vx": 4.037,
+   "ink_point_spacing_vx": 11.03,
    "rows_by_category": {
     "fine_scan_labels": 6230
    },
@@ -42890,7 +42890,7 @@
    "prize_3d_rows": 10844,
    "has_normals": true,
    "rows_with_normals": 10844,
-   "ink_point_spacing_vx": 3.954,
+   "ink_point_spacing_vx": 11.015,
    "rows_by_category": {
     "fine_scan_labels": 10844
    },
@@ -42972,7 +42972,7 @@
    "prize_3d_rows": 2404,
    "has_normals": true,
    "rows_with_normals": 2404,
-   "ink_point_spacing_vx": 3.987,
+   "ink_point_spacing_vx": 10.99,
    "rows_by_category": {
     "fine_scan_labels": 2404
    },
@@ -43054,7 +43054,7 @@
    "prize_3d_rows": 1963,
    "has_normals": true,
    "rows_with_normals": 1963,
-   "ink_point_spacing_vx": 4.037,
+   "ink_point_spacing_vx": 11.039,
    "rows_by_category": {
     "fine_scan_labels": 1963
    },
@@ -43136,7 +43136,7 @@
    "prize_3d_rows": 2444,
    "has_normals": true,
    "rows_with_normals": 2444,
-   "ink_point_spacing_vx": 5.796,
+   "ink_point_spacing_vx": 11.112,
    "rows_by_category": {
     "fine_scan_labels": 2444
    },
@@ -43218,7 +43218,7 @@
    "prize_3d_rows": 4142,
    "has_normals": true,
    "rows_with_normals": 4142,
-   "ink_point_spacing_vx": 4.791,
+   "ink_point_spacing_vx": 11.034,
    "rows_by_category": {
     "fine_scan_labels": 4142
    },
@@ -43300,7 +43300,7 @@
    "prize_3d_rows": 1836,
    "has_normals": true,
    "rows_with_normals": 1824,
-   "ink_point_spacing_vx": 3.599,
+   "ink_point_spacing_vx": 4.0,
    "rows_by_category": {
     "fine_scan_labels": 1836
    },
@@ -43816,7 +43816,7 @@
    "prize_3d_rows": 78139,
    "has_normals": true,
    "rows_with_normals": 78139,
-   "ink_point_spacing_vx": 0.987,
+   "ink_point_spacing_vx": 10.791,
    "rows_by_category": {
     "model_labels": 78139
    },
@@ -43901,7 +43901,7 @@
    "prize_3d_rows": 93198,
    "has_normals": true,
    "rows_with_normals": 93198,
-   "ink_point_spacing_vx": 0.991,
+   "ink_point_spacing_vx": 10.855,
    "rows_by_category": {
     "model_labels": 93198
    },
@@ -43986,7 +43986,7 @@
    "prize_3d_rows": 98524,
    "has_normals": true,
    "rows_with_normals": 98524,
-   "ink_point_spacing_vx": 0.99,
+   "ink_point_spacing_vx": 10.83,
    "rows_by_category": {
     "model_labels": 98524
    },
@@ -44075,7 +44075,7 @@
    "prize_3d_rows": 12808,
    "has_normals": true,
    "rows_with_normals": 12808,
-   "ink_point_spacing_vx": 0.985,
+   "ink_point_spacing_vx": 10.717,
    "rows_by_category": {
     "model_labels": 12808
    },
@@ -44164,7 +44164,7 @@
    "prize_3d_rows": 26691,
    "has_normals": true,
    "rows_with_normals": 26691,
-   "ink_point_spacing_vx": 0.991,
+   "ink_point_spacing_vx": 10.82,
    "rows_by_category": {
     "model_labels": 26691
    },
@@ -44253,7 +44253,7 @@
    "prize_3d_rows": 26586,
    "has_normals": true,
    "rows_with_normals": 26586,
-   "ink_point_spacing_vx": 0.991,
+   "ink_point_spacing_vx": 10.763,
    "rows_by_category": {
     "model_labels": 26586
    },
@@ -44342,7 +44342,7 @@
    "prize_3d_rows": 25157,
    "has_normals": true,
    "rows_with_normals": 25157,
-   "ink_point_spacing_vx": 0.99,
+   "ink_point_spacing_vx": 10.738,
    "rows_by_category": {
     "model_labels": 25157
    },
@@ -44431,7 +44431,7 @@
    "prize_3d_rows": 21567,
    "has_normals": true,
    "rows_with_normals": 21567,
-   "ink_point_spacing_vx": 0.986,
+   "ink_point_spacing_vx": 10.717,
    "rows_by_category": {
     "model_labels": 21567
    },
@@ -44520,7 +44520,7 @@
    "prize_3d_rows": 22122,
    "has_normals": true,
    "rows_with_normals": 22122,
-   "ink_point_spacing_vx": 0.987,
+   "ink_point_spacing_vx": 10.685,
    "rows_by_category": {
     "model_labels": 22122
    },
@@ -44609,7 +44609,7 @@
    "prize_3d_rows": 11668,
    "has_normals": true,
    "rows_with_normals": 11668,
-   "ink_point_spacing_vx": 0.973,
+   "ink_point_spacing_vx": 10.59,
    "rows_by_category": {
     "model_labels": 11668
    },
@@ -44694,7 +44694,7 @@
    "prize_3d_rows": 18913,
    "has_normals": true,
    "rows_with_normals": 18913,
-   "ink_point_spacing_vx": 0.992,
+   "ink_point_spacing_vx": 10.725,
    "rows_by_category": {
     "model_labels": 18913
    },
@@ -44779,7 +44779,7 @@
    "prize_3d_rows": 17221,
    "has_normals": true,
    "rows_with_normals": 17221,
-   "ink_point_spacing_vx": 0.996,
+   "ink_point_spacing_vx": 10.649,
    "rows_by_category": {
     "model_labels": 17221
    },
@@ -44868,7 +44868,7 @@
    "prize_3d_rows": 17328,
    "has_normals": true,
    "rows_with_normals": 17328,
-   "ink_point_spacing_vx": 1.003,
+   "ink_point_spacing_vx": 10.683,
    "rows_by_category": {
     "model_labels": 17328
    },
@@ -44957,7 +44957,7 @@
    "prize_3d_rows": 11623,
    "has_normals": true,
    "rows_with_normals": 11623,
-   "ink_point_spacing_vx": 0.997,
+   "ink_point_spacing_vx": 10.388,
    "rows_by_category": {
     "model_labels": 11623
    },
@@ -45046,7 +45046,7 @@
    "prize_3d_rows": 10318,
    "has_normals": true,
    "rows_with_normals": 10318,
-   "ink_point_spacing_vx": 1.001,
+   "ink_point_spacing_vx": 10.625,
    "rows_by_category": {
     "model_labels": 10318
    },
@@ -45135,7 +45135,7 @@
    "prize_3d_rows": 9190,
    "has_normals": true,
    "rows_with_normals": 9190,
-   "ink_point_spacing_vx": 0.994,
+   "ink_point_spacing_vx": 10.497,
    "rows_by_category": {
     "model_labels": 9190
    },
@@ -45224,7 +45224,7 @@
    "prize_3d_rows": 7852,
    "has_normals": true,
    "rows_with_normals": 7852,
-   "ink_point_spacing_vx": 0.997,
+   "ink_point_spacing_vx": 10.565,
    "rows_by_category": {
     "model_labels": 7852
    },
@@ -45313,7 +45313,7 @@
    "prize_3d_rows": 5486,
    "has_normals": true,
    "rows_with_normals": 5486,
-   "ink_point_spacing_vx": 0.999,
+   "ink_point_spacing_vx": 10.566,
    "rows_by_category": {
     "model_labels": 5486
    },
@@ -45402,7 +45402,7 @@
    "prize_3d_rows": 2504,
    "has_normals": true,
    "rows_with_normals": 2504,
-   "ink_point_spacing_vx": 0.997,
+   "ink_point_spacing_vx": 10.478,
    "rows_by_category": {
     "model_labels": 2504
    },
@@ -45505,7 +45505,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.091,
+    "inward_share": 0.099,
     "toward_axis_share": 0.035,
     "measured": -1,
     "source_states": null,
@@ -45594,7 +45594,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.069,
+    "inward_share": 0.057,
     "toward_axis_share": 0.018,
     "measured": -1,
     "source_states": null,
@@ -45683,7 +45683,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.062,
+    "inward_share": 0.057,
     "toward_axis_share": 0.013,
     "measured": -1,
     "source_states": null,
@@ -45772,7 +45772,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.047,
+    "inward_share": 0.053,
     "toward_axis_share": 0.009,
     "measured": -1,
     "source_states": null,
@@ -45861,7 +45861,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.038,
+    "inward_share": 0.032,
     "toward_axis_share": 0.006,
     "measured": -1,
     "source_states": null,
@@ -45950,7 +45950,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.034,
+    "inward_share": 0.032,
     "toward_axis_share": 0.004,
     "measured": -1,
     "source_states": null,
@@ -46119,7 +46119,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.004,
+    "inward_share": 0.003,
     "toward_axis_share": 0.001,
     "measured": -1,
     "source_states": null,
@@ -46212,7 +46212,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.004,
+    "inward_share": 0.005,
     "toward_axis_share": 0.004,
     "measured": -1,
     "source_states": null,
@@ -46301,7 +46301,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.002,
+    "inward_share": 0.001,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -46394,7 +46394,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.002,
+    "inward_share": 0.001,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -46487,7 +46487,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.002,
+    "inward_share": 0.001,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -46657,7 +46657,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.001,
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -46742,7 +46742,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.0,
+    "inward_share": 0.001,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -46822,7 +46822,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.028,
+    "inward_share": 0.021,
     "toward_axis_share": 0.001,
     "measured": -1,
     "source_states": null,
@@ -46911,7 +46911,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.023,
+    "inward_share": 0.021,
     "toward_axis_share": 0.001,
     "measured": -1,
     "source_states": null,
@@ -47000,7 +47000,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.001,
+    "inward_share": 0.002,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -47173,7 +47173,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.003,
+    "inward_share": 0.004,
     "toward_axis_share": 0.004,
     "measured": -1,
     "source_states": null,
@@ -47262,7 +47262,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.001,
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -47347,7 +47347,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.087,
+    "inward_share": 0.082,
     "toward_axis_share": 0.031,
     "measured": -1,
     "source_states": null,
@@ -47436,7 +47436,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.02,
+    "inward_share": 0.016,
     "toward_axis_share": 0.001,
     "measured": -1,
     "source_states": null,
@@ -47610,7 +47610,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.003,
+    "inward_share": 0.002,
     "toward_axis_share": 0.002,
     "measured": -1,
     "source_states": null,
@@ -47699,7 +47699,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.002,
+    "inward_share": 0.003,
     "toward_axis_share": 0.002,
     "measured": -1,
     "source_states": null,
@@ -47788,7 +47788,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.002,
+    "inward_share": 0.003,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -47962,7 +47962,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.018,
+    "inward_share": 0.015,
     "toward_axis_share": 0.001,
     "measured": -1,
     "source_states": null,
@@ -48055,7 +48055,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.005,
+    "inward_share": 0.007,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -48220,7 +48220,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.008,
+    "inward_share": 0.007,
     "toward_axis_share": 0.001,
     "measured": -1,
     "source_states": null,
@@ -48300,7 +48300,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.087,
+    "inward_share": 0.095,
     "toward_axis_share": 0.049,
     "measured": -1,
     "source_states": null,
@@ -48385,7 +48385,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.006,
+    "inward_share": 0.014,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -48470,7 +48470,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.016,
+    "inward_share": 0.014,
     "toward_axis_share": 0.001,
     "measured": -1,
     "source_states": null,
@@ -48555,7 +48555,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.001,
+    "inward_share": 0.0,
     "toward_axis_share": 0.001,
     "measured": -1,
     "source_states": null,
@@ -48733,7 +48733,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.096,
+    "inward_share": 0.098,
     "toward_axis_share": 0.162,
     "measured": -1,
     "source_states": null,
@@ -51644,12 +51644,12 @@
    },
    "same_sheet": [
     {
-     "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250716055233-2.215um-20260417190342.parquet",
-     "share": 0.28
+     "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611171318-2.215um-20260417190342.parquet",
+     "share": 0.408
     },
     {
-     "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611171318-2.215um-20260417190342.parquet",
-     "share": 0.272
+     "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250716055233-2.215um-20260417190342.parquet",
+     "share": 0.28
     },
     {
      "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611153347-2.215um-20260417190342.parquet",
@@ -51749,16 +51749,16 @@
    },
    "same_sheet": [
     {
+     "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611171318-2.215um-20260417190342.parquet",
+     "share": 0.533
+    },
+    {
      "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250716055233-2.215um-20260417190342.parquet",
      "share": 0.448
     },
     {
      "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611153346-2.215um-20260417190342.parquet",
      "share": 0.432
-    },
-    {
-     "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611171318-2.215um-20260417190342.parquet",
-     "share": 0.361
     },
     {
      "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611172135-2.215um-20260417190342.parquet",
@@ -52139,18 +52139,18 @@
   },
   {
    "path": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611171318-2.215um-20260417190342.parquet",
-   "rows": 1945,
-   "sha256": "77f1b412a9af8d8a2138501b6861fbdadbd794b13bb1df25566eb597964a2eeb",
-   "prize_3d_rows": 1945,
+   "rows": 4511,
+   "sha256": "fcfc3d2513f112ca7b942b90d321fecbfaa5d7572155eb8ee2f0a9986d0587e2",
+   "prize_3d_rows": 4511,
    "has_normals": true,
-   "rows_with_normals": 1945,
-   "ink_point_spacing_vx": 3.535,
+   "rows_with_normals": 4511,
+   "ink_point_spacing_vx": 2.742,
    "rows_by_category": {
-    "model_labels": 1945
+    "model_labels": 4511
    },
    "rows_by_label": {
-    "ink": 170,
-    "no_ink": 1775
+    "ink": 187,
+    "no_ink": 4324
    },
    "ink_depth_vx": null,
    "normals_source": "the surface the annotation was drawn on",
@@ -52162,55 +52162,55 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.001,
-    "toward_axis_share": 0.029,
+    "inward_share": 0.012,
+    "toward_axis_share": 0.055,
     "measured": -1,
     "source_states": null,
-    "points": 91680,
-    "toward_axis_voters": 0.53,
+    "points": 224638,
+    "toward_axis_voters": 0.538,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.991,
-     "local_plus": 0.0,
-     "local_minus": 0.991
+     "points_with_local_side": 0.986,
+     "local_plus": 0.007,
+     "local_minus": 0.979
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611171318-2.215um-20260417190342.side.parquet",
    "ink_depth_on_written_side": null,
    "sheet_geometry": {
-    "surface_to_written_face_median_vx": 3.7734211683273315,
-    "share_over_3vx": 0.6254203624709413,
-    "points": 91680,
+    "surface_to_written_face_median_vx": 3.795778751373291,
+    "share_over_3vx": 0.6331235623048007,
+    "points": 224638,
     "packing_points": {
      "ink": {
-      "undecided": 959,
-      "air": 252,
-      "packed": 224
+      "undecided": 1226,
+      "air": 390,
+      "packed": 300
      },
      "blank": {
-      "undecided": 64936,
-      "air": 12662,
-      "packed": 12647
+      "undecided": 156925,
+      "air": 36108,
+      "packed": 29689
      }
     },
     "packing_rows": {
-     "undecided": 166,
-     "air": 2,
-     "packed": 2
+     "undecided": 179,
+     "air": 4,
+     "packed": 4
     },
     "ink_rows_without_normals": 0,
-    "thickness_limit_vx": 6.92,
-    "written_face_seen": 0.9665575916230367,
-    "steady": 0.32809773123909247,
-    "annotated_sheet": 0.806599040139616,
+    "thickness_limit_vx": 7.08,
+    "written_face_seen": 0.9521274227868838,
+    "steady": 0.382513199013524,
+    "annotated_sheet": 0.7743747718551626,
     "face_measured": {
-     "ink": 0.3735,
-     "blank": 0.2453
+     "ink": 0.4275,
+     "blank": 0.2792
     },
     "packed_behind_ink": {
-     "air": 285,
-     "packed": 47,
-     "unknown": 1103
+     "air": 391,
+     "packed": 68,
+     "unknown": 1457
     },
     "every_point": true,
     "sidecar": "geometry/3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611171318-2.215um-20260417190342.geometry.parquet"
@@ -52218,23 +52218,23 @@
    "same_sheet": [
     {
      "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611153346-2.215um-20260417190342.parquet",
-     "share": 0.356
+     "share": 0.326
     },
     {
      "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250716055233-2.215um-20260417190342.parquet",
-     "share": 0.261
+     "share": 0.246
     },
     {
      "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611153347-2.215um-20260417190342.parquet",
-     "share": 0.255
+     "share": 0.224
     },
     {
      "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611172135-2.215um-20260417190342.parquet",
-     "share": 0.098
+     "share": 0.096
     },
     {
      "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250716055232-2.215um-20260417190342.parquet",
-     "share": 0.088
+     "share": 0.085
     },
     {
      "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250919184431-2.215um-20260417190342.parquet",
@@ -52415,16 +52415,16 @@
      "share": 0.445
     },
     {
+     "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611171318-2.215um-20260417190342.parquet",
+     "share": 0.12
+    },
+    {
      "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250716055233-2.215um-20260417190342.parquet",
      "share": 0.117
     },
     {
      "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611153347-2.215um-20260417190342.parquet",
      "share": 0.094
-    },
-    {
-     "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611171318-2.215um-20260417190342.parquet",
-     "share": 0.073
     },
     {
      "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611153346-2.215um-20260417190342.parquet",
@@ -53161,16 +53161,16 @@
      "share": 0.433
     },
     {
+     "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611171318-2.215um-20260417190342.parquet",
+     "share": 0.102
+    },
+    {
      "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250716055233-2.215um-20260417190342.parquet",
      "share": 0.092
     },
     {
      "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611153347-2.215um-20260417190342.parquet",
      "share": 0.08
-    },
-    {
-     "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611171318-2.215um-20260417190342.parquet",
-     "share": 0.066
     },
     {
      "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611153346-2.215um-20260417190342.parquet",
@@ -53258,16 +53258,16 @@
    },
    "same_sheet": [
     {
+     "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611171318-2.215um-20260417190342.parquet",
+     "share": 0.281
+    },
+    {
      "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611153346-2.215um-20260417190342.parquet",
      "share": 0.254
     },
     {
      "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611153347-2.215um-20260417190342.parquet",
      "share": 0.221
-    },
-    {
-     "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611171318-2.215um-20260417190342.parquet",
-     "share": 0.18
     },
     {
      "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611172135-2.215um-20260417190342.parquet",
@@ -54325,6 +54325,10 @@
      "share": 0.033
     },
     {
+     "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611171318-2.215um-20260417190342.parquet",
+     "share": 0.033
+    },
+    {
      "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250716055233-2.215um-20260417190342.parquet",
      "share": 0.022
     }
@@ -54411,7 +54415,7 @@
    "same_sheet": [
     {
      "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611171318-2.215um-20260417190342.parquet",
-     "share": 0.021
+     "share": 0.069
     }
    ]
   },
@@ -54500,7 +54504,7 @@
     },
     {
      "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611171318-2.215um-20260417190342.parquet",
-     "share": 0.17
+     "share": 0.283
     },
     {
      "file": "3d/9.36um/PHerc0500P2/team_2um_map_pherc0500p2/20250611153347-2.215um-20260417190342.parquet",
@@ -55456,8 +55460,24 @@
      "share": 0.178
     },
     {
+     "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250928235954-2.399um-20260417190342.parquet",
+     "share": 0.107
+    },
+    {
+     "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20260226113324-2.399um-20260417190342.parquet",
+     "share": 0.066
+    },
+    {
+     "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20260226110425-2.399um-20260417190342.parquet",
+     "share": 0.064
+    },
+    {
      "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250925161630-2.399um-20260417190342.parquet",
      "share": 0.021
+    },
+    {
+     "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20260226121302-2.399um-20260417190342.parquet",
+     "share": 0.02
     }
    ]
   },
@@ -55820,6 +55840,10 @@
      "share": 0.078
     },
     {
+     "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250928235954-2.399um-20260417190342.parquet",
+     "share": 0.036
+    },
+    {
      "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250929040153-2.399um-20260417190342.parquet",
      "share": 0.031
     }
@@ -56084,23 +56108,35 @@
     {
      "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250930083742-2.399um-20260417190342.parquet",
      "share": 0.074
+    },
+    {
+     "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250928235954-2.399um-20260417190342.parquet",
+     "share": 0.044
+    },
+    {
+     "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20260226110425-2.399um-20260417190342.parquet",
+     "share": 0.024
+    },
+    {
+     "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20260226113324-2.399um-20260417190342.parquet",
+     "share": 0.021
     }
    ]
   },
   {
    "path": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250928235954-2.399um-20260417190342.parquet",
-   "rows": 84,
-   "sha256": "edc1fbd22ae6420eade9ef361ff1f12c91cea1019909235ee5a2a1c1d629207f",
-   "prize_3d_rows": 84,
+   "rows": 1555,
+   "sha256": "86474e6300be85c28a6c10f5b7499cef526c7d1ab6b9e4a1cfea4ed14396c5e1",
+   "prize_3d_rows": 1555,
    "has_normals": true,
-   "rows_with_normals": 84,
-   "ink_point_spacing_vx": 0.0,
+   "rows_with_normals": 1555,
+   "ink_point_spacing_vx": 2.804,
    "rows_by_category": {
-    "model_labels": 84
+    "model_labels": 1555
    },
    "rows_by_label": {
-    "ink": 5,
-    "no_ink": 79
+    "ink": 8,
+    "no_ink": 1547
    },
    "ink_depth_vx": null,
    "normals_source": "the surface the annotation was drawn on",
@@ -56112,55 +56148,55 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.015,
+    "inward_share": 0.017,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 4414,
+    "points": 113339,
     "toward_axis_voters": 0.998,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.97,
-     "local_plus": 0.007,
-     "local_minus": 0.963
+     "points_with_local_side": 0.983,
+     "local_plus": 0.008,
+     "local_minus": 0.975
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250928235954-2.399um-20260417190342.side.parquet",
    "ink_depth_on_written_side": null,
    "sheet_geometry": {
-    "surface_to_written_face_median_vx": 1.8855807185173035,
-    "share_over_3vx": 0.41469517743403095,
-    "points": 4414,
+    "surface_to_written_face_median_vx": 1.8380287289619446,
+    "share_over_3vx": 0.4123403652337177,
+    "points": 113339,
     "packing_points": {
      "ink": {
-      "undecided": 39,
-      "air": 0,
-      "packed": 3
+      "undecided": 113,
+      "air": 19,
+      "packed": 44
      },
      "blank": {
-      "undecided": 3532,
-      "air": 0,
-      "packed": 840
+      "undecided": 57349,
+      "air": 32497,
+      "packed": 23317
      }
     },
     "packing_rows": {
-     "undecided": 5,
+     "undecided": 8,
      "air": 0,
      "packed": 0
     },
     "ink_rows_without_normals": 0,
-    "thickness_limit_vx": 7.41,
-    "written_face_seen": 0.995922066153149,
-    "steady": 0.22836429542365203,
-    "annotated_sheet": 0.9410965111010421,
+    "thickness_limit_vx": 7.58,
+    "written_face_seen": 0.9962501874906254,
+    "steady": 0.5391171617889694,
+    "annotated_sheet": 0.9316828276233247,
     "face_measured": {
-     "ink": 0.0,
-     "blank": 0.0
+     "ink": 0.3352,
+     "blank": 0.5737
     },
     "packed_behind_ink": {
-     "air": 26,
-     "packed": 13,
-     "unknown": 3
+     "air": 102,
+     "packed": 63,
+     "unknown": 11
     },
     "every_point": true,
     "sidecar": "geometry/3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250928235954-2.399um-20260417190342.geometry.parquet"
@@ -56168,19 +56204,19 @@
    "same_sheet": [
     {
      "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250928235953-2.399um-20260417190342.parquet",
-     "share": 0.548
+     "share": 0.531
     },
     {
      "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250925182632-2.399um-20260417190342.parquet",
-     "share": 0.523
+     "share": 0.514
     },
     {
      "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250926051122-2.399um-20260417190342.parquet",
-     "share": 0.398
+     "share": 0.377
     },
     {
      "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20260226000000-2.399um-20260417190342.parquet",
-     "share": 0.057
+     "share": 0.049
     }
    ]
   },
@@ -56461,17 +56497,18 @@
   },
   {
    "path": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20260225160055-2.399um-20260417190342.parquet",
-   "rows": 48,
-   "sha256": "90ab4dcf01eb6cd01fe9d9512889c1e2bbf70d1d140c93d3cde1fa131b002969",
-   "prize_3d_rows": 48,
+   "rows": 1070,
+   "sha256": "fec62470a40d4c99952c39a83c40c4c85a69827b3a571cb0882ec986d47f79f9",
+   "prize_3d_rows": 1070,
    "has_normals": true,
-   "rows_with_normals": 48,
-   "ink_point_spacing_vx": null,
+   "rows_with_normals": 1070,
+   "ink_point_spacing_vx": 2.916,
    "rows_by_category": {
-    "model_labels": 48
+    "model_labels": 1070
    },
    "rows_by_label": {
-    "no_ink": 48
+    "ink": 2,
+    "no_ink": 1068
    },
    "ink_depth_vx": null,
    "normals_source": "the surface the annotation was drawn on",
@@ -56483,54 +56520,54 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.0,
+    "inward_share": 0.01,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 2508,
-    "toward_axis_voters": 0.954,
+    "points": 77971,
+    "toward_axis_voters": 0.944,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.949,
-     "local_plus": 0.0,
-     "local_minus": 0.949
+     "points_with_local_side": 0.919,
+     "local_plus": 0.005,
+     "local_minus": 0.914
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0814/team_2um_map_pherc0814/20260225160055-2.399um-20260417190342.side.parquet",
    "ink_depth_on_written_side": null,
    "sheet_geometry": {
-    "surface_to_written_face_median_vx": 2.1123125553131104,
-    "share_over_3vx": 0.4274225975070366,
-    "points": 2508,
+    "surface_to_written_face_median_vx": 2.3315590620040894,
+    "share_over_3vx": 0.4505972189974976,
+    "points": 77971,
     "packing_points": {
      "ink": {
-      "undecided": 0,
+      "undecided": 3,
       "air": 0,
-      "packed": 0
+      "packed": 5
      },
      "blank": {
-      "undecided": 1378,
-      "air": 0,
-      "packed": 1130
+      "undecided": 34583,
+      "air": 8844,
+      "packed": 34536
      }
     },
     "packing_rows": {
-     "undecided": 0,
+     "undecided": 1,
      "air": 0,
-     "packed": 0
+     "packed": 1
     },
     "ink_rows_without_normals": 0,
-    "thickness_limit_vx": 7.77,
-    "written_face_seen": 0.9916267942583732,
-    "steady": 0.12001594896331738,
-    "annotated_sheet": 0.9796650717703349,
+    "thickness_limit_vx": 7.82,
+    "written_face_seen": 0.9942927498685409,
+    "steady": 0.3862846442908261,
+    "annotated_sheet": 0.976888843287889,
     "face_measured": {
-     "ink": null,
-     "blank": 0.0
+     "ink": 0.0,
+     "blank": 0.3712
     },
     "packed_behind_ink": {
-     "air": 0,
-     "packed": 0,
+     "air": 5,
+     "packed": 3,
      "unknown": 0
     },
     "every_point": true,
@@ -56539,15 +56576,15 @@
    "same_sheet": [
     {
      "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250925182632-2.399um-20260417190342.parquet",
-     "share": 0.139
+     "share": 0.079
     },
     {
      "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250926051122-2.399um-20260417190342.parquet",
-     "share": 0.092
+     "share": 0.064
     },
     {
      "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250925161630-2.399um-20260417190342.parquet",
-     "share": 0.072
+     "share": 0.054
     }
    ]
   },
@@ -56635,6 +56672,10 @@
      "share": 0.113
     },
     {
+     "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250928235954-2.399um-20260417190342.parquet",
+     "share": 0.073
+    },
+    {
      "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250925182632-2.399um-20260417190342.parquet",
      "share": 0.05
     },
@@ -56646,18 +56687,18 @@
   },
   {
    "path": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20260226110425-2.399um-20260417190342.parquet",
-   "rows": 133,
-   "sha256": "df5e96c2779b87382a203f92849913c8b31da03a3b3b734a3b11e8bb45c4c65b",
-   "prize_3d_rows": 133,
+   "rows": 1372,
+   "sha256": "246efb77c1d6c1538109a2d1e1400d938ac9697bcd56d0f9b0a96d7b8e77ce0f",
+   "prize_3d_rows": 1372,
    "has_normals": true,
-   "rows_with_normals": 133,
-   "ink_point_spacing_vx": 0.974,
+   "rows_with_normals": 1372,
+   "ink_point_spacing_vx": 2.717,
    "rows_by_category": {
-    "model_labels": 133
+    "model_labels": 1372
    },
    "rows_by_label": {
-    "ink": 13,
-    "no_ink": 120
+    "ink": 23,
+    "no_ink": 1349
    },
    "ink_depth_vx": null,
    "normals_source": "the surface the annotation was drawn on",
@@ -56669,55 +56710,55 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.017,
+    "inward_share": 0.019,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 4285,
-    "toward_axis_voters": 0.996,
+    "points": 83593,
+    "toward_axis_voters": 0.998,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.975,
-     "local_plus": 0.009,
-     "local_minus": 0.966
+     "points_with_local_side": 0.985,
+     "local_plus": 0.012,
+     "local_minus": 0.973
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0814/team_2um_map_pherc0814/20260226110425-2.399um-20260417190342.side.parquet",
    "ink_depth_on_written_side": null,
    "sheet_geometry": {
-    "surface_to_written_face_median_vx": 1.8194262385368347,
-    "share_over_3vx": 0.42629854936827327,
-    "points": 4285,
+    "surface_to_written_face_median_vx": 1.910617470741272,
+    "share_over_3vx": 0.435562825493427,
+    "points": 83593,
     "packing_points": {
      "ink": {
-      "undecided": 45,
-      "air": 0,
-      "packed": 3
+      "undecided": 165,
+      "air": 54,
+      "packed": 51
      },
      "blank": {
-      "undecided": 3345,
-      "air": 0,
-      "packed": 892
+      "undecided": 43799,
+      "air": 21322,
+      "packed": 18202
      }
     },
     "packing_rows": {
-     "undecided": 13,
-     "air": 0,
+     "undecided": 21,
+     "air": 2,
      "packed": 0
     },
     "ink_rows_without_normals": 0,
-    "thickness_limit_vx": 7.4,
-    "written_face_seen": 0.9974329054842473,
-    "steady": 0.21050175029171528,
-    "annotated_sheet": 0.9267211201866978,
+    "thickness_limit_vx": 7.5,
+    "written_face_seen": 0.9946167741318053,
+    "steady": 0.5099589678561602,
+    "annotated_sheet": 0.9175768305958633,
     "face_measured": {
-     "ink": 0.0,
-     "blank": 0.0
+     "ink": 0.4852,
+     "blank": 0.5581
     },
     "packed_behind_ink": {
-     "air": 39,
-     "packed": 9,
-     "unknown": 0
+     "air": 199,
+     "packed": 45,
+     "unknown": 26
     },
     "every_point": true,
     "sidecar": "geometry/3d/9.36um/PHerc0814/team_2um_map_pherc0814/20260226110425-2.399um-20260417190342.geometry.parquet"
@@ -56725,28 +56766,28 @@
    "same_sheet": [
     {
      "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250925182632-2.399um-20260417190342.parquet",
-     "share": 0.445
+     "share": 0.4
     },
     {
      "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250928235953-2.399um-20260417190342.parquet",
-     "share": 0.403
+     "share": 0.4
     }
    ]
   },
   {
    "path": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20260226113324-2.399um-20260417190342.parquet",
-   "rows": 127,
-   "sha256": "87d5716567fceaf8ad0f9eeacfadc7f7e0bce3df646a972f9f89234a0ec6582c",
-   "prize_3d_rows": 127,
+   "rows": 1562,
+   "sha256": "9ea75fbb0314877df8fb91e442a05dbed7bbdeb33332a6bc3c9e7281208bd63e",
+   "prize_3d_rows": 1562,
    "has_normals": true,
-   "rows_with_normals": 127,
-   "ink_point_spacing_vx": 1.001,
+   "rows_with_normals": 1562,
+   "ink_point_spacing_vx": 2.827,
    "rows_by_category": {
-    "model_labels": 127
+    "model_labels": 1562
    },
    "rows_by_label": {
-    "ink": 7,
-    "no_ink": 120
+    "ink": 9,
+    "no_ink": 1553
    },
    "ink_depth_vx": null,
    "normals_source": "the surface the annotation was drawn on",
@@ -56758,55 +56799,55 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.006,
+    "inward_share": 0.005,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 4839,
+    "points": 102361,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.977,
+     "points_with_local_side": 0.986,
      "local_plus": 0.002,
-     "local_minus": 0.975
+     "local_minus": 0.984
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0814/team_2um_map_pherc0814/20260226113324-2.399um-20260417190342.side.parquet",
    "ink_depth_on_written_side": null,
    "sheet_geometry": {
-    "surface_to_written_face_median_vx": 1.6857157945632935,
-    "share_over_3vx": 0.42895608947804476,
-    "points": 4839,
+    "surface_to_written_face_median_vx": 1.8436278104782104,
+    "share_over_3vx": 0.44693645694585915,
+    "points": 102361,
     "packing_points": {
      "ink": {
-      "undecided": 28,
-      "air": 0,
-      "packed": 0
+      "undecided": 107,
+      "air": 38,
+      "packed": 8
      },
      "blank": {
-      "undecided": 3983,
-      "air": 0,
-      "packed": 828
+      "undecided": 57409,
+      "air": 24793,
+      "packed": 20006
      }
     },
     "packing_rows": {
-     "undecided": 7,
+     "undecided": 9,
      "air": 0,
      "packed": 0
     },
     "ink_rows_without_normals": 0,
-    "thickness_limit_vx": 7.48,
-    "written_face_seen": 0.9977268030584832,
-    "steady": 0.13928497623475924,
-    "annotated_sheet": 0.9154784046290556,
+    "thickness_limit_vx": 7.47,
+    "written_face_seen": 0.9974892781430428,
+    "steady": 0.46923144557009017,
+    "annotated_sheet": 0.9136878303260031,
     "face_measured": {
-     "ink": 0.0,
-     "blank": 0.0
+     "ink": 0.4837,
+     "blank": 0.4882
     },
     "packed_behind_ink": {
-     "air": 14,
-     "packed": 13,
-     "unknown": 1
+     "air": 100,
+     "packed": 51,
+     "unknown": 2
     },
     "every_point": true,
     "sidecar": "geometry/3d/9.36um/PHerc0814/team_2um_map_pherc0814/20260226113324-2.399um-20260417190342.geometry.parquet"
@@ -56814,129 +56855,36 @@
    "same_sheet": [
     {
      "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250925182632-2.399um-20260417190342.parquet",
-     "share": 0.345
+     "share": 0.341
     },
     {
      "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250928235953-2.399um-20260417190342.parquet",
-     "share": 0.269
-    },
-    {
-     "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250926051122-2.399um-20260417190342.parquet",
-     "share": 0.027
+     "share": 0.283
     },
     {
      "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20260226121302-2.399um-20260417190342.parquet",
-     "share": 0.025
+     "share": 0.109
+    },
+    {
+     "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250926051122-2.399um-20260417190342.parquet",
+     "share": 0.028
     }
    ]
   },
   {
    "path": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20260226121302-2.399um-20260417190342.parquet",
-   "rows": 129,
-   "sha256": "072705e3ca19d71127624026631c9d878edbf30547eb21e2429fbacaa082dfc6",
-   "prize_3d_rows": 129,
+   "rows": 1521,
+   "sha256": "db93bc4cc0919579de9aa88374ac43b5083241f14d6613f6e4c27e5f71d5c2b8",
+   "prize_3d_rows": 1521,
    "has_normals": true,
-   "rows_with_normals": 129,
-   "ink_point_spacing_vx": 1.001,
+   "rows_with_normals": 1521,
+   "ink_point_spacing_vx": 2.759,
    "rows_by_category": {
-    "model_labels": 129
+    "model_labels": 1521
    },
    "rows_by_label": {
-    "ink": 12,
-    "no_ink": 117
-   },
-   "ink_depth_vx": null,
-   "normals_source": "the surface the annotation was drawn on",
-   "duplicates_removed": 0,
-   "overlaps": "not measured",
-   "junction_stubs_removed": 0,
-   "version": null,
-   "zone": "team_2um_map_pherc0814",
-   "written_side": -1,
-   "written_side_detail": {
-    "basis": "measured; the source does not state it",
-    "inward_share": 0.006,
-    "toward_axis_share": 0.0,
-    "measured": -1,
-    "source_states": null,
-    "points": 4837,
-    "toward_axis_voters": 0.999,
-    "axis_basis": null,
-    "per_point": {
-     "points_with_local_side": 0.983,
-     "local_plus": 0.001,
-     "local_minus": 0.983
-    }
-   },
-   "written_side_sidecar": "written_side/3d/9.36um/PHerc0814/team_2um_map_pherc0814/20260226121302-2.399um-20260417190342.side.parquet",
-   "ink_depth_on_written_side": null,
-   "sheet_geometry": {
-    "surface_to_written_face_median_vx": 1.7565643191337585,
-    "share_over_3vx": 0.4375777685607632,
-    "points": 4837,
-    "packing_points": {
-     "ink": {
-      "undecided": 54,
-      "air": 0,
-      "packed": 3
-     },
-     "blank": {
-      "undecided": 3969,
-      "air": 0,
-      "packed": 811
-     }
-    },
-    "packing_rows": {
-     "undecided": 12,
-     "air": 0,
-     "packed": 0
-    },
-    "ink_rows_without_normals": 0,
-    "thickness_limit_vx": 7.58,
-    "written_face_seen": 0.9968989042795121,
-    "steady": 0.12032251395493074,
-    "annotated_sheet": 0.9106884432499484,
-    "face_measured": {
-     "ink": 0.0,
-     "blank": 0.0
-    },
-    "packed_behind_ink": {
-     "air": 49,
-     "packed": 8,
-     "unknown": 0
-    },
-    "every_point": true,
-    "sidecar": "geometry/3d/9.36um/PHerc0814/team_2um_map_pherc0814/20260226121302-2.399um-20260417190342.geometry.parquet"
-   },
-   "same_sheet": [
-    {
-     "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250926051122-2.399um-20260417190342.parquet",
-     "share": 0.295
-    },
-    {
-     "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250928235953-2.399um-20260417190342.parquet",
-     "share": 0.159
-    },
-    {
-     "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250925182632-2.399um-20260417190342.parquet",
-     "share": 0.072
-    }
-   ]
-  },
-  {
-   "path": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20260226123353-2.399um-20260417190342.parquet",
-   "rows": 103,
-   "sha256": "25bb0cf721146389491d90a473c6232ae7809729f987942ddf67016c93997c85",
-   "prize_3d_rows": 103,
-   "has_normals": true,
-   "rows_with_normals": 103,
-   "ink_point_spacing_vx": 0.999,
-   "rows_by_category": {
-    "model_labels": 103
-   },
-   "rows_by_label": {
-    "ink": 3,
-    "no_ink": 100
+    "ink": 22,
+    "no_ink": 1499
    },
    "ink_depth_vx": null,
    "normals_source": "the surface the annotation was drawn on",
@@ -56949,54 +56897,151 @@
    "written_side_detail": {
     "basis": "measured; the source does not state it",
     "inward_share": 0.003,
-    "toward_axis_share": 0.005,
+    "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 3790,
-    "toward_axis_voters": 0.962,
+    "points": 98096,
+    "toward_axis_voters": 0.999,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.955,
-     "local_plus": 0.0,
-     "local_minus": 0.955
+     "points_with_local_side": 0.99,
+     "local_plus": 0.001,
+     "local_minus": 0.988
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0814/team_2um_map_pherc0814/20260226121302-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.7387583255767822,
+    "share_over_3vx": 0.43880584815635953,
+    "points": 98096,
+    "packing_points": {
+     "ink": {
+      "undecided": 182,
+      "air": 43,
+      "packed": 59
+     },
+     "blank": {
+      "undecided": 56222,
+      "air": 22459,
+      "packed": 19131
+     }
+    },
+    "packing_rows": {
+     "undecided": 21,
+     "air": 0,
+     "packed": 1
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.51,
+    "written_face_seen": 0.997767493068015,
+    "steady": 0.4506299951068341,
+    "annotated_sheet": 0.9154195889740662,
+    "face_measured": {
+     "ink": 0.243,
+     "blank": 0.4638
+    },
+    "packed_behind_ink": {
+     "air": 224,
+     "packed": 49,
+     "unknown": 11
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0814/team_2um_map_pherc0814/20260226121302-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250926051122-2.399um-20260417190342.parquet",
+     "share": 0.217
+    },
+    {
+     "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250928235953-2.399um-20260417190342.parquet",
+     "share": 0.159
+    },
+    {
+     "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20260226113324-2.399um-20260417190342.parquet",
+     "share": 0.116
+    },
+    {
+     "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250925182632-2.399um-20260417190342.parquet",
+     "share": 0.107
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20260226123353-2.399um-20260417190342.parquet",
+   "rows": 1521,
+   "sha256": "d8897eca4a98395f3a01cbdf4eb8a52e9fc8afdb715b22d82863b818315f4b79",
+   "prize_3d_rows": 1521,
+   "has_normals": true,
+   "rows_with_normals": 1521,
+   "ink_point_spacing_vx": 2.87,
+   "rows_by_category": {
+    "model_labels": 1521
+   },
+   "rows_by_label": {
+    "ink": 16,
+    "no_ink": 1505
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0814",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.002,
+    "toward_axis_share": 0.006,
+    "measured": -1,
+    "source_states": null,
+    "points": 101033,
+    "toward_axis_voters": 0.954,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.972,
+     "local_plus": 0.001,
+     "local_minus": 0.972
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0814/team_2um_map_pherc0814/20260226123353-2.399um-20260417190342.side.parquet",
    "ink_depth_on_written_side": null,
    "sheet_geometry": {
-    "surface_to_written_face_median_vx": 2.1690118312835693,
-    "share_over_3vx": 0.45338645418326695,
-    "points": 3790,
+    "surface_to_written_face_median_vx": 2.097066640853882,
+    "share_over_3vx": 0.46112520519325473,
+    "points": 101033,
     "packing_points": {
      "ink": {
-      "undecided": 6,
-      "air": 0,
-      "packed": 0
+      "undecided": 57,
+      "air": 40,
+      "packed": 21
      },
      "blank": {
-      "undecided": 2636,
-      "air": 0,
-      "packed": 1148
+      "undecided": 52089,
+      "air": 14672,
+      "packed": 34154
      }
     },
     "packing_rows": {
-     "undecided": 3,
-     "air": 0,
+     "undecided": 15,
+     "air": 1,
      "packed": 0
     },
     "ink_rows_without_normals": 0,
-    "thickness_limit_vx": 8.0,
-    "written_face_seen": 0.9934036939313984,
-    "steady": 0.12480211081794196,
-    "annotated_sheet": 0.9480211081794195,
+    "thickness_limit_vx": 7.97,
+    "written_face_seen": 0.9948729622994467,
+    "steady": 0.38971425177912167,
+    "annotated_sheet": 0.9461166153632972,
     "face_measured": {
-     "ink": 0.0,
-     "blank": 0.0
+     "ink": 0.4915,
+     "blank": 0.378
     },
     "packed_behind_ink": {
-     "air": 6,
-     "packed": 0,
-     "unknown": 0
+     "air": 57,
+     "packed": 53,
+     "unknown": 8
     },
     "every_point": true,
     "sidecar": "geometry/3d/9.36um/PHerc0814/team_2um_map_pherc0814/20260226123353-2.399um-20260417190342.geometry.parquet"
@@ -57004,7 +57049,11 @@
    "same_sheet": [
     {
      "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250925204843-2.399um-20260417190342.parquet",
-     "share": 0.161
+     "share": 0.131
+    },
+    {
+     "file": "3d/9.36um/PHerc0814/team_2um_map_pherc0814/20250926165636-2.399um-20260417190342.parquet",
+     "share": 0.023
     }
    ]
   },
@@ -57323,8 +57372,8 @@
  },
  "model_map_totals": {
   "files": 151,
-  "rows": 1735748,
-  "prize_3d_rows": 1735748
+  "rows": 1746291,
+  "prize_3d_rows": 1746291
  },
  "columns": {
   "canvas": "what the annotator drew on: a surface canvas, or for 3D scribbles (zones stos_*) the fine-scan volume they were drawn in; the points are always in `volume`, the library scan",
@@ -61175,6 +61224,7 @@
    },
    "PHerc0306B": {
     "volume": "20250521133212-8.640um-1.2m-116keV-masked.zarr",
+    "coarse_level": 5,
     "axis_yx_level0_every_32_slices": [
      [
       4317,
@@ -63168,6 +63218,7 @@
    },
    "PHerc0343": {
     "volume": "20250521140437-8.640um-1.2m-116keV-masked.zarr",
+    "coarse_level": 5,
     "axis_yx_level0_every_32_slices": [
      [
       4279,
@@ -65425,6 +65476,7 @@
    },
    "PHerc0358": {
     "volume": "20250821151737-9.362um-1.2m-113keV-masked.zarr",
+    "coarse_level": 5,
     "axis_yx_level0_every_32_slices": [
      [
       878,
@@ -73028,6 +73080,7 @@
    },
    "PHerc0846A": {
     "volume": "20250728152254-9.362um-1.2m-113keV-masked.zarr",
+    "coarse_level": 5,
     "axis_yx_level0_every_32_slices": [
      [
       3820,
@@ -74789,6 +74842,7 @@
    },
    "PHerc0846B": {
     "volume": "20250804142305-9.362um-1.2m-113keV-masked.zarr",
+    "coarse_level": 5,
     "axis_yx_level0_every_32_slices": [
      [
       4284,
@@ -76538,6 +76592,7 @@
    },
    "PHerc1447": {
     "volume": "20250521151220-8.640um-1.2m-116keV-masked.zarr",
+    "coarse_level": 5,
     "axis_yx_level0_every_32_slices": [
      [
       4234,
@@ -79583,6 +79638,7 @@
    },
    "PHerc0211": {
     "volume": "20250821151803-9.362um-1.2m-113keV-masked.zarr",
+    "coarse_level": 5,
     "axis_yx_level0_every_32_slices": [
      [
       3722,
@@ -89067,6 +89123,7 @@
     }
    }
   },
+  "share_over_3vx": "the share of a file's measured points whose surface lies more than 3 voxels from the written face, counted in voxels of the pyramid level the CT was read at: level 0 on the 7.9 to 9.4 um scans (24 to 28 um), level 2 on the 2.40 um scans (12 voxels of the scan, 29 um); surface_to_written_face_median_vx beside it is in voxels of the scan",
   "caution": "use face_offset for the depth of the ink: the written face read once per stroke (the points of a row lie on one sheet). face_basis 1: measured on the CT; 0: no edge stands out (packed papyrus), the face is the annotator's trace. written_face and back_face are the raw point-by-point reads behind it: in packed papyrus they can jump to the next boundary"
  },
  "model_uses": {
