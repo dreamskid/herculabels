@@ -458,18 +458,33 @@ def with_scores(root, table: pa.Table) -> pa.Table:
     return table.append_column("score", pa.array(vals, pa.list_(pa.uint8())))
 
 
-def with_roll_depth(root, table: pa.Table, stretch: int = 50_000) -> pa.Table:
+def _stretches(idx, counts, most: int):
+    """The rows `idx` (their numbers of points in `counts`) in stretches that follow one another, each of at most
+    `most` points; a row that holds more goes alone."""
+    import numpy as np
+    cum = np.cumsum(counts)
+    a = 0
+    while a < len(idx):
+        b = int(np.searchsorted(cum, (cum[a - 1] if a else 0) + most, side="right"))
+        b = max(b, a + 1)
+        yield idx[a:b]
+        a = b
+
+
+def with_roll_depth(root, table: pa.Table, points_at_once: int = 2_000_000) -> pa.Table:
     """The loaded rows with their roll depth appended (`roll_depth`, float32): where the row sits between the roll's
     axis (0) and its outer outline (1), the median over its points of the distance to the axis over the distance from
     the axis to the outline in the same direction (see `roll_depth`). It is read on the coarse scan of the data's
     atlas (`atlas/<scroll>.meta.json`), and orders the sheets of a roll from the core outwards: a coarse stand-in
     for the winding number, which counts no winding. Null for a row without points, for a scroll the atlas does not
-    describe, and for rows lying in another scan of the scroll than the one its atlas was cut from (a UserWarning
-    names those scrolls).
+    describe, for rows lying in another scan of the scroll than the one its atlas was cut from, and at a height where
+    the outline does not hold the roll's axis (a UserWarning names those scrolls and counts those rows, and the rows
+    that name no file).
     The measure is made in level-0 voxels of the original scans: call it BEFORE `rescale`, and before the rows are
     moved onto the 2026-12-23 scans (load with volume="original", then `vctomo.to_vctomo` keeps the column); a table
     already rescaled or moved is a ValueError. A copy of the data without the atlas is a FileNotFoundError naming
-    what to fetch. A `roll_depth` column already in the table is replaced. stretch: rows measured at a time."""
+    what to fetch. A `roll_depth` column already in the table is replaced. points_at_once: the points measured at a
+    time, which bounds the memory on tables of model maps (about 0.1 GB per million)."""
     import numpy as np
     meta = table.schema.metadata or {}
     if LEVEL_KEY in meta:
@@ -477,8 +492,9 @@ def with_roll_depth(root, table: pa.Table, stretch: int = 50_000) -> pa.Table:
     if meta.get(VT.VOLUME_FRAME_KEY) == b"vctomo":
         raise ValueError("the roll depth is measured on the original scans: load with volume='original', call "
                          "with_roll_depth, then vctomo.to_vctomo (the column is kept)")
-    if "source_file" not in table.column_names:
-        raise ValueError("with_roll_depth reads the rows `load` gives: this table has no source_file column")
+    for name in ("source_file", "scroll", "points_zyx"):
+        if name not in table.column_names:
+            raise ValueError(f"with_roll_depth reads the rows `load` gives: this table has no {name} column")
     if RD.COLUMN in table.column_names:                  # asked twice: replaced, not doubled
         table = table.drop_columns([RD.COLUMN])
     root = Path(root)
@@ -486,26 +502,40 @@ def with_roll_depth(root, table: pa.Table, stretch: int = 50_000) -> pa.Table:
     files = table.column("source_file").combine_chunks().dictionary_encode()
     codes = files.indices.to_numpy(zero_copy_only=False)
     scrolls = table.column("scroll")
+    points = table.column("points_zyx")
+    counts = pc.list_value_length(points).fill_null(0).to_numpy()
     frames: Dict[str, Optional[dict]] = {}
     left = set()
+    unread: Dict[str, int] = {}                          # per scroll, rows that hold points and get no value
     for k, path in enumerate(files.dictionary.to_pylist()):
         idx = np.flatnonzero(codes == k)
         scroll = scrolls[int(idx[0])].as_py()
         if scroll not in frames:
             frames[scroll] = RD.frame(root, scroll)
         fr = frames[scroll]
-        if fr is None or path is None or RD.scan_of(path) != fr["series"]:
+        if fr is None or RD.scan_of(path) != fr["series"]:
             # no value for these rows: said once at the end, never left silent
-            left.add(f"{scroll} (no atlas description)" if fr is None
-                     else f"{scroll} (rows of {RD.scan_of(path or '')}, atlas of {fr['series']})")
+            left.add(f"the rows of {scroll} (no atlas description)" if fr is None
+                     else f"the rows of {scroll} (rows of {RD.scan_of(path)}, atlas of {fr['series']})")
             continue
-        for a in range(0, len(idx), stretch):
-            part = idx[a:a + stretch]
-            n, p, _ = VT._unpack_triples(table.column("points_zyx").take(pa.array(part)))
-            out[part] = RD.row_medians(n, RD.depth(p, fr))
+        for part in _stretches(idx, counts[idx], points_at_once):
+            first, n_rows = int(part[0]), len(part)
+            # the rows of a file follow one another in a loaded table: a view of them, not a copy
+            piece = (points.slice(first, n_rows) if int(part[-1]) - first + 1 == n_rows
+                     else points.take(pa.array(part)))
+            n, p, _ = VT._unpack_triples(piece)
+            got = RD.row_medians(n, RD.depth(p, fr))
+            out[part] = got
+            unread[scroll] = unread.get(scroll, 0) + int(np.count_nonzero(np.isnan(got) & (n > 0)))
+    for scroll, k in unread.items():
+        if k:
+            left.add(f"{k} row{'s' if k > 1 else ''} of {scroll} that hold points and get no measure (the outline "
+                     f"does not hold the roll's axis at their height, or their points are not numbers)")
+    if files.indices.null_count:
+        k = files.indices.null_count
+        left.add(f"{k} row{'s' if k > 1 else ''} without a source_file")
     if left:
-        warnings.warn(f"with_roll_depth: no roll depth for the rows of {', '.join(sorted(left))}", UserWarning,
-                      stacklevel=2)
+        warnings.warn(f"with_roll_depth: no roll depth for {', '.join(sorted(left))}", UserWarning, stacklevel=2)
     col = pa.array(out, pa.float32(), mask=np.isnan(out))
     return table.append_column(RD.COLUMN, col)
 

@@ -144,6 +144,34 @@ class TestMeasure(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "axis"):
             RD.frame_of(m)
 
+    def test_outlines_out_of_order_are_refused(self):
+        # « the lower outline on a tie » holds only when the outlines run upwards, as the atlas writes them
+        m = meta()
+        m["shell_rings"] = [m["shell_rings"][2], m["shell_rings"][0], m["shell_rings"][1]]
+        with self.assertRaisesRegex(ValueError, "outlines"):
+            RD.frame_of(m)
+
+    def test_whole_numbers_and_single_precision_read_the_same(self):
+        pts = np.array([at(100, 0, 10), at(40, 7, -22), at(160, -30, 3)], np.float64)
+        want = self.depth(pts)
+        np.testing.assert_allclose(self.depth(pts.astype(np.int64)), want, atol=1e-12)
+        np.testing.assert_allclose(self.depth(pts.astype(np.float32)), want, atol=1e-6)
+
+    def test_the_points_given_are_not_copied_whole(self):
+        # a file of a model map holds millions of points: they are turned into coarse voxels a block at a time, so
+        # the measure costs its result (8 bytes a point) and the work of one block, not a second copy of the points
+        import tracemalloc
+        n = 2_000_000
+        pts = np.tile(np.array([at(100, 0, 10)], np.float32), (n, 1))          # 24 MB
+        fr = RD.frame_of(meta())
+        tracemalloc.start()
+        try:
+            got = RD.depth(pts, fr)
+            peak = tracemalloc.get_traced_memory()[1]
+        finally:
+            tracemalloc.stop()
+        np.testing.assert_allclose(got, 0.2, atol=1e-6)
+        self.assertLess(peak, 8 * n + 40e6)                     # a whole float64 copy would add 48 MB to this
 
 class TestFrameFile(unittest.TestCase):
     def test_read_from_the_atlas_of_the_data(self):
@@ -243,8 +271,54 @@ class TestColumn(unittest.TestCase):
             want = [round(0.02 * (k % 45), 2) for k in range(130)]
             rows = rows_at(*[[(100, 0, 50 * w)] for w in want])
             root = self.root(d, [("PHerc0841", ZONE_0841, "a", rows)], [meta()])
-            t = Q.with_roll_depth(root, Q.load(root, scroll="PHerc0841"), stretch=40)
+            t = Q.with_roll_depth(root, Q.load(root, scroll="PHerc0841"), points_at_once=40)
             np.testing.assert_allclose(t.column("roll_depth").to_pylist(), want, atol=1e-6)
+
+    def test_stretches_are_cut_on_points_not_on_rows(self):
+        # rows of a model map hold from a few points to thousands: a stretch is bounded by its points
+        parts = [p.tolist() for p in Q._stretches(np.array([7, 8, 9, 10, 11]), np.array([2, 2, 2, 5, 1]), 4)]
+        self.assertEqual(parts, [[7, 8], [9], [10], [11]])
+        self.assertEqual([p.tolist() for p in Q._stretches(np.array([3, 4]), np.array([0, 0]), 4)], [[3, 4]])
+        self.assertEqual([p.tolist() for p in Q._stretches(np.array([5]), np.array([900]), 4)], [[5]])
+        self.assertEqual(list(Q._stretches(np.array([], np.int64), np.array([], np.int64), 4)), [])
+
+    def test_rows_of_uneven_sizes_in_small_stretches_read_as_in_one(self):
+        with tempfile.TemporaryDirectory() as d:
+            rng = np.random.default_rng(4)
+            rows = rows_at(*[[(100, 0, float(v)) for v in rng.uniform(1, 45, int(n))] for n in rng.integers(1, 9, 60)])
+            root = self.root(d, [("PHerc0841", ZONE_0841, "a", rows[:25]), ("PHerc0841", ZONE_0841, "b", rows[25:])],
+                             [meta()])
+            t = Q.load(root, scroll="PHerc0841")
+            whole = Q.with_roll_depth(root, t).column("roll_depth").to_pylist()
+            self.assertEqual(Q.with_roll_depth(root, t, points_at_once=7).column("roll_depth").to_pylist(), whole)
+            # the rows of the two files mixed: each row keeps its value
+            mixed = rng.permutation(t.num_rows)
+            got = Q.with_roll_depth(root, t.take(pa.array(mixed)), points_at_once=7).column("roll_depth").to_pylist()
+            self.assertEqual(got, [whole[k] for k in mixed])
+
+    def test_rows_at_a_height_where_the_outline_does_not_hold_the_axis_are_counted(self):
+        with tempfile.TemporaryDirectory() as d:
+            m = meta()
+            m["shell_rings"][1][1] = ring(400.0, 400.0, 50.0)       # at height 100 the outline lies away from the axis
+            rows = rows_at([(100, 0, 10)], [(0, 0, 10)], [(100, 0, 20)]) + [{"points_zyx": []}]
+            root = self.root(d, [("PHerc0841", ZONE_0841, "a", rows)], [m])
+            with self.assertWarnsRegex(UserWarning, r"2 rows of PHerc0841 that hold points and get no measure"):
+                got = Q.with_roll_depth(root, Q.load(root, scroll="PHerc0841")).column("roll_depth").to_pylist()
+            self.assertEqual([got[0], got[2], got[3]], [None, None, None])
+            self.assertAlmostEqual(got[1], 0.2, places=6)
+
+    def test_rows_without_a_file_name_get_no_value_and_are_counted(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = self.root(d, [("PHerc0841", ZONE_0841, "a", rows_at([(100, 0, 10)], [(100, 0, 20)], [(100, 0, 30)]))],
+                             [meta()])
+            t = Q.load(root, scroll="PHerc0841")
+            names = t.column("source_file").to_pylist()
+            k = t.column_names.index("source_file")
+            t = t.set_column(k, "source_file", pa.array([names[0], None, None], t.schema.field("source_file").type))
+            with self.assertWarnsRegex(UserWarning, r"2 rows without a source_file"):
+                got = Q.with_roll_depth(root, t).column("roll_depth").to_pylist()
+            self.assertAlmostEqual(got[0], 0.2, places=6)
+            self.assertEqual(got[1:], [None, None])
 
     def test_a_copy_of_the_data_without_the_atlas_says_what_to_fetch(self):
         with tempfile.TemporaryDirectory() as d:

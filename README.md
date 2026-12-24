@@ -967,17 +967,24 @@ inner = rows.filter(pc.less(rows["roll_depth"], 0.3))                      # pya
 in the same direction, as the median over the points of the row. It is read on the coarse scan of the atlas
 (`atlas/<scroll>.meta.json`: the axis, and the outline at some heights), with no model. A roll crushed evenly keeps
 the value; a roll crushed unevenly spreads one winding over a range of values. It is a coarse stand-in for the winding
-number and counts no winding. The viewer shows the same value, per cent, in its Explore 3D tab (a bar from the core to
-the edge) and on a scroll's page of the Collection (« Sort core → edge »).
+number and counts no winding. The viewer shows the same measure per file, read on the coarse points of the atlas and
+capped at 100 %, in its Explore 3D tab (a bar from the core to the edge) and on a scroll's page of the Collection
+(« Sort core → edge »).
 
-- Against the winding numbers written in file names (the median `roll_depth` of each file, Spearman rank
+- Against the winding numbers written in file names (the median over each file's rows of `roll_depth`, Spearman rank
   correlation): on PHerc. 0841, 0.98 over the 57 files of `watsonbrown_inkr_pherc0841` and 0.91 over 56 windings of
   `studio_pherc0841`; on PHerc. 0814, 0.97 over the 44 files of `watsonbrown_inkr_pherc0814` and 0.90 over 57 windings
   of `studio_pherc0814`. Where each file spans a large part of the radius the order of files means little: 0.30 over
   the 5 numbered sheets of `organisers_pherc0139`.
-- Null for a row without points, for a scroll the atlas does not describe, and for rows lying in another scan of the
-  scroll than the one its atlas was cut from (a `UserWarning` names those scrolls). A point outside the nearest
-  outline reads above 1.
+- Null for a row without points, for a scroll the atlas does not describe, for rows lying in another scan of the
+  scroll than the one its atlas was cut from, and at a height where the outline does not hold the roll's axis (one
+  height of PHerc. 1447, where no row lies today). A `UserWarning` names those scrolls and counts those rows.
+- A row outside the nearest outline reads above 1: the outline is a 36-sided simplification, the outermost sheets lie
+  on it, and it shrinks at the ends of a scan. Hand labels stay within 1.14 on the four scrolls measured (PHerc. 0139,
+  0814, 0841, 1667: 9 rows of 62,380 above 1 on PHerc. 0841, 27 of 45,532 on PHerc. 0814). With the model maps, 0.3 % of the 627,548 rows of PHerc. 0139
+  and 4 % of the 504,065 rows of PHerc. 1667 read above 1, up to 3.2 at the top of the PHerc. 1667 scan.
+- Cost: about two million points a second on a laptop (17 s for the 32.6 million points of PHerc. 1667 with its model
+  maps), about 0.3 GB above the loaded table.
 - The measure is made in level-0 voxels of the original scans: `with_roll_depth` comes before `query.rescale`, and
   before the rows are moved onto the `vctomo-pag1000` scans (`vctomo.to_vctomo` keeps the column); a table already
   rescaled or moved raises `ValueError`.

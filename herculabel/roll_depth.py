@@ -39,6 +39,8 @@ def frame_of(meta: dict) -> dict:
     if len(axis) > 1 and np.any(np.diff(axis[:, 0]) < 0):
         raise ValueError(f"{meta.get('scroll')}: the heights of the roll's axis do not run upwards")
     rings = [(float(z), np.asarray(flat, np.float64).reshape(-1, 2)) for z, flat in (meta.get("shell_rings") or [])]
+    if any(b[0] < a[0] for a, b in zip(rings, rings[1:])):
+        raise ValueError(f"{meta.get('scroll')}: the heights of the roll's outlines do not run upwards")
     return {"scroll": meta.get("scroll"), "series": meta.get("series"), "scale": float(meta.get("scale") or 32),
             "axis": axis, "rings": rings}
 
@@ -106,28 +108,34 @@ def depth(points_zyx, fr: dict) -> np.ndarray:
     """The roll depth of each point (rows z, y, x in level-0 voxels of the frame's scan): 0 on the axis, 1 on the
     outer outline; not a number for a point that is not finite, and where the roll has no outline or the axis lies
     outside it. The outline is the nearest one in height (the lower on a tie), read around the axis at ITS height."""
-    p = np.asarray(points_zyx, np.float64).reshape(-1, 3) / fr["scale"]
-    out = np.full(len(p), np.nan)
+    pts = np.asarray(points_zyx).reshape(-1, 3)
+    out = np.full(len(pts), np.nan)
     axis, rings = fr["axis"], fr["rings"]
-    if not len(p) or not len(axis) or not rings:
+    if not len(pts) or not len(axis) or not rings:
         return out
-    finite = np.isfinite(p).all(axis=1)
     ring_z = np.array([z for z, _ in rings])
-    for a in range(0, len(p), _POINTS_AT_ONCE):
+    # per outline, once: the axis at its height, and whether the axis lies inside it (no measure otherwise)
+    around = []
+    for rz, ring in rings:
+        ay, ax = (float(v[0]) for v in _axis_at(axis, np.array([rz])))
+        around.append((ay, ax, _inside(ay, ax, ring)))
+    for a in range(0, len(pts), _POINTS_AT_ONCE):
         sl = slice(a, a + _POINTS_AT_ONCE)
-        z, y, x = p[sl, 0], p[sl, 1], p[sl, 2]
-        zf = np.where(finite[sl], z, ring_z[0])
+        p = np.asarray(pts[sl], np.float64) / fr["scale"]        # a block at a time: never a second copy of a file
+        fin = np.isfinite(p).all(axis=1)
+        z, y, x = p[:, 0], p[:, 1], p[:, 2]
+        zf = np.where(fin, z, ring_z[0])
         cy, cx = _axis_at(axis, zf)
         nearest = np.abs(ring_z[None, :] - zf[:, None]).argmin(axis=1)
         vy, vx = y - cy, x - cx
         r = np.hypot(vy, vx)
         got = np.full(len(z), np.nan)
-        for k in np.unique(nearest[finite[sl]]):
-            rz, ring = rings[k]
-            ay, ax = (float(v[0]) for v in _axis_at(axis, np.array([rz])))
-            if not _inside(ay, ax, ring):
-                continue
-            m = finite[sl] & (nearest == k)
+        for k in np.unique(nearest[fin]):
+            ay, ax, inside = around[k]
+            if not inside:
+                continue                                         # these points keep « not a number »
+            ring = rings[k][1]
+            m = fin & (nearest == k)
             rr = r[m]
             away = rr > 0
             safe = np.where(away, rr, 1.0)
