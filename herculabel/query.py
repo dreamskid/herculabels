@@ -13,6 +13,7 @@ from . import catalogue as C
 from . import letters as LT
 from . import modes as M
 from . import letter_checks as LC
+from . import roll_depth as RD
 from . import vctomo as VT
 from . import versions as V
 from .records import SCHEMA, STOS_COLUMNS
@@ -455,6 +456,58 @@ def with_scores(root, table: pa.Table) -> pa.Table:
                 raise ValueError(f"{aid} v{ver} row {rows_of[i]}: {0 if v is None else len(v)} scores for {n_pts[i]} points")
             vals[i] = v
     return table.append_column("score", pa.array(vals, pa.list_(pa.uint8())))
+
+
+def with_roll_depth(root, table: pa.Table, stretch: int = 50_000) -> pa.Table:
+    """The loaded rows with their roll depth appended (`roll_depth`, float32): where the row sits between the roll's
+    axis (0) and its outer outline (1), the median over its points of the distance to the axis over the distance from
+    the axis to the outline in the same direction (see `roll_depth`). It is read on the coarse scan of the data's
+    atlas (`atlas/<scroll>.meta.json`), and orders the sheets of a roll from the core outwards: a coarse stand-in
+    for the winding number, which counts no winding. Null for a row without points, for a scroll the atlas does not
+    describe, and for rows lying in another scan of the scroll than the one its atlas was cut from (a UserWarning
+    names those scrolls).
+    The measure is made in level-0 voxels of the original scans: call it BEFORE `rescale`, and before the rows are
+    moved onto the 2026-12-23 scans (load with volume="original", then `vctomo.to_vctomo` keeps the column); a table
+    already rescaled or moved is a ValueError. A copy of the data without the atlas is a FileNotFoundError naming
+    what to fetch. A `roll_depth` column already in the table is replaced. stretch: rows measured at a time."""
+    import numpy as np
+    meta = table.schema.metadata or {}
+    if LEVEL_KEY in meta:
+        raise ValueError("the roll depth is measured in level-0 voxels: call with_roll_depth before rescale()")
+    if meta.get(VT.VOLUME_FRAME_KEY) == b"vctomo":
+        raise ValueError("the roll depth is measured on the original scans: load with volume='original', call "
+                         "with_roll_depth, then vctomo.to_vctomo (the column is kept)")
+    if "source_file" not in table.column_names:
+        raise ValueError("with_roll_depth reads the rows `load` gives: this table has no source_file column")
+    if RD.COLUMN in table.column_names:                  # asked twice: replaced, not doubled
+        table = table.drop_columns([RD.COLUMN])
+    root = Path(root)
+    out = np.full(table.num_rows, np.nan)
+    files = table.column("source_file").combine_chunks().dictionary_encode()
+    codes = files.indices.to_numpy(zero_copy_only=False)
+    scrolls = table.column("scroll")
+    frames: Dict[str, Optional[dict]] = {}
+    left = set()
+    for k, path in enumerate(files.dictionary.to_pylist()):
+        idx = np.flatnonzero(codes == k)
+        scroll = scrolls[int(idx[0])].as_py()
+        if scroll not in frames:
+            frames[scroll] = RD.frame(root, scroll)
+        fr = frames[scroll]
+        if fr is None or path is None or RD.scan_of(path) != fr["series"]:
+            # no value for these rows: said once at the end, never left silent
+            left.add(f"{scroll} (no atlas description)" if fr is None
+                     else f"{scroll} (rows of {RD.scan_of(path or '')}, atlas of {fr['series']})")
+            continue
+        for a in range(0, len(idx), stretch):
+            part = idx[a:a + stretch]
+            n, p, _ = VT._unpack_triples(table.column("points_zyx").take(pa.array(part)))
+            out[part] = RD.row_medians(n, RD.depth(p, fr))
+    if left:
+        warnings.warn(f"with_roll_depth: no roll depth for the rows of {', '.join(sorted(left))}", UserWarning,
+                      stacklevel=2)
+    col = pa.array(out, pa.float32(), mask=np.isnan(out))
+    return table.append_column(RD.COLUMN, col)
 
 
 # lengths in voxels along the normal or in depth: rescaled with the points (the sheet-geometry columns of with_geometry,

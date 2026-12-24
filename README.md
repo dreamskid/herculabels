@@ -955,6 +955,33 @@ maps = query.load(root, series="fine_2.4um", zones=["team_2um_map_pherc1667"], m
 # the rows of the PHerc. 1667 model maps that a person's labels of the same segment confirm
 ```
 
+**Roll depth.** Where a row sits between the roll's axis and its outer outline, to sort or cut the labels of a scroll
+from the core outwards:
+
+```python
+rows = query.with_roll_depth(root, query.load(root, scroll="PHerc0841"))   # adds `roll_depth`: 0 at the axis, 1 on the outline
+inner = rows.filter(pc.less(rows["roll_depth"], 0.3))                      # pyarrow.compute as pc
+```
+
+`roll_depth` is the distance of a point to the roll's axis over the distance from the axis to the roll's outer outline
+in the same direction, as the median over the points of the row. It is read on the coarse scan of the atlas
+(`atlas/<scroll>.meta.json`: the axis, and the outline at some heights), with no model. A roll crushed evenly keeps
+the value; a roll crushed unevenly spreads one winding over a range of values. It is a coarse stand-in for the winding
+number and counts no winding. The viewer shows the same value, per cent, in its Explore 3D tab (a bar from the core to
+the edge) and on a scroll's page of the Collection (« Sort core → edge »).
+
+- Against the winding numbers written in file names (the median `roll_depth` of each file, Spearman rank
+  correlation): on PHerc. 0841, 0.98 over the 57 files of `watsonbrown_inkr_pherc0841` and 0.91 over 56 windings of
+  `studio_pherc0841`; on PHerc. 0814, 0.97 over the 44 files of `watsonbrown_inkr_pherc0814` and 0.90 over 57 windings
+  of `studio_pherc0814`. Where each file spans a large part of the radius the order of files means little: 0.30 over
+  the 5 numbered sheets of `organisers_pherc0139`.
+- Null for a row without points, for a scroll the atlas does not describe, and for rows lying in another scan of the
+  scroll than the one its atlas was cut from (a `UserWarning` names those scrolls). A point outside the nearest
+  outline reads above 1.
+- The measure is made in level-0 voxels of the original scans: `with_roll_depth` comes before `query.rescale`, and
+  before the rows are moved onto the `vctomo-pag1000` scans (`vctomo.to_vctomo` keeps the column); a table already
+  rescaled or moved raises `ValueError`.
+
 **Reconstructed scans (`vctomo-pag1000`, 2026-12-23).** On 2026-12-23 the Vesuvius Challenge published new
 `vctomo-pag1000` reconstructions (Zarr v3, `0/zarr.json`) for 19 scans, 8 of which carry annotations in HercuLabels
 (`PHerc0009B`, `PHerc0139`, `PHerc0211`, `PHerc0343`, `PHerc0343P`, `PHerc0358`, `PHerc0814`, `PHerc1447`; the other

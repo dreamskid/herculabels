@@ -31,7 +31,9 @@ read by default, and one alone with `series="prize_8.64um"` or `series="prize_9.
 - `pictures/<zone>/<canvas>/`: the CT under every annotated zone (depth stack, ink and blank layers, scan cut, depth
   profile), read by the viewer.
 - `atlas/`: low-resolution full-scroll CT volumes (`<scroll>.vol.gz`) and simplified 3D segment geometry
-  (`<scroll>.meta.json`) for <!-- ATLAS -->all 15 scrolls<!-- /ATLAS -->, loaded on demand by the viewer's Explore 3D tab.
+  (`<scroll>.meta.json`) for <!-- ATLAS -->all 15 scrolls<!-- /ATLAS -->, loaded on demand by the viewer's Explore 3D tab; the
+  descriptions also carry the roll's axis and outer outline, which `query.with_roll_depth(root, rows)` reads to place
+  every row between the core (0) and the edge (1) of its roll.
 - `geometry/3d/<shelf>/<scroll>/<zone>/<canvas>.geometry.parquet`: per point, keyed by `row` and `point`, the written
   face of the annotated sheet read once per stroke (`face_offset`, voxels along the normal; `face_basis` 1 measured,
   0 the trace itself where packed papyrus shows no edge), its back face and thickness, the neighbouring sheets along

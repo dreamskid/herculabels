@@ -77,6 +77,11 @@
   other files it lies on and the share of its points that do. `one_per_place=True` (or `query.one_per_sheet(rows)`)
   keeps one label per place there: the first file by name whole, and of a later file the rows with half or less of
   their points on its sheet (pairs on one sheet for a fifth or more only).
+- Roll depth: `query.with_roll_depth(root, rows)` appends `roll_depth` (float32): 0 at the roll's axis, 1 on its outer
+  outline, the median over the row's points of distance to the axis over distance from the axis to the outline in the
+  same direction, read on `atlas/<scroll>.meta.json`. It orders the sheets of a roll from the core outwards and counts
+  no winding. Null without points, without an atlas description, or in another scan of the scroll. Call it before
+  `rescale` and before `vctomo.to_vctomo` (which keeps the column).
 - Trust modes: `query.with_mode(root, rows)` appends `mode` (`sure_human`: drawn, read or approved by a person, the
   viewer's « Sure · human » line; `sure_model`: a model-map row a person's labels of the same segment confirm;
   `not_sure`: a model's label nobody checked, a zone under its author's caution, or a contributed letter measured off
