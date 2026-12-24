@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.24.3** · latest change: [0981e18](https://github.com/dreamskid/herculabels/commit/0981e18) Load 3D annotations on the 2026-12-23 vctomo-pag1000 scans (volume='vctomo')<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.24.3** · latest change: [bd029ad](https://github.com/dreamskid/herculabels/commit/bd029ad) Version 2026.12.24.3: the 3D labels of eight scrolls load on the 2026-12-23 reconstructions (volume="vctomo"), with the transforms of AndreasHad04/vctomo-align<!-- /RELEASE -->
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans. Labels that exist
 only on another scan (PHerc. Paris 4 and PHerc. 1667 at 2.40 µm, PHerc. 0172 at 7.91 µm) sit on shelves of their own,
