@@ -63,7 +63,8 @@ model that recovers faint ink. The `letters.parquet` box may still cover the ful
 
 **Optional author ink map for the viewer:** if you can share the grayscale ink probability map you traced over (aligned
 to `ink.png`), include it as `reading.png` in your `2d/.../<canvas>/` folder (or your linked repo) so the viewer displays
-your map directly; otherwise the library renders a Studio or Reader v4 preview for the viewer.
+your map directly; otherwise the library renders a Studio or Reader v4 preview for the viewer. With it the library
+also measures each letter against the map you drew on (« What happens to a pull request », below).
 
 ### Ink labels as 3D rows
 
@@ -91,8 +92,34 @@ Write rows in the library format (see the README): `points_zyx` in level-0 voxel
    `python -m herculabel.contribute my-canvas.parquet --catalogue herculabel/catalogue.json --out contributed.parquet`
    (the library's checks and the 3D prize rule).
 3. Open a pull request on the dataset (the parquet, the pictures, the surface) and on this repository (the catalogue
-   entry). The repository's checks run on every pull request. Once merged, the written side and the sheet geometry of
-   the new rows are measured on the scan and the authors are named in the thanks of the viewer.
+   entry). The repository's checks run on every pull request. Once the contribution has entered (next section), the
+   written side and the sheet geometry of the new rows are measured on the scan.
+
+### What happens to a pull request
+
+The library measures every contribution when it enters; its author has nothing to redo.
+
+1. **Looked at whole.** Every canvas is viewed with its flat scan, the ink map the labels were drawn over and the
+   label, to see that the files lie where they say.
+2. **Measured against the ink map.** Where the contribution comes with the ink map its labels were drawn over
+   (`reading.png`, above), each letter box is measured: the share of the letter's drawn ink that lies where the map
+   shows none, at the author's own cutoff when one is given per box, else at Otsu's threshold of the map inside the
+   box. `herculabel.letter_checks.measure(ink, ink_map, box_yx, cutoff)` gives the same figure before a pull request
+   (`cutoff` left out: Otsu's threshold; every drawn pixel of the box counts, a neighbouring letter's too where two
+   boxes overlap). It says where the drawing lies, not whether the reading is right (Drawing guidance, above); a
+   contribution without its ink map is not measured.
+3. **Every whole letter enters, with its figure.** The author's files are not changed, and the author's own word on
+   each letter (`certainty`) is kept. The figure is published beside them (`checks/letter_checks.parquet`): the rows
+   of a letter with at most 20 % of its drawn ink off the map load as any person's labels; above it they are
+   `not_sure` and load only when asked for (`max_ink_beyond_map`). What is not a whole letter (a partial letter, the
+   ink of a map with no letter box on it) does not enter; where a contribution holds both, its whole letters enter as
+   a selection of the author's files, pixels unchanged and under the author's name, and the zone's note in the
+   catalogue says so. The author receives the list of figures and can contest any line or send a corrected canvas
+   (next section).
+4. **Published as a revision.** The files enter through the library's build, which also writes
+   `herculabel/catalogue.json`: a catalogue entry in a pull request is read as the author's statement of the facts. The
+   pull request is closed with the revision that carries the contribution, and its authors are named in the thanks of
+   the viewer.
 
 ### Changing labels already in the library
 

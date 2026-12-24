@@ -11,6 +11,7 @@ import pyarrow.parquet as pq
 from . import catalogue as C
 from . import letters as LT
 from . import modes as M
+from . import letter_checks as LC
 from . import versions as V
 from .records import SCHEMA, STOS_COLUMNS
 
@@ -84,7 +85,8 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
          documented_only: bool = False, one_per_place: bool = False,
          prefer: Optional[Iterable[str]] = None, versions: Optional[Dict[str, int]] = None,
          series=C.DEFAULT_SERIES, include_cautioned: bool = False, include_model_maps: bool = False,
-         modes: Optional[Iterable[str]] = None) -> pa.Table:
+         modes: Optional[Iterable[str]] = None,
+         max_ink_beyond_map: Optional[float] = LC.THRESHOLD) -> pa.Table:
     """Rows of the chosen files, filtered by category and by the 3D-prize flag (None: both). include_cautioned: also
     the zones whose author advises against their use (`author_caution`, see `cautions`); they are left out unless this
     is set or `zones` names them. include_model_maps: also the team's model maps (see `files`); they are read too when
@@ -98,7 +100,10 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
     keys of the per-point sidecars (`with_geometry`). modes: keep only the
     rows of these trust modes (`with_mode`: sure_human, sure_model, not_sure, junk) among what the other choices
     loaded, with their `mode` and `mode_basis` columns; a mode opens nothing by itself (a model map still has to be
-    asked for)."""
+    asked for). max_ink_beyond_map: where the library measured a contribution's letters against the ink map
+    (`letter_checks`), the rows of a letter with more than this share of its drawn ink off the map are left out,
+    whatever `zones` names (0.20 unless given; None keeps every letter; rows in no measured letter are not
+    concerned)."""
     root = Path(root)
     cat = C.load(root)
     if modes is not None:
@@ -118,6 +123,7 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
     tables = []
     maps = include_model_maps or (categories is not None and "model_labels" in set(categories))
     map_zones = {z["id"] for z in cat["zones"] if z.get("kind") in MODEL_MAP_KINDS}
+    off_map = {} if max_ink_beyond_map is None else _rows_off_map(root, max_ink_beyond_map)
     for f in files(root, cat, scroll, zones, exclude_held_out, exclude_overlapping, min_overlap_share, series,
                    include_cautioned, named, maps):
         aid = aid_of[f["path"]]
@@ -142,6 +148,9 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
         x = x.append_column("annotation", pa.array([aid] * n, pa.string()))
         x = x.append_column("annotation_version", pa.array([e["version"]] * n, pa.int32()))
         x = x.append_column("geometry_version", pa.array([e.get("geometry_version")] * n, pa.int32()))
+        if (aid, e["version"]) in off_map:             # letters measured off the ink map: left out unless asked
+            gone = off_map[aid, e["version"]]
+            x = x.filter(pa.array([row not in gone for row in range(n)], pa.bool_()))
         tables.append(x)
     t = pa.concat_tables(tables) if tables else _with_version_columns(SCHEMA.empty_table())
     if categories is not None:
@@ -264,14 +273,59 @@ def checks(root) -> Optional[pa.Table]:
     return pq.read_table(p) if p.exists() else None
 
 
+def letter_checks(root) -> Optional[pa.Table]:
+    """The library's measure of contributed letters against the ink map (`checks/letter_checks.parquet`, see
+    `letter_checks`), or None where the data root holds no such table: one line per measured letter box, with
+    `ink_beyond_map_share` (the share of its drawn ink where the map shows none), the map and cutoff it was measured
+    with (`ink_map`, `cutoff`, `cutoff_origin`), `label_ink_px`, and `source_rows`, the rows of the annotation that
+    lie in the box."""
+    p = Path(root) / LC.PATH
+    return pq.read_table(p) if p.exists() else None
+
+
+def letter_check_rule(root) -> dict:
+    """What the measure of contributed letters is and the share above which a load leaves a letter out, as the table
+    states it (empty where the data root holds no table)."""
+    t = letter_checks(root)
+    return {} if t is None else LC.rule(t)
+
+
+def letter_check_counts(root, max_ink_beyond_map: Optional[float] = None) -> Dict[str, Dict[str, int]]:
+    """Zone -> its measured letter boxes: `letters`, `on_ink_map` and `off_ink_map` (more than `max_ink_beyond_map` of
+    the drawn ink off the map, `letter_checks.THRESHOLD` unless given: what a load leaves out unless asked)."""
+    t = letter_checks(root)
+    out: Dict[str, Dict[str, int]] = {}
+    if t is not None:
+        above = LC.THRESHOLD if max_ink_beyond_map is None else float(max_ink_beyond_map)
+        for z, s in zip(t.column("zone").to_pylist(), t.column("ink_beyond_map_share").to_pylist()):
+            d = out.setdefault(z, {"letters": 0, "on_ink_map": 0, "off_ink_map": 0})
+            d["letters"] += 1
+            d["off_ink_map" if LC.beyond(s, above) else "on_ink_map"] += 1
+    return out
+
+
+def _rows_off_map(root, above: Optional[float] = None) -> dict:
+    t = letter_checks(root)
+    return {} if t is None else LC.rows_off_map(t, above)
+
+
 def with_mode(root, table: pa.Table, cat: Optional[dict] = None) -> pa.Table:
     """The loaded rows with their trust mode appended (`mode`: sure_human, sure_model, not_sure or junk; null where
     nobody claimed ink or blank) and the fact it rests on (`mode_basis`). Derived here from the row's category and its
     zone's `author_caution` (see `modes`); a row of a model that nobody had checked takes the verdict of a person's
-    labels where `checks` holds one for that very version of the row. Nothing is stored in the rows files."""
+    labels where `checks` holds one for that very version of the row; a row of a letter the library measured off the
+    ink map (more than `letter_checks.THRESHOLD` of its drawn ink where the map shows none: the rows a plain load
+    leaves out) is `not_sure` (the author's caution on the zone comes first). Nothing is stored in the rows files."""
     cat = cat or C.load(root)
     cautioned = {z["id"] for z in cat["zones"] if z.get("author_caution")}
     got = [M.of(c, z in cautioned) for c, z in zip(table.column("category").to_pylist(), table.column("zone").to_pylist())]
+    off_map = _rows_off_map(root, LC.THRESHOLD)
+    if off_map and "annotation" in table.column_names:
+        keys = zip(table.column("annotation").to_pylist(), table.column("annotation_version").to_pylist(),
+                   table.column("source_row").to_pylist())
+        for i, (a, v, row) in enumerate(keys):
+            if got[i][0] is not None and got[i] != M.CAUTIONED and row in off_map.get((a, v), ()):
+                got[i] = M.OFF_INK_MAP
     ck = checks(root)
     if ck is not None and ck.num_rows and "annotation" in table.column_names:
         judged = {k: (v, by) for k, v, by in zip(
@@ -732,11 +786,24 @@ def to_stos(table: pa.Table, out) -> Path:
 
 
 def letters(root, letter: Optional[str] = None, include_alternatives: bool = False, prize_3d: Optional[bool] = None,
-            certainty: Optional[str] = None, published_boxes_only: bool = False) -> pa.Table:
+            certainty: Optional[str] = None, published_boxes_only: bool = False,
+            max_ink_beyond_map: Optional[float] = None) -> pa.Table:
     """The letters read on the canvases (letters/**/*.letters.parquet), one row per sign. `letter`: a Greek letter in
     any form ("ε", "Ε", "epsilon"), matched on the reading kept first, or on any letter the reader allows with
     `include_alternatives`. `published_boxes_only` keeps only boxes drawn by their author (`published`,
-    `published_box_linked_to_announcement`); a box the library placed, in a published column or after a figure, is left out."""
+    `published_box_linked_to_announcement`); a box the library placed, in a published column or after a figure, is left out.
+    Beside its author's own word (`certainty`), every letter carries the library's figure where its contribution was
+    measured against the ink map (`letter_checks`): `ink_beyond_map_share`, the share of its drawn ink where the map
+    shows none (null where nothing was measured). `max_ink_beyond_map` leaves out the letters measured above it (a
+    letter without a measure stays)."""
     parts = [pq.read_table(p).cast(LT.SCHEMA) for p in sorted((Path(root) / "letters").rglob("*.letters.parquet"))]
     t = pa.concat_tables(parts) if parts else LT.empty()
-    return LT.select(t, letter, include_alternatives, prize_3d, certainty, published_boxes_only)
+    t = LT.select(t, letter, include_alternatives, prize_3d, certainty, published_boxes_only)
+    rv = letter_checks(root)
+    by = LC.by_box(rv) if rv is not None else {}
+    found = [by.get((a, tuple(b or ()))) for a, b in zip(t.column("annotation").to_pylist(), t.column("box_yx").to_pylist())]
+    share = [f["ink_beyond_map_share"] if f else None for f in found]
+    t = t.append_column("ink_beyond_map_share", pa.array(share, pa.float32()))
+    if max_ink_beyond_map is None:
+        return t
+    return t.filter(pa.array([s is None or not LC.beyond(s, max_ink_beyond_map) for s in share], pa.bool_()))

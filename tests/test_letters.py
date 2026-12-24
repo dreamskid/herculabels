@@ -127,7 +127,7 @@ class Query(unittest.TestCase):
         with tempfile.TemporaryDirectory() as e:
             t = query.letters(e)
             self.assertEqual(t.num_rows, 0)
-            self.assertEqual(t.schema, L.SCHEMA)
+            self.assertEqual(t.schema.names, L.SCHEMA.names + ["ink_beyond_map_share"])
 
 
 if __name__ == "__main__":

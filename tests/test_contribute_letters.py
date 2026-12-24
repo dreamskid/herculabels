@@ -205,6 +205,24 @@ class Forms(unittest.TestCase):
                 if m and not m.group(1).startswith(('"', "'")):
                     self.assertNotRegex(m.group(1), r": | #", (f.name, line.strip()[:60]))
 
+    def test_guide_says_what_happens_to_a_pull_request(self):
+        # a contributor reads, before opening one, that the library measures every letter against its ink map, that a
+        # letter drawn off it enters marked and loads only when asked for, that what is not a whole letter does not enter, that
+        # the list comes back and that the pull request is closed with the revision that carries it
+        guide = (self.ROOT / "CONTRIBUTING.md").read_text()
+        head = "### What happens to a pull request"
+        self.assertIn(head, guide)
+        self.assertLess(guide.index("### Then, for ink labels"), guide.index(head))
+        self.assertLess(guide.index(head), guide.index("### Changing labels already in the library"))
+        section = guide[guide.index(head):guide.index("### Changing labels already in the library")]
+        for word in ("flat scan", "ink map", "selection", "unchanged", "list", "closed", "Drawing guidance",
+                     "max_ink_beyond_map", "checks/letter_checks.parquet", "letter_checks.measure", "20 %"):
+            self.assertIn(word, section, word)
+        self.assertNotIn("stays out", section)                   # a whole letter drawn off the map enters, marked
+        self.assertNotIn("Once merged", guide)                   # the catalogue is generated: nothing is merged by hand
+        for f in ("README.md", "AGENTS.md"):
+            self.assertIn("What happens to a pull request", (self.ROOT / f).read_text(), f)
+
     def test_letters_command_documented_for_agents(self):
         for f in ("CONTRIBUTING.md", "AGENTS.md"):
             self.assertIn("herculabel.contribute --letters", (self.ROOT / f).read_text())

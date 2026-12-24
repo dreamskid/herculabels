@@ -4,12 +4,16 @@
                « Sure · human »: hand strokes, fine-scan labels, letters a person read, a model's paint a person
                approved)
   sure_model   a row of a model map that a person's labels of the same segment confirm
-  not_sure     a model's label nobody checked, or a person's labels their author cautions against
+  not_sure     a model's label nobody checked, a person's labels their author cautions against, or a contributed
+               letter measured off the ink map it was drawn on
   junk         a model's label that a person's labels of the same segment contradict
 
 A mode is never written into the rows files: it is derived when the rows are loaded (`query.with_mode`), from the
-row's category, from its zone's `author_caution`, and, for a model map, from the table of its rows that a person's
-labels judged (`checks/hand_checks.parquet`, `query.checks`). Each row also carries the fact its mode rests on
+row's category, from its zone's `author_caution`, for a model map from the table of its rows that a person's labels
+judged (`checks/hand_checks.parquet`, `query.checks`), and, for a contribution whose letters were measured against
+the ink map, from the table of that measure (`checks/letter_checks.parquet`, `query.letter_checks`: a row of a letter
+with more than the table's threshold of its drawn ink where the map shows none is `not_sure`). Each row also carries
+the fact its mode rests on
 (`mode_basis`). The rule speaks of ink and blank that a person or a model claimed: the band nobody labelled and the
 sheet geometry measured in the CT have no mode. Two models agreeing is not a confirmation here: a model's score, or a
 second reader's, is a fact to cut on (`query.with_scores`), not a mode."""
@@ -17,10 +21,13 @@ from __future__ import annotations
 
 from typing import Optional, Tuple
 
+from .letter_checks import THRESHOLD
+
 MODES = {
     "sure_human": "drawn, read or approved by a person, with no caution from its author",
     "sure_model": "a model's label that a person's labels of the same segment confirm",
-    "not_sure": "a model's label nobody checked, or a person's labels their author cautions against",
+    "not_sure": "a model's label nobody checked, a person's labels their author cautions against, or a contributed "
+                "letter measured off the ink map it was drawn on",
     "junk": "a model's label that a person's labels of the same segment contradict",
 }
 
@@ -44,6 +51,8 @@ BY_CATEGORY = {
     "surface": (None, "the traced surface, no label"),
 }
 CAUTIONED = ("not_sure", "its author cautions against using it")
+OFF_INK_MAP = ("not_sure", f"its letter is drawn off the ink map: more than {THRESHOLD:.0%} of the letter's drawn ink "
+                           "lies where the map shows none (the library's measure of contributed letters)")
 
 
 def of(category: str, cautioned: bool = False) -> Tuple[Optional[str], str]:

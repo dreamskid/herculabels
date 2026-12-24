@@ -37,7 +37,9 @@
 - Letters: `herculabel.query.letters(root, letter=..., include_alternatives=..., prize_3d=..., certainty=...,
   published_boxes_only=...)`, one row per sign read on a canvas (`letters/`), box `box_yx` in canvas pixels of `2d/`;
   `box_origin` says whether the box is the author's or placed by the library. A box is where a letter is read, not a
-  stroke label.
+  stroke label. `certainty` is the author's word on the reading; `ink_beyond_map_share` (empty where not measured) is
+  the library's measure of where the drawing lies against the ink map its author drew on
+  (`query.letters(root, max_ink_beyond_map=0.2)`).
 - Versions: `versions.json` (per annotation: every version, what changed, when, by whom, at which commit, its files).
   `query.load(root, versions={"<annotation>": n})` pins one; rows carry `annotation`, `annotation_version`,
   `geometry_version`; record `query.versions_read(rows)` with any training. Old versions are under `versions/`.
@@ -77,12 +79,18 @@
   their points on its sheet (pairs on one sheet for a fifth or more only).
 - Trust modes: `query.with_mode(root, rows)` appends `mode` (`sure_human`: drawn, read or approved by a person, the
   viewer's « Sure · human » line; `sure_model`: a model-map row a person's labels of the same segment confirm;
-  `not_sure`: a model's label nobody checked, or a zone under its author's caution; `junk`: a model-map row a
+  `not_sure`: a model's label nobody checked, a zone under its author's caution, or a contributed letter measured off
+  the ink map; `junk`: a model-map row a
   person's labels contradict) and `mode_basis`.
   `query.load(root, modes=[...])` keeps these modes among what the other arguments loaded; a mode opens nothing by
   itself (`include_model_maps`, `include_cautioned` still apply). The model-map rows a person's labels judged are in
   `checks/hand_checks.parquet` (`query.checks(root)`). A score, or two models agreeing, is not a mode. To train on
   what a person stands behind: `modes=["sure_human", "sure_model"]`.
+- Letter checks: a contribution that comes with its ink map is measured letter box by letter box, the share of the
+  drawn ink where the map shows none (`checks/letter_checks.parquet`, `query.letter_checks(root)`,
+  `ink_beyond_map_share`; a measure of where the drawing lies, not a verdict on the reading). Rows of a letter above
+  20 % are `not_sure` and NOT loaded unless `max_ink_beyond_map` is raised or set to None; leave the default to train
+  on sure labels. `query.letter_check_counts(root)` says how many letters that leaves out.
 - Density: sources differ in points per voxel of stroke (`ink_point_spacing_vx` per file in the catalogue); weight per
   point only after accounting for it.
 - One per place: `one_per_place=True` (needs scipy) compares points on the sheet: 2.5 voxels across, 14 along,
@@ -101,3 +109,6 @@
   letter strokes with no visible signal unlabelled (neither `ink` nor `vouched` blank; optional `assumed.png`). Include
   `canvas_shape` in `record.json` and, optionally, the grayscale ink map aligned to `ink.png` as `reading.png` for the
   viewer.
+- Review: every pull request is looked at whole and, where its labels were drawn over an ink map, compared with that
+  map letter by letter before it enters; part of it may enter as a selection of the author's files, and the pull
+  request is closed with the revision that carries it (CONTRIBUTING.md, What happens to a pull request).

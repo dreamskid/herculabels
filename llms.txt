@@ -8,7 +8,8 @@
 - [README, Author's cautions](https://github.com/dreamskid/herculabels/blob/main/README.md#authors-cautions): zones their own author advises against, left out of `query.load` unless asked
 - [README, Model maps](https://github.com/dreamskid/herculabels/blob/main/README.md#model-maps-team_2um_map_-scores): a model's ink map as rows, loaded only when asked, with its score per point
 - [README, Trust modes](https://github.com/dreamskid/herculabels/blob/main/README.md#trust-modes): who stands behind each row (a person, a model a person confirmed, a model nobody checked, a model a person contradicted), `query.with_mode`, `query.load(modes=...)`
-- [README, Letters](https://github.com/dreamskid/herculabels/blob/main/README.md#letters-letters): one row per sign read on a canvas, `query.letters`
+- [README, Letters](https://github.com/dreamskid/herculabels/blob/main/README.md#letters-letters): one row per sign read on a canvas, `query.letters` (the author's `certainty` and the library's `ink_beyond_map_share`)
+- [README, Trust modes, letter checks](https://github.com/dreamskid/herculabels/blob/main/README.md#trust-modes): contributed letters measured box by box against the ink map their author drew on (`checks/letter_checks.parquet`, `query.letter_checks`); rows of a letter with more than 20 % of its drawn ink off the map load only with a higher `max_ink_beyond_map` (or None)
 - [CONTRIBUTING.md](https://github.com/dreamskid/herculabels/blob/main/CONTRIBUTING.md): a 2D canvas to rows and pictures, checks, pull requests
 - [Example](https://github.com/dreamskid/herculabels/blob/main/examples/prize_rows_for_stos.py): the prize-allowed rows of one scroll as a stos label file
 - Data: https://huggingface.co/datasets/Dreamskid/herculabels

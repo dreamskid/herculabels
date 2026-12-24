@@ -557,12 +557,32 @@ the fact behind each row's mode.
   are listed in `checks/hand_checks.parquet` (small, in every download; `query.checks(root)`: `annotation`,
   `annotation_version`, `source_row`, `verdict`, `by`, and the counts of points behind the verdict; the rule and the
   files checked are in its metadata); a verdict applies to that version of the row only.
+- **A contributed letter drawn off the ink map** is `not_sure`. A contribution that comes with the ink map its
+  author drew on (`reading.png` beside `ink.png` in the canvas's folder) is measured letter box by letter box when
+  it enters ([CONTRIBUTING.md](CONTRIBUTING.md), « What happens to a pull request »): the share of the letter's
+  drawn ink that lies where the ink map shows none, the map counting as ink from a cutoff on (its author's where he
+  gave one per box, else Otsu's threshold of the map inside the box); every drawn pixel of the box counts, a
+  neighbouring letter's too where two boxes overlap. It is a measure, not a verdict: it says where
+  the drawing lies, not whether the form is a letter, and a label drawn from the map itself lies on it by
+  construction; `herculabel.letter_checks.measure` makes it again from the published files.
+  <!-- LETTER_CHECKS --><!-- /LETTER_CHECKS -->
+  The measured boxes are listed in `checks/letter_checks.parquet` (small, in every download;
+  `query.letter_checks(root)`: `annotation`, `annotation_version`, `canvas`, `box_yx`, `ink_map`, `cutoff`,
+  `cutoff_origin`, `label_ink_px`, `ink_beyond_map_share` and `source_rows`, the rows of the annotation that lie in
+  the box; `query.letter_check_rule(root)` gives the measure and the threshold). The rows of a letter with more than
+  20 % of its drawn ink off the map are `not_sure` and are left out of a load; `max_ink_beyond_map=0.5` moves the
+  threshold, `max_ink_beyond_map=None` loads every letter (`query.letter_check_counts(root)` counts them per zone).
+  A measure applies to that version of the rows only: a load of another version of the annotation takes no account
+  of it. The author's files are not changed, and the author's own word
+  on each letter (`certainty`) stays beside the library's figure (`ink_beyond_map_share`, under « Letters »).
 - **A score is not a mode.** A high score of the map, or two models agreeing, is not taken as a confirmation: it
   is a fact to cut on (`query.with_scores`), measured against a person's labels under « Model maps ».
 - **Loading.** `query.load(root, modes=["sure_human", "sure_model"])` keeps the rows of these modes among what the
   other arguments loaded, with their `mode` and `mode_basis` columns; `query.mode_counts(root, rows)` counts them.
   A mode opens nothing by itself: a cautioned zone still needs `include_cautioned=True`, a model map
-  `include_model_maps=True`, and `modes=["junk"]` with nothing else returns no row. The default load is unchanged.
+  `include_model_maps=True`, a letter drawn off the ink map `max_ink_beyond_map=None`, and `modes=["junk"]` with
+  nothing else returns no row. Without `modes` a load gives what it gave before, but for the letters measured off the
+  ink map.
 
 ## Direction and depth
 
@@ -803,6 +823,10 @@ Every letter a published reading names on a canvas of the library, one row per s
   `pixel_um` and `size_mm`; `prize_3d`, `z_min`, `z_max` from the surface under the box.
 - `line`, `position_in_line`, `source_sign_id`, `context` (the line or word as published), `read_by`, `read_date`,
   `source_url`, `licence`, `note`.
+- `ink_beyond_map_share` is added by `query.letters` (it is not in the letters files): where the contribution was
+  measured against its ink map, the share of the letter's drawn ink where the map shows none (empty where nothing was
+  measured; « Trust modes »). `certainty` is the author's word on the reading, the share says where his drawing lies;
+  `query.letters(root, max_ink_beyond_map=0.2)` leaves out the letters measured above it.
 - `box_origin` says who drew the box: `published` (the reader's own box), `published_box_linked_to_announcement`
   (the author's numbered box, named by the organisers' announcement), `published_column` (the library's tight box
   around the author's tracing, inside the published letter column), `placed_from_published_figure` (the library's box,
@@ -940,7 +964,9 @@ places and credits. With code, letters read on a canvas become rows with `python
 New annotations, ink or blank, are welcome; each accepted one is a new revision of the dataset. A 2D canvas drawn on a
 segment becomes rows with `python -m herculabel.canvas` and viewer pages with `python -m herculabel.picture`, the very
 converter and pictures of the library; `python -m herculabel.contribute` applies the library's checks and the 3D prize
-rule before a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
+rule before a pull request. A pull request that comes with its ink map is measured letter by letter when it enters:
+a whole letter drawn off the map enters marked `not_sure` and loads only when asked for; see « What happens to a pull
+request » in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Sources and credits
 
