@@ -265,6 +265,13 @@
    "kev": 116,
    "z_size": null,
    "gp": false
+  },
+  "PHerc1451": {
+   "volume": "20250521151225",
+   "um": 8.64,
+   "kev": 116,
+   "z_size": null,
+   "gp": false
   }
  },
  "grand_prize_scrolls": [
@@ -2623,6 +2630,178 @@
    "surface_snapped": "not recorded",
    "surface_snap_method": null,
    "files_in_build": 3
+  },
+  {
+   "id": "watsonbrown_inkr_pherc0814",
+   "scroll": "PHerc0814",
+   "kind": "hand_labels",
+   "winners": "Otto Watson-Brown (inkr letter labels)",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "model_assisted_strokes",
+    "halo",
+    "depth_negatives",
+    "surface"
+   ],
+   "licence": "MIT",
+   "urls": [
+    "https://huggingface.co/datasets/GreenTomato5/herculaneum-strips",
+    "https://github.com/GreenTomato5/Inkr"
+   ],
+   "status": "contributed",
+   "note": "batch 1, z 896-5504, 82 windings. one canvas per labelled winding of an inkr strip (winding image pixels, 1 voxel per pixel on the mesh, the mesh 4 pixels per vertex). Letter boxes: complete letters = ink and certain blank (vouched over the whole box), partial letters = ink only (no blank). Ink = the ink map at or above the box's cutoff (Otsu in the box unless set by hand), then the annotator's label-brush strokes (ink / blank / erase). Letter names in letters/",
+   "credits": {
+    "model_assisted_strokes": "Otto Watson-Brown",
+    "halo": "Otto Watson-Brown (strokes); halo built by this library",
+    "depth_negatives": "built by this library on the CT",
+    "surface": "Otto Watson-Brown (inkr strips: winding meshes of his surface predictions)"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the labels are the Studio ink model's map, cut per letter box and corrected with a brush; the annotator states that Studio is explicitly allowed for the 3D Ink Prize (O. Watson-Brown, 2026-12-23) [inferred: the allowance is the annotator's statement, not checked against the prize page here]",
+   "reserved_model_basis": "inferred",
+   "licence_spdx": "MIT",
+   "licence_notes": "the labels: MIT (O. Watson-Brown). They are drawn on the Vesuvius Challenge open-data scans and on ink predictions (see models), which keep their own terms",
+   "models": [
+    {
+     "name": "Vesuvius Challenge Studio ink model",
+     "used_as": "map",
+     "weights": "not recorded"
+    }
+   ],
+   "models_complete": true,
+   "surface_snapped": "no",
+   "surface_snap_method": null,
+   "files_in_build": 0
+  },
+  {
+   "id": "watsonbrown_inkr_pherc0841",
+   "scroll": "PHerc0841",
+   "kind": "hand_labels",
+   "winners": "Otto Watson-Brown (inkr letter labels)",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "model_assisted_strokes",
+    "halo",
+    "depth_negatives",
+    "surface"
+   ],
+   "licence": "MIT",
+   "urls": [
+    "https://huggingface.co/datasets/GreenTomato5/herculaneum-strips",
+    "https://github.com/GreenTomato5/Inkr"
+   ],
+   "status": "contributed",
+   "note": "z 8500-15000, 92 windings. one canvas per labelled winding of an inkr strip (winding image pixels, 1 voxel per pixel on the mesh, the mesh 4 pixels per vertex). Letter boxes: complete letters = ink and certain blank (vouched over the whole box), partial letters = ink only (no blank). Ink = the ink map at or above the box's cutoff (Otsu in the box unless set by hand), then the annotator's label-brush strokes (ink / blank / erase). Letter names in letters/",
+   "credits": {
+    "model_assisted_strokes": "Otto Watson-Brown",
+    "halo": "Otto Watson-Brown (strokes); halo built by this library",
+    "depth_negatives": "built by this library on the CT",
+    "surface": "Otto Watson-Brown (inkr strips: winding meshes of his surface predictions)"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the labels are the Studio ink model's map, cut per letter box and corrected with a brush; the annotator states that Studio is explicitly allowed for the 3D Ink Prize (O. Watson-Brown, 2026-12-23) [inferred: the allowance is the annotator's statement, not checked against the prize page here]",
+   "reserved_model_basis": "inferred",
+   "licence_spdx": "MIT",
+   "licence_notes": "the labels: MIT (O. Watson-Brown). They are drawn on the Vesuvius Challenge open-data scans and on ink predictions (see models), which keep their own terms",
+   "models": [
+    {
+     "name": "Vesuvius Challenge Studio ink model",
+     "used_as": "map",
+     "weights": "not recorded"
+    }
+   ],
+   "models_complete": true,
+   "surface_snapped": "no",
+   "surface_snap_method": null,
+   "files_in_build": 0
+  },
+  {
+   "id": "watsonbrown_inkr_pherc0139",
+   "scroll": "PHerc0139",
+   "kind": "hand_labels",
+   "winners": "Otto Watson-Brown (inkr letter labels)",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "model_assisted_strokes",
+    "halo",
+    "depth_negatives",
+    "surface"
+   ],
+   "licence": "MIT",
+   "urls": [
+    "https://huggingface.co/datasets/GreenTomato5/herculaneum-strips",
+    "https://github.com/GreenTomato5/Inkr"
+   ],
+   "status": "contributed",
+   "note": "all published segments (37 windings, 20 pixels per vertex). one canvas per labelled winding of an inkr strip (winding image pixels, 1 voxel per pixel on the mesh, the mesh 4 pixels per vertex). Letter boxes: complete letters = ink and certain blank (vouched over the whole box), partial letters = ink only (no blank). Ink = the ink map at or above the box's cutoff (Otsu in the box unless set by hand), then the annotator's label-brush strokes (ink / blank / erase). Letter names in letters/",
+   "credits": {
+    "model_assisted_strokes": "Otto Watson-Brown",
+    "halo": "Otto Watson-Brown (strokes); halo built by this library",
+    "depth_negatives": "built by this library on the CT",
+    "surface": "Otto Watson-Brown (inkr strips: winding meshes of his surface predictions)"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the labels are the published PHerc0139 ink prediction, cut per letter box and corrected with a brush [inferred: the model behind the published prediction is the organisers'; its training split is not restated here]",
+   "reserved_model_basis": "inferred",
+   "licence_spdx": "MIT",
+   "licence_notes": "the labels: MIT (O. Watson-Brown). They are drawn on the Vesuvius Challenge open-data scans and on ink predictions (see models), which keep their own terms",
+   "models": [
+    {
+     "name": "the published PHerc0139 ink predictions (Vesuvius Challenge open data)",
+     "used_as": "map",
+     "weights": "not recorded"
+    }
+   ],
+   "models_complete": true,
+   "surface_snapped": "no",
+   "surface_snap_method": null,
+   "files_in_build": 0
+  },
+  {
+   "id": "watsonbrown_inkr_pherc1451",
+   "scroll": "PHerc1451",
+   "kind": "hand_labels",
+   "winners": "Otto Watson-Brown (inkr letter labels)",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "hand_strokes",
+    "halo",
+    "depth_negatives",
+    "surface"
+   ],
+   "licence": "MIT",
+   "urls": [
+    "https://huggingface.co/datasets/GreenTomato5/herculaneum-strips",
+    "https://github.com/GreenTomato5/Inkr"
+   ],
+   "status": "contributed",
+   "note": "full height, z 1154-16859, 74 windings. Letters drawn by hand with the ink brush (ink, blank, erase) over the Studio map; letter boxes as on the other scrolls, their label = the drawn ink, the rest of a complete box = blank",
+   "credits": {
+    "hand_strokes": "Otto Watson-Brown",
+    "halo": "Otto Watson-Brown (strokes); halo built by this library",
+    "depth_negatives": "built by this library on the CT",
+    "surface": "Otto Watson-Brown (inkr strips: winding meshes of his surface predictions)"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the strokes are drawn by hand while looking at the Studio ink map (faint ink on this scroll); the annotator states that Studio is explicitly allowed for the 3D Ink Prize (O. Watson-Brown, 2026-12-23) [inferred: the allowance is the annotator's statement, not checked against the prize page here]",
+   "reserved_model_basis": "inferred",
+   "licence_spdx": "MIT",
+   "licence_notes": "the labels: MIT (O. Watson-Brown). They are drawn on the Vesuvius Challenge open-data scans and on ink predictions (see models), which keep their own terms",
+   "models": [
+    {
+     "name": "Vesuvius Challenge Studio ink model",
+     "used_as": "guide",
+     "weights": "not recorded"
+    }
+   ],
+   "models_complete": true,
+   "surface_snapped": "no",
+   "surface_snap_method": null,
+   "files_in_build": 0
   }
  ],
  "files": [
