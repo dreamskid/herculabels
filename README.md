@@ -1,6 +1,6 @@
 # HercuLabels
 
-**Version 2026.12.24.1.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
+**Version 2026.12.24.2.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans; labels that exist only on a 2.40 µm or a 7.91 µm scan sit on shelves of their own. The sets not converted yet are listed below with their links.
 
@@ -124,7 +124,7 @@ Scan 20250820143440, 9.36 µm, 113 keV; 5 canvases, 5,164 rows, 1,438 allowed fo
 
 ### PHerc. 0814
 
-Scan 20250804134230, 9.36 µm, 113 keV; 69 canvases, 41,578 rows, 40,701 allowed for the 3D prize. Model maps, loaded only when asked: 6 segments, 116,816 rows.
+Scan 20250804134230, 9.36 µm, 113 keV; 113 canvases, 46,409 rows, 45,532 allowed for the 3D prize. Model maps, loaded only when asked: 6 segments, 116,816 rows.
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
@@ -134,12 +134,13 @@ Scan 20250804134230, 9.36 µm, 113 keV; 69 canvases, 41,578 rows, 40,701 allowed
 | `stos_pherc0814` | Vesuvius Challenge team (stos labels) | fine_scan_transfer | 1 | 107 | 107 | documented |  | MIT |
 | `studio_pherc0814` | Priyank Aranke (Studio training data) | model_assisted_strokes | 65 | 40,291 | 40,291 | inferred |  | CC BY-NC 4.0 |
 | `team_2um_map_pherc0814` | Vesuvius Challenge team (ink detection) | model_labels | 6 | 116,816 | 116,816 | inferred |  | CC BY-NC 4.0 |
+| `watsonbrown_inkr_pherc0814` | Otto Watson-Brown (inkr letter labels) | model_assisted_strokes | 44 | 4,831 | 4,831 | inferred |  | MIT |
 
 † The author advises against using this zone (see « Author's cautions »): it is not loaded unless asked.
 
 ### PHerc. 0841
 
-Scan 20250821151531, 9.37 µm, 113 keV; 75 canvases, 51,563 rows, 50,057 allowed for the 3D prize. Model maps, loaded only when asked: 3 segments, 16,853 rows.
+Scan 20250821151531, 9.37 µm, 113 keV; 132 canvases, 63,886 rows, 62,380 allowed for the 3D prize. Model maps, loaded only when asked: 3 segments, 16,853 rows.
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
@@ -147,6 +148,7 @@ Scan 20250821151531, 9.37 µm, 113 keV; 75 canvases, 51,563 rows, 50,057 allowed
 | `organisers_fine_pherc0841_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 3 | 1,498 | 1,498 | inferred | organisers' validation part | CC BY-NC 4.0 |
 | `studio_pherc0841` | Priyank Aranke (Studio training data) | model_assisted_strokes | 70 | 48,559 | 48,559 | inferred |  | CC BY-NC 4.0 |
 | `team_2um_map_pherc0841` | Vesuvius Challenge team (ink detection) | model_labels | 3 | 16,853 | 16,853 | inferred |  | CC BY-NC 4.0 |
+| `watsonbrown_inkr_pherc0841` | Otto Watson-Brown (inkr letter labels) | model_assisted_strokes | 57 | 12,323 | 12,323 | inferred |  | MIT |
 
 † The author advises against using this zone (see « Author's cautions »): it is not loaded unless asked.
 
@@ -203,7 +205,7 @@ Scan 20260411134726, 2.40 µm, 78 keV; 9 canvases, 35,402 rows, 35,402 allowed f
 | `organisers_2um_phercparis4` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_labels | 8 | 33,566 | 33,566 | inferred |  | CC BY-NC 4.0 |
 | `stos_2um_phercparis4` | Vesuvius Challenge team (stos labels) | fine_scan_labels | 1 | 1,836 | 1,836 | documented |  | MIT |
 
-**8.64 um prize scans: 67 canvases, 41,932 rows, 22,717 allowed for the 3D prize. 9.36 um prize scans: 189 canvases, 134,042 rows, 103,596 allowed for the 3D prize. 2.40 um scans (separate shelf): 21 canvases, 62,890 rows. 7.91 um scan (separate shelf): 2 canvases, 5,389 rows. Model maps (loaded only when asked): 70 segments, 1,318,851 rows.**
+**8.64 um prize scans: 67 canvases, 41,932 rows, 22,717 allowed for the 3D prize. 9.36 um prize scans: 290 canvases, 151,196 rows, 120,750 allowed for the 3D prize. 2.40 um scans (separate shelf): 21 canvases, 62,890 rows. 7.91 um scan (separate shelf): 2 canvases, 5,389 rows. Model maps (loaded only when asked): 70 segments, 1,318,851 rows.**
 <!-- /ZONES -->
 
 Published annotations not converted yet, with links:
@@ -268,7 +270,7 @@ in one of them. The labels each holds in this release (the model maps are counte
 | Shelf | `query.load(series=...)` | Scan | Scrolls | Files | Rows | Ink rows | Blank rows | Allowed for the 3D prize | Letters |
 | :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `3d/8.64um/` | `prize_8.64um` | 8.64 um, 116 keV | PHerc. 0009B, 0306B, 0343, 1447 | 67 | 41,932 | 2,746 | 39,186 | 22,717 | 32 |
-| `3d/9.36um/` | `prize_9.36um` | 9.36 um, 113 keV | PHerc. 0139, 0211, 0358, 0500P2, 0814, 0841, 0846A, 0846B | 189 | 134,042 | 11,806 | 122,236 | 103,596 | 204 |
+| `3d/9.36um/` | `prize_9.36um` | 9.36 um, 113 keV | PHerc. 0139, 0211, 0358, 0500P2, 0814, 0841, 0846A, 0846B | 290 | 151,196 | 14,465 | 136,731 | 120,750 | 421 |
 <!-- /SCANS -->
 
 - `query.load` reads both by default (`series="prize_9um"`). `series="prize_8.64um"` or `series="prize_9.36um"` reads
@@ -429,7 +431,7 @@ Categories that hold rows in this release, with their labels (generated from the
 | Category | Evidence | Rows | Labels in the rows |
 | :--- | :--- | ---: | :--- |
 | `hand_strokes` | strokes drawn by a person on the surface, and the blank that person vouched for | 51,462 | no_ink 47,951, ink 3,511 |
-| `model_assisted_strokes` | strokes painted with a model's help and approved by a person (e.g. the Studio training labels) | 109,078 | no_ink 100,954, ink 8,124 |
+| `model_assisted_strokes` | strokes painted with a model's help and approved by a person (e.g. the Studio training labels) | 126,232 | no_ink 115,449, ink 10,783 |
 | `read_letters` | a reader's ink map kept only inside letters a person read and marked (traces or letter boxes) | 104 | ink 104 |
 | `raw_winner_map` | the winners' ink map over their whole surface, no reading applied | 1,127 | ink 1,127 |
 | `model_labels` | ink and blank placed in 3D by a program from a model's ink map, with no person drawing or approving them | 1,331,147 | no_ink 1,154,877, ink 176,270 |
@@ -500,10 +502,10 @@ not a ruling.
   `reserved_model` does.
 - `has_vouched_blank` and `vouched_blank_px`, per file that has a 2D canvas: whether, and over how many canvas
   pixels, the annotator vouched for blank outside the paint (`vouched.png` and not `ink.png`). A canvas of ink alone
-  gives no negative. <!-- NO_BLANK -->Of the 259 canvases of this release, 8 in 6 zones hold ink alone (`has_vouched_blank` false): `pherc0211_aranke`, `pherc0306b_demeij_w040`, `pherc0306b_warner_bodill`, `pherc0358_siteB_X5c`, `pherc0846b_koenders`, `pherc0846b_wsmv3_hand`.<!-- /NO_BLANK -->
+  gives no negative. <!-- NO_BLANK -->Of the 360 canvases of this release, 8 in 6 zones hold ink alone (`has_vouched_blank` false): `pherc0211_aranke`, `pherc0306b_demeij_w040`, `pherc0306b_warner_bodill`, `pherc0358_siteB_X5c`, `pherc0846b_koenders`, `pherc0846b_wsmv3_hand`.<!-- /NO_BLANK -->
 - `surface_snapped`, per zone: `yes` when the source says its surface was moved onto the written face (snapped)
   before the labels were drawn, with the tool in `surface_snap_method`; `no` when it says the surface is as traced;
-  else `not recorded`. <!-- SNAPPED -->Of the 61 zones of this release, 1 says `no` (`pherc0846b_wsmv3_hand`); the others are `not recorded`.<!-- /SNAPPED --> The library moves no surface; where
+  else `not recorded`. <!-- SNAPPED -->Of the 63 zones of this release, 3 say `no` (`pherc0846b_wsmv3_hand`, `watsonbrown_inkr_pherc0814`, `watsonbrown_inkr_pherc0841`); the others are `not recorded`.<!-- /SNAPPED --> The library moves no surface; where
   the written face lies from each surface is measured (`written_side`, `face_offset`, section « Sheet geometry »).
 
 ## Author's cautions
@@ -537,9 +539,9 @@ the fact behind each row's mode.
 <!-- MODES -->
 | Mode | What it holds | Rows | of which in the model maps |
 | :--- | :--- | ---: | ---: |
-| `sure_human` | drawn, read or approved by a person, with no caution from its author | 190,135 | 0 |
+| `sure_human` | drawn, read or approved by a person, with no caution from its author | 204,458 | 0 |
 | `sure_model` | a model's label that a person's labels of the same segment confirm | 19,688 | 19,688 |
-| `not_sure` | a model's label nobody checked, or a person's labels their author cautions against | 1,352,062 | 1,297,944 |
+| `not_sure` | a model's label nobody checked, a person's labels their author cautions against, or a contributed letter measured off the ink map it was drawn on | 1,354,893 | 1,297,944 |
 | `junk` | a model's label that a person's labels of the same segment contradict | 1,219 | 1,219 |
 <!-- /MODES -->
 
@@ -565,7 +567,9 @@ the fact behind each row's mode.
   neighbouring letter's too where two boxes overlap. It is a measure, not a verdict: it says where
   the drawing lies, not whether the form is a letter, and a label drawn from the map itself lies on it by
   construction; `herculabel.letter_checks.measure` makes it again from the published files.
-  <!-- LETTER_CHECKS --><!-- /LETTER_CHECKS -->
+  <!-- LETTER_CHECKS -->
+408 letter boxes of 3 zones are measured; 329 have at most 20 % of their drawn ink off the map (PHerc. 0846B `pherc0846b_wsmv3_hand` 101 of 140; PHerc. 0814 `watsonbrown_inkr_pherc0814` 89 of 105; PHerc. 0841 `watsonbrown_inkr_pherc0841` 139 of 163). A plain load gives 14,929 of the 17,760 rows of their files (`pherc0846b_wsmv3_hand` 453 of 606; `watsonbrown_inkr_pherc0814` 4,094 of 4,831; `watsonbrown_inkr_pherc0841` 10,382 of 12,323): all but the rows of the letters above that share, which `max_ink_beyond_map=None` loads.
+<!-- /LETTER_CHECKS -->
   The measured boxes are listed in `checks/letter_checks.parquet` (small, in every download;
   `query.letter_checks(root)`: `annotation`, `annotation_version`, `canvas`, `box_yx`, `ink_map`, `cutoff`,
   `cutoff_origin`, `label_ink_px`, `ink_beyond_map_share` and `source_rows`, the rows of the annotation that lie in
@@ -665,7 +669,7 @@ lies about 1.5 voxels further toward the written side, but it does not decide on
 
 It is a measurement to look at, not a correction. The profile of every zone is drawn on the viewer. Per file,
 `ink_depth_on_written_side` says whether the measured depth lies on the written side, or within a voxel of the
-surface. <!-- DEPTHCHECK -->In this release, 154 files agree and 68 disagree (127 have no depth or no side).<!-- /DEPTHCHECK --> Where they disagree, the grey of the blank depends on where it sits
+surface. <!-- DEPTHCHECK -->In this release, 154 files agree and 68 disagree (228 have no depth or no side).<!-- /DEPTHCHECK --> Where they disagree, the grey of the blank depends on where it sits
 on the sheet more than the ink does: trust the written side, not the depth.
 
 ## Sheet geometry (`geometry/`)
@@ -771,9 +775,9 @@ the written face; behind the sheet: air or a neighbouring sheet behind it):
 | PHerc. 0358 | 6,426 | 76 % | 57 % | 13 % | 30 % | 57 % | 35 % |
 | PHerc. 0500P2 | 18,860 | 53 % | 19 % | 17 % | 63 % | 54 % | 11 % |
 | PHerc. 0500P2, model maps | 45,865 | 37 % | 20 % | 12 % | 69 % | 54 % | 16 % |
-| PHerc. 0814 | 156,535 | 47 % | 21 % | 28 % | 51 % | 52 % | 43 % |
+| PHerc. 0814 | 177,704 | 47 % | 21 % | 28 % | 51 % | 53 % | 43 % |
 | PHerc. 0814, model maps | 293,134 | 49 % | 23 % | 20 % | 57 % | 53 % | 39 % |
-| PHerc. 0841 | 158,478 | 36 % | 14 % | 27 % | 58 % | 55 % | 40 % |
+| PHerc. 0841 | 211,442 | 37 % | 15 % | 27 % | 57 % | 55 % | 39 % |
 | PHerc. 0841, model maps | 32,500 | 37 % | 17 % | 20 % | 64 % | 58 % | 33 % |
 | PHerc. 0846A | 65,993 | 4 % | 1 % | 78 % | 21 % | 8 % | 82 % |
 | PHerc. 0846B | 47,251 | 13 % | 3 % | 66 % | 31 % | 19 % | 74 % |
@@ -816,7 +820,7 @@ be drawn. Limits:
 ## Letters (`letters/`)
 
 Every letter a published reading names on a canvas of the library, one row per sign, in
-`letters/3d/<shelf>/<scroll>/<zone>/<canvas>.letters.parquet`: <!-- LETTERS -->236 letters on six scrolls (PHerc. 0211 13, 0306B 21, 0343 11, 0358 11, 0846A 20, 0846B 160), 22 of the 24 Greek letters (no Ζ, Ξ yet), 199 allowed for the 3D Ink Prize.<!-- /LETTERS -->
+`letters/3d/<shelf>/<scroll>/<zone>/<canvas>.letters.parquet`: <!-- LETTERS -->453 letters on eight scrolls (PHerc. 0211 13, 0306B 21, 0343 11, 0358 11, 0814 78, 0841 139, 0846A 20, 0846B 160), 22 of the 24 Greek letters (no Ζ, Ξ yet), 416 allowed for the 3D Ink Prize.<!-- /LETTERS -->
 
 - `letter`: the reading kept first, as a Greek capital (accents removed, lunate and final sigma as Σ); one row is one
   letter: a source box that covers two letters is left out, and the zone's notes say so (box 8 of PHerc. 0358 X5c
@@ -853,7 +857,7 @@ four-model ensemble of Erwin Nieuwlaar's figure, recovered from its overlay; on 
 composite of four models, published on their sheet PRIZESHEET_11_16 and carried through 3D onto the labelled sheet
 PRIZESHEET_11_19.
 
-<!-- INKMAPS -->Every canvas in the viewer carries an ink map (259 of 259), a picture only (no label is read from it): 31 published by the label's author (6 on the 8.64 um scans and 6 on the 9.36 um scans, plus 19 official 2.40 um canonical maps of PHerc. 1667 and PHerc. Paris 4 from the Vesuvius Challenge open-data bucket), 2 Vesuvius Challenge team ink maps on PHerc. 0172 (`timesformer_scroll5_november19`, CC BY-NC 4.0, published on the same segments), and 226 preview readings rendered for the viewer and named as such above the picture and in its details: a Vesuvius Studio reading (`studio_softloss`, Priyank Aranke; weights and maps CC BY-NC 4.0) on 36 canvases, and a Reader V4 reading (`domenicor046/reader-v4`, MIT) on 190 canvases (6 hand-labelled canvases plus all 184 `studio_*` patches).<!-- /INKMAPS --> A reader takes the CT planes in one order or
+<!-- INKMAPS -->Every canvas in the viewer carries an ink map (360 of 360), a picture only (no label is read from it): 132 published by the label's author (6 on the 8.64 um scans and 107 on the 9.36 um scans, plus 19 official 2.40 um canonical maps of PHerc. 1667 and PHerc. Paris 4 from the Vesuvius Challenge open-data bucket), 2 Vesuvius Challenge team ink maps on PHerc. 0172 (`timesformer_scroll5_november19`, CC BY-NC 4.0, published on the same segments), and 226 preview readings rendered for the viewer and named as such above the picture and in its details: a Vesuvius Studio reading (`studio_softloss`, Priyank Aranke; weights and maps CC BY-NC 4.0) on 36 canvases, and a Reader V4 reading (`domenicor046/reader-v4`, MIT) on 190 canvases (6 hand-labelled canvases plus all 184 `studio_*` patches).<!-- /INKMAPS --> A reader takes the CT planes in one order or
 the other; the order shown is the one where the annotated strokes stand out most from the blank beside them
 (`reading_source`, `reading_order` and `reading_contrast` in the canvas's `canvas.json` under `pictures/`).
 
@@ -954,7 +958,7 @@ maps = query.load(root, series="fine_2.4um", zones=["team_2um_map_pherc1667"], m
 **Density.** Sources are drawn at different densities, and a loss summed per point weights them by it: the 3D scribbles
 seeded on a 2.4 µm scan keep about five points per voxel of path, the grown scribbles fill the width of the stroke, and
 the converted 2D canvases keep one point about every 3 voxels along each stroke's centre line, with blank lines every
-0.25 mm. <!-- DENSITY -->In this release, on the prize scans, one file (`stos_pherc0139`) holds 39 % of the ink points allowed for the 3D prize and the three Studio zones 45 %; on the 2.40 um shelf, `stos_2um_pherc1667` holds 2.44 million ink points, 91 % of that shelf's (model maps apart).<!-- /DENSITY --> `ink_point_spacing_vx` in `catalogue.json` (per file: the median distance between
+0.25 mm. <!-- DENSITY -->In this release, on the prize scans, one file (`stos_pherc0139`) holds 36 % of the ink points allowed for the 3D prize and the three Studio zones 41 %; on the 2.40 um shelf, `stos_2um_pherc1667` holds 2.44 million ink points, 91 % of that shelf's (model maps apart).<!-- /DENSITY --> `ink_point_spacing_vx` in `catalogue.json` (per file: the median distance between
 consecutive ink points of a row, steps over 6 voxels left out) gives the factor to weight by.
 
 ## Contributing

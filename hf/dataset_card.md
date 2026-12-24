@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.24.1** · latest change: [3c4cc30](https://github.com/dreamskid/herculabels/commit/3c4cc30) Version 2026.12.24.1: 75 model maps that show no writing withdrawn<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.24.2** · latest change: [2b2e66e](https://github.com/dreamskid/herculabels/commit/2b2e66e) Letters fetched without a catalogue are held to the package's own: those of a measured zone are not given as unmeasured<!-- /RELEASE -->
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans. Labels that exist
 only on another scan (PHerc. Paris 4 and PHerc. 1667 at 2.40 µm, PHerc. 0172 at 7.91 µm) sit on shelves of their own,
@@ -51,7 +51,7 @@ read by default, and one alone with `series="prize_8.64um"` or `series="prize_9.
   on (`ink_beyond_map_share`: the share of the letter's drawn ink where the map shows none; a measure of where the
   drawing lies, not a verdict on the reading). The rows of a letter above 20 % are `not_sure` and are left out of a
   load unless asked for: `query.load(root, max_ink_beyond_map=None)` loads every letter.
-  <!-- LETTER_CHECKS --><!-- /LETTER_CHECKS -->
+  <!-- LETTER_CHECKS -->408 letter boxes of 3 zones are measured; 329 have at most 20 % of their drawn ink off the map (PHerc. 0846B `pherc0846b_wsmv3_hand` 101 of 140; PHerc. 0814 `watsonbrown_inkr_pherc0814` 89 of 105; PHerc. 0841 `watsonbrown_inkr_pherc0841` 139 of 163). A plain load gives 14,929 of the 17,760 rows of their files (`pherc0846b_wsmv3_hand` 453 of 606; `watsonbrown_inkr_pherc0814` 4,094 of 4,831; `watsonbrown_inkr_pherc0841` 10,382 of 12,323): all but the rows of the letters above that share, which `max_ink_beyond_map=None` loads.<!-- /LETTER_CHECKS -->
   Fetch `checks/*` with any zone's rows: a load of a measured zone refuses a copy of the data without the table.
 - `written_side/3d/<shelf>/<scroll>/<zone>/<canvas>.side.parquet`: per point, the vote on which side of the surface
   the written face lies (`exit_vote`, `local_written_side`); the file's side is `written_side` in the catalogue.
@@ -86,9 +86,9 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 | PHerc. 0358 | 6,426 | 76 % | 57 % | 13 % | 30 % | 57 % | 35 % |
 | PHerc. 0500P2 | 18,860 | 53 % | 19 % | 17 % | 63 % | 54 % | 11 % |
 | PHerc. 0500P2, model maps | 45,865 | 37 % | 20 % | 12 % | 69 % | 54 % | 16 % |
-| PHerc. 0814 | 156,535 | 47 % | 21 % | 28 % | 51 % | 52 % | 43 % |
+| PHerc. 0814 | 177,704 | 47 % | 21 % | 28 % | 51 % | 53 % | 43 % |
 | PHerc. 0814, model maps | 293,134 | 49 % | 23 % | 20 % | 57 % | 53 % | 39 % |
-| PHerc. 0841 | 158,478 | 36 % | 14 % | 27 % | 58 % | 55 % | 40 % |
+| PHerc. 0841 | 211,442 | 37 % | 15 % | 27 % | 57 % | 55 % | 39 % |
 | PHerc. 0841, model maps | 32,500 | 37 % | 17 % | 20 % | 64 % | 58 % | 33 % |
 | PHerc. 0846A | 65,993 | 4 % | 1 % | 78 % | 21 % | 8 % | 82 % |
 | PHerc. 0846B | 47,251 | 13 % | 3 % | 66 % | 31 % | 19 % | 74 % |
@@ -115,9 +115,9 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 | PHerc. 0358 | 20250821151737, 9.36 µm | Jules Deret, Thibault Wagret, Luc Pommeret; Yohann Tschudi | 3 | 767 | 226 |
 | PHerc. 0500P2 | 20250820143440, 9.36 µm | Jeff Chen, David Chen; Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 5 | 5,164 | 1,438 |
 | PHerc. 0500P2, model maps | 20250820143440, 9.36 µm | Vesuvius Challenge team (ink detection) | 7 | 30,276 | 30,276 |
-| PHerc. 0814 | 20250804134230, 9.36 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 69 | 41,578 | 40,701 |
+| PHerc. 0814 | 20250804134230, 9.36 µm | Jeff Chen, David Chen; Otto Watson-Brown (inkr letter labels); Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 113 | 46,409 | 45,532 |
 | PHerc. 0814, model maps | 20250804134230, 9.36 µm | Vesuvius Challenge team (ink detection) | 6 | 116,816 | 116,816 |
-| PHerc. 0841 | 20250821151531, 9.37 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918) | 75 | 51,563 | 50,057 |
+| PHerc. 0841 | 20250821151531, 9.37 µm | Jeff Chen, David Chen; Otto Watson-Brown (inkr letter labels); Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918) | 132 | 63,886 | 62,380 |
 | PHerc. 0841, model maps | 20250821151531, 9.37 µm | Vesuvius Challenge team (ink detection) | 3 | 16,853 | 16,853 |
 | PHerc. 0846A | 20250728152254, 9.36 µm | Jeff Chen, David Chen; Jonathan8520 | 18 | 25,114 | 2,736 |
 | PHerc. 0846B | 20250804142305, 9.36 µm | Brian Koenders; David de Meij; Jeff Chen, David Chen; VSkinox | 6 | 3,685 | 2,267 |
@@ -147,7 +147,7 @@ rows = query.load(root, scroll="PHerc0814", prize_3d=True)
 Each annotation has a version (`versions.json`; rows carry `annotation`, `annotation_version`, `geometry_version`);
 old versions stay readable under `versions/`, and `query.load(root, versions={"<annotation>": n})` pins one. `query.with_geometry(root, rows)` joins the written face per point. Details in the repository's README.
 
-The letters read on the canvases (<!-- LETTERS -->236 on six scrolls<!-- /LETTERS -->, one row per sign, box in canvas pixels) are under
+The letters read on the canvases (<!-- LETTERS -->453 on eight scrolls<!-- /LETTERS -->, one row per sign, box in canvas pixels) are under
 `letters/`: `query.letters(root, letter="ε")`.
 
 ## Licence and credits
@@ -155,4 +155,4 @@ The letters read on the canvases (<!-- LETTERS -->236 on six scrolls<!-- /LETTER
 CC BY-NC 4.0. The data derive from the Vesuvius Challenge open data and from the sources named per zone in
 `catalogue.json`, each under its own licence. Credit the authors of each zone you use.
 
-<!-- INKMAPS -->Ink maps under `pictures/`: all 259 viewer canvases carry an ink map (a picture only; no label is read from it): 31 published by the label's author (6 on the 8.64 µm scans and 6 on the 9.36 µm scans, plus 19 official 2.40 µm canonical maps of PHerc. 1667 and PHerc. Paris 4 from the Vesuvius Challenge open-data bucket), 2 Vesuvius Challenge team ink maps on PHerc. 0172 (`timesformer_scroll5_november19`, CC BY-NC 4.0, published on the same segments), and 226 preview readings named as such above the picture: 36 Vesuvius Studio readings (`studio_softloss`, Priyank Aranke, [vesuvius-studio-multiscroll-cpt](https://github.com/priyankaranke/vesuvius-studio-multiscroll-cpt); weights and probability maps CC BY-NC 4.0) and 190 Reader V4 readings ([domenicor046/reader-v4](https://huggingface.co/domenicor046/reader-v4), MIT; 6 hand-labelled canvases plus all 184 `studio_*` patches).<!-- /INKMAPS --> Credit these readers with the pictures.
+<!-- INKMAPS -->Ink maps under `pictures/`: all 360 viewer canvases carry an ink map (a picture only; no label is read from it): 132 published by the label's author (6 on the 8.64 µm scans and 107 on the 9.36 µm scans, plus 19 official 2.40 µm canonical maps of PHerc. 1667 and PHerc. Paris 4 from the Vesuvius Challenge open-data bucket), 2 Vesuvius Challenge team ink maps on PHerc. 0172 (`timesformer_scroll5_november19`, CC BY-NC 4.0, published on the same segments), and 226 preview readings named as such above the picture: 36 Vesuvius Studio readings (`studio_softloss`, Priyank Aranke, [vesuvius-studio-multiscroll-cpt](https://github.com/priyankaranke/vesuvius-studio-multiscroll-cpt); weights and probability maps CC BY-NC 4.0) and 190 Reader V4 readings ([domenicor046/reader-v4](https://huggingface.co/domenicor046/reader-v4), MIT; 6 hand-labelled canvases plus all 184 `studio_*` patches).<!-- /INKMAPS --> Credit these readers with the pictures.
