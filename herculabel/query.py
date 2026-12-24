@@ -103,7 +103,8 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
     asked for). max_ink_beyond_map: where the library measured a contribution's letters against the ink map
     (`letter_checks`), the rows of a letter with more than this share of its drawn ink off the map are left out,
     whatever `zones` names (0.20 unless given; None keeps every letter; rows in no measured letter are not
-    concerned)."""
+    concerned). A copy of the data without the table of that measure is refused for a zone the catalogue says was
+    measured (FileNotFoundError naming what to fetch): its letters drawn off the map could not be left out."""
     root = Path(root)
     cat = C.load(root)
     if modes is not None:
@@ -124,8 +125,11 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
     maps = include_model_maps or (categories is not None and "model_labels" in set(categories))
     map_zones = {z["id"] for z in cat["zones"] if z.get("kind") in MODEL_MAP_KINDS}
     off_map = {} if max_ink_beyond_map is None else _rows_off_map(root, max_ink_beyond_map)
+    measured = set() if max_ink_beyond_map is None else _measured_zones(cat)
     for f in files(root, cat, scroll, zones, exclude_held_out, exclude_overlapping, min_overlap_share, series,
                    include_cautioned, named, maps):
+        if f["zone"] in measured:
+            _need_letter_checks(root, {f["zone"]}, " or pass max_ink_beyond_map=None to load every letter")
         aid = aid_of[f["path"]]
         e = V.entry(vs, aid, pins.get(aid))
         rows_path = root / e["files"]["rows"]["path"]
@@ -309,6 +313,24 @@ def _rows_off_map(root, above: Optional[float] = None) -> dict:
     return {} if t is None else LC.rows_off_map(t, above)
 
 
+def _measured_zones(cat: dict) -> set:
+    """The zones whose letters the catalogue says were measured against the ink map."""
+    return set((cat.get("letter_checks") or {}).get("by_zone") or ())
+
+
+def _need_letter_checks(root, zones, otherwise: str = "") -> None:
+    """Stops where the catalogue says the letters of one of `zones` were measured against the ink map and this copy
+    of the data holds no table of that measure (a download that names its files and leaves checks/ out): the letters
+    drawn off the map could not be told there."""
+    if not zones or (Path(root) / LC.PATH).exists():
+        return
+    raise FileNotFoundError(
+        f"{Path(root) / LC.PATH}: the letters of {', '.join(sorted(zones))} were measured against their ink map and "
+        f"the table of that measure is not in this copy of the data, so the letters drawn off the map cannot be told. "
+        f"Fetch it with: huggingface-cli download Dreamskid/herculabels --repo-type dataset --local-dir {root} "
+        f"--include \"checks/*\" (\"checks/*\" among the `allow_patterns` of snapshot_download){otherwise}.")
+
+
 def with_mode(root, table: pa.Table, cat: Optional[dict] = None) -> pa.Table:
     """The loaded rows with their trust mode appended (`mode`: sure_human, sure_model, not_sure or junk; null where
     nobody claimed ink or blank) and the fact it rests on (`mode_basis`). Derived here from the row's category and its
@@ -319,6 +341,7 @@ def with_mode(root, table: pa.Table, cat: Optional[dict] = None) -> pa.Table:
     cat = cat or C.load(root)
     cautioned = {z["id"] for z in cat["zones"] if z.get("author_caution")}
     got = [M.of(c, z in cautioned) for c, z in zip(table.column("category").to_pylist(), table.column("zone").to_pylist())]
+    _need_letter_checks(root, _measured_zones(cat) & set(table.column("zone").to_pylist()))
     off_map = _rows_off_map(root, LC.THRESHOLD)
     if off_map and "annotation" in table.column_names:
         keys = zip(table.column("annotation").to_pylist(), table.column("annotation_version").to_pylist(),
@@ -795,11 +818,14 @@ def letters(root, letter: Optional[str] = None, include_alternatives: bool = Fal
     Beside its author's own word (`certainty`), every letter carries the library's figure where its contribution was
     measured against the ink map (`letter_checks`): `ink_beyond_map_share`, the share of its drawn ink where the map
     shows none (null where nothing was measured). `max_ink_beyond_map` leaves out the letters measured above it (a
-    letter without a measure stays)."""
+    letter without a measure stays). A copy of the data without the table of the measure is refused for the letters of a zone the
+    catalogue says was measured."""
     parts = [pq.read_table(p).cast(LT.SCHEMA) for p in sorted((Path(root) / "letters").rglob("*.letters.parquet"))]
     t = pa.concat_tables(parts) if parts else LT.empty()
     t = LT.select(t, letter, include_alternatives, prize_3d, certainty, published_boxes_only)
     rv = letter_checks(root)
+    if rv is None and (Path(root) / "catalogue.json").exists():
+        _need_letter_checks(root, _measured_zones(C.load(root)) & set(t.column("zone").to_pylist()))
     by = LC.by_box(rv) if rv is not None else {}
     found = [by.get((a, tuple(b or ()))) for a, b in zip(t.column("annotation").to_pylist(), t.column("box_yx").to_pylist())]
     share = [f["ink_beyond_map_share"] if f else None for f in found]

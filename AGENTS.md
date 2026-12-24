@@ -91,6 +91,7 @@
   `ink_beyond_map_share`; a measure of where the drawing lies, not a verdict on the reading). Rows of a letter above
   20 % are `not_sure` and NOT loaded unless `max_ink_beyond_map` is raised or set to None; leave the default to train
   on sure labels. `query.letter_check_counts(root)` says how many letters that leaves out.
+  Download `checks/*` with any zone's rows: a load of a measured zone raises on a copy of the data without the table.
 - Density: sources differ in points per voxel of stroke (`ink_point_spacing_vx` per file in the catalogue); weight per
   point only after accounting for it.
 - One per place: `one_per_place=True` (needs scipy) compares points on the sheet: 2.5 voxels across, 14 along,

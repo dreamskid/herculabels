@@ -1,5 +1,5 @@
 """Tests of the opt-in for the team's model maps (zones of kind team_model_map, category model_labels): never loaded by
-default; loaded when asked by the flag, by naming the zone, or by asking the category (169_gemini, PI decision)."""
+default; loaded when asked by the flag, by naming the zone, or by asking the category."""
 import json
 import shutil
 import sys

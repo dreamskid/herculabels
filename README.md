@@ -572,8 +572,11 @@ the fact behind each row's mode.
   the box; `query.letter_check_rule(root)` gives the measure and the threshold). The rows of a letter with more than
   20 % of its drawn ink off the map are `not_sure` and are left out of a load; `max_ink_beyond_map=0.5` moves the
   threshold, `max_ink_beyond_map=None` loads every letter (`query.letter_check_counts(root)` counts them per zone).
+  A copy of the data without the table is refused for a zone the catalogue says was measured: a download that
+  names its files names `checks/*` too.
   A measure applies to that version of the rows only: a load of another version of the annotation takes no account
-  of it. The author's files are not changed, and the author's own word
+  of it. The author's rows and pixels are not changed (where a contribution enters as a selection of its whole
+  letters, its zone's `note` says so), and the author's own word
   on each letter (`certainty`) stays beside the library's figure (`ink_beyond_map_share`, under « Letters »).
 - **A score is not a mode.** A high score of the map, or two models agreeing, is not taken as a confirmation: it
   is a fact to cut on (`query.with_scores`), measured against a person's labels under « Model maps ».

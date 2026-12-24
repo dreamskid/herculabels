@@ -47,6 +47,12 @@ read by default, and one alone with `series="prize_8.64um"` or `series="prize_9.
   every row its trust mode: `sure_human`, `sure_model`, `not_sure` or `junk` (README, « Trust modes »).
   `checks/score_cuts.json`: per scroll, the share of the judged ink strokes' length that is confirmed at each cut of
   the map's score.
+- `checks/letter_checks.parquet`: the contributed letters measured box by box against the ink map their author drew
+  on (`ink_beyond_map_share`: the share of the letter's drawn ink where the map shows none; a measure of where the
+  drawing lies, not a verdict on the reading). The rows of a letter above 20 % are `not_sure` and are left out of a
+  load unless asked for: `query.load(root, max_ink_beyond_map=None)` loads every letter.
+  <!-- LETTER_CHECKS --><!-- /LETTER_CHECKS -->
+  Fetch `checks/*` with any zone's rows: a load of a measured zone refuses a copy of the data without the table.
 - `written_side/3d/<shelf>/<scroll>/<zone>/<canvas>.side.parquet`: per point, the vote on which side of the surface
   the written face lies (`exit_vote`, `local_written_side`); the file's side is `written_side` in the catalogue.
 - `letters/3d/<shelf>/<scroll>/<zone>/<canvas>.letters.parquet`: the letters read on a canvas, one row per sign.
@@ -130,8 +136,8 @@ Code, format, the rules behind `prize_3d`, and a usage example: https://github.c
 ```python
 from huggingface_hub import snapshot_download
 root = snapshot_download("Dreamskid/herculabels", repo_type="dataset",
-                         allow_patterns=["catalogue.json", "versions.json", "3d/9.36um/PHerc0814/**",
-                                         "geometry/3d/9.36um/PHerc0814/**"],
+                         allow_patterns=["catalogue.json", "versions.json", "checks/*",
+                                         "3d/9.36um/PHerc0814/**", "geometry/3d/9.36um/PHerc0814/**"],
                          ignore_patterns=["*team_2um_map_*",    # the model maps: large, fetched only when wanted
                                           "versions/*"])        # earlier versions of the annotations
 from herculabel import query

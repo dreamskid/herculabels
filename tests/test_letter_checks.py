@@ -253,6 +253,50 @@ class OnALibrary(unittest.TestCase):
         self.assertIn("ink map", M.MODES["not_sure"])
 
 
+class ACopyWithoutTheTable(unittest.TestCase):
+    """A copy of the data whose catalogue says the letters of a zone were measured, without the table of that measure
+    (a download that names its files and leaves checks/ out): the letters drawn off the map cannot be told there, so
+    nothing that rests on the measure goes on in silence."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.root = build_root(self.tmp)
+        cat = json.loads((self.root / "catalogue.json").read_text())
+        cat["letter_checks"] = {"path": LC.PATH, "threshold": LC.THRESHOLD, "by_zone": {"za": {"letters": 2}}}
+        (self.root / "catalogue.json").write_text(json.dumps(cat))
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def test_a_plain_load_of_the_measured_zone_is_refused_and_says_what_to_fetch(self):
+        for kw in ({"zones": ["za"]}, {}, {"max_ink_beyond_map": 0.5}):
+            with self.assertRaises(FileNotFoundError) as e:
+                Q.load(self.root, **kw)
+            for word in ("checks/letter_checks.parquet", '--include "checks/*"', "max_ink_beyond_map=None", "za"):
+                self.assertIn(word, str(e.exception), word)
+
+    def test_every_letter_still_loads_when_asked_for(self):
+        self.assertEqual(Q.load(self.root, zones=["za"], max_ink_beyond_map=None).num_rows, 4)
+
+    def test_a_zone_that_was_not_measured_loads_as_before(self):
+        self.assertEqual(Q.load(self.root, zones=["zt"]).num_rows, 1)
+
+    def test_the_mode_of_a_measured_zone_s_rows_is_not_guessed(self):
+        rows = Q.load(self.root, zones=["za"], max_ink_beyond_map=None)
+        with self.assertRaises(FileNotFoundError) as e:
+            Q.with_mode(self.root, rows)
+        self.assertIn('--include "checks/*"', str(e.exception))
+        with self.assertRaises(FileNotFoundError):
+            Q.load(self.root, zones=["za"], max_ink_beyond_map=None, modes=["sure_human"])
+        self.assertEqual(Q.with_mode(self.root, Q.load(self.root, zones=["zt"])).num_rows, 1)
+
+    def test_with_the_table_the_load_goes_on(self):
+        write_checks(self.root, [box("1", [40, 10, 64, 160], 0.1, [0], name="τ"),
+                                  box("2", [90, 190, 180, 214], 0.6, [1])])
+        self.assertEqual(Q.load(self.root, zones=["za"]).num_rows, 3)
+        self.assertEqual(Q.with_mode(self.root, Q.load(self.root, zones=["za"], max_ink_beyond_map=None)).num_rows, 4)
+
+
 class Letters(unittest.TestCase):
     """query.letters: the author's word (certainty) and the library's figure (ink_beyond_map_share) side by side."""
 
@@ -301,6 +345,16 @@ class Letters(unittest.TestCase):
         t = Q.letters(self.root)
         self.assertEqual(t.column("ink_beyond_map_share").to_pylist(), [None, None, None])
 
+    def test_without_the_table_a_measured_zone_s_letters_are_not_given_as_unmeasured(self):
+        (self.root / LC.PATH).unlink()
+        (self.root / "catalogue.json").write_text(json.dumps(
+            {"zones": [], "files": [], "letter_checks": {"path": LC.PATH, "by_zone": {"za": {"letters": 2}}}}))
+        for kw in ({}, {"max_ink_beyond_map": 0.2}):
+            with self.assertRaises(FileNotFoundError) as e:
+                Q.letters(self.root, **kw)
+            self.assertIn('--include "checks/*"', str(e.exception))
+        self.assertEqual(Q.letters(self.root, letter="ψ").num_rows, 0)        # no letter of a measured zone: nothing to tell
+
     def test_the_other_filters_still_work(self):
         self.assertEqual(Q.letters(self.root, certainty="sure", max_ink_beyond_map=0.2).num_rows, 2)
         self.assertEqual([round(s, 2) for s in Q.letters(self.root, letter="Ι").column("ink_beyond_map_share").to_pylist()],
@@ -317,6 +371,27 @@ class Documented(unittest.TestCase):
                      "ink_beyond_map_share", "letter_checks.measure", "<!-- LETTER_CHECKS -->"):
             self.assertIn(word, r, word)
         self.assertIn("it holds no verdict on its strokes", r)        # a measure is a fact, not a verdict
+
+    def test_a_documented_download_of_one_scroll_fetches_the_table(self):
+        """A download that names its files (`allow_patterns`) names checks/ too: without the table the letters drawn
+        off the map could not be left out."""
+        import re
+        seen = 0
+        for name in ("README.md", "CONTRIBUTING.md", "AGENTS.md", "llms.txt", "hf/dataset_card.md"):
+            for m in re.finditer(r"allow_patterns=\[(.*?)\]", (self.ROOT / name).read_text(), re.S):
+                seen += 1
+                self.assertIn('"checks/*"', m.group(1), name)
+        self.assertGreaterEqual(seen, 1)
+
+    def test_the_dataset_card_names_the_table_and_how_to_load_every_letter(self):
+        c = (self.ROOT / "hf" / "dataset_card.md").read_text()
+        for word in ("checks/letter_checks.parquet", "max_ink_beyond_map=None", "<!-- LETTER_CHECKS -->",
+                     "<!-- /LETTER_CHECKS -->"):
+            self.assertIn(word, c, word)
+
+    def test_the_readme_says_a_copy_without_the_table_is_refused(self):
+        r = " ".join((self.ROOT / "README.md").read_text().split())
+        self.assertIn("A copy of the data without the table is refused", r)
 
     def test_agents_and_llms(self):
         a = (self.ROOT / "AGENTS.md").read_text()
