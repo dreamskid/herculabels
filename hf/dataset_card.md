@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.24.2** · latest change: [2b2e66e](https://github.com/dreamskid/herculabels/commit/2b2e66e) Letters fetched without a catalogue are held to the package's own: those of a measured zone are not given as unmeasured<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.24.2** · latest change: [d09056b](https://github.com/dreamskid/herculabels/commit/d09056b) Version 2026.12.24.2: the complete letters of PHerc. 0841 and 0814 by Otto Watson-Brown (268 letter boxes on 101 windings); every contributed letter measured against the ink map its author drew on<!-- /RELEASE -->
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans. Labels that exist
 only on another scan (PHerc. Paris 4 and PHerc. 1667 at 2.40 µm, PHerc. 0172 at 7.91 µm) sit on shelves of their own,
