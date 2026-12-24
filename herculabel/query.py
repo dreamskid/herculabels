@@ -824,8 +824,9 @@ def letters(root, letter: Optional[str] = None, include_alternatives: bool = Fal
     t = pa.concat_tables(parts) if parts else LT.empty()
     t = LT.select(t, letter, include_alternatives, prize_3d, certainty, published_boxes_only)
     rv = letter_checks(root)
-    if rv is None and (Path(root) / "catalogue.json").exists():
-        _need_letter_checks(root, _measured_zones(C.load(root)) & set(t.column("zone").to_pylist()))
+    if rv is None:                      # what was measured: the data root's catalogue, else the package's own copy
+        cat = C.load(root) if (Path(root) / "catalogue.json").exists() else C.load()
+        _need_letter_checks(root, _measured_zones(cat) & set(t.column("zone").to_pylist()))
     by = LC.by_box(rv) if rv is not None else {}
     found = [by.get((a, tuple(b or ()))) for a, b in zip(t.column("annotation").to_pylist(), t.column("box_yx").to_pylist())]
     share = [f["ink_beyond_map_share"] if f else None for f in found]

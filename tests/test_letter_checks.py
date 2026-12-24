@@ -355,6 +355,17 @@ class Letters(unittest.TestCase):
             self.assertIn('--include "checks/*"', str(e.exception))
         self.assertEqual(Q.letters(self.root, letter="ψ").num_rows, 0)        # no letter of a measured zone: nothing to tell
 
+    def test_letters_fetched_alone_are_held_to_the_catalogue_shipped_with_the_package(self):
+        """A copy that holds the letters and neither catalogue nor table: what was measured is read in the package's
+        own catalogue, so the letters of a measured zone are not given as unmeasured there either."""
+        from unittest import mock
+        (self.root / LC.PATH).unlink()
+        shipped = {"zones": [], "files": [], "letter_checks": {"path": LC.PATH, "by_zone": {"za": {"letters": 2}}}}
+        with mock.patch.object(Q.C, "load", side_effect=lambda path=None: shipped) as load:
+            with self.assertRaises(FileNotFoundError):
+                Q.letters(self.root, max_ink_beyond_map=0.2)
+            self.assertEqual(load.call_args.args, ())                      # the shipped copy, not the data root's
+
     def test_the_other_filters_still_work(self):
         self.assertEqual(Q.letters(self.root, certainty="sure", max_ink_beyond_map=0.2).num_rows, 2)
         self.assertEqual([round(s, 2) for s in Q.letters(self.root, letter="Ι").column("ink_beyond_map_share").to_pylist()],
