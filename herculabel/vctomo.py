@@ -9,8 +9,7 @@ Coordinate order: HercuLabels stores `points_zyx` and `normals_zyx` in (z, y, x)
 in (x, y, z); axes are converted at the boundary. Surface normals are transported by the inverse-transpose of the
 linear part `old_to_new[:3, :3]` and re-normalised to unit length (omitting the cubic term changes normals by
 median <= 0.012 deg, max 0.086 deg across the six cubic scrolls; omitting the 8.64 um spiral slope changes them by
-median 0.03 to 0.07 deg, 99th percentile <= 0.29 deg, and up to 1.7 deg finite-difference / 2.6 deg analytical near
-the scroll axis on PHerc0343P).
+median 0.03 to 0.08 deg, 99th percentile <= 0.29 deg, and up to 2.6 deg near the scroll axis on PHerc0343P).
 """
 from __future__ import annotations
 

@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.24.2** · latest change: [d09056b](https://github.com/dreamskid/herculabels/commit/d09056b) Version 2026.12.24.2: the complete letters of PHerc. 0841 and 0814 by Otto Watson-Brown (268 letter boxes on 101 windings); every contributed letter measured against the ink map its author drew on<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.24.3** · latest change: [0981e18](https://github.com/dreamskid/herculabels/commit/0981e18) Load 3D annotations on the 2026-12-23 vctomo-pag1000 scans (volume='vctomo')<!-- /RELEASE -->
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans. Labels that exist
 only on another scan (PHerc. Paris 4 and PHerc. 1667 at 2.40 µm, PHerc. 0172 at 7.91 µm) sit on shelves of their own,
@@ -146,6 +146,13 @@ rows = query.load(root, scroll="PHerc0814", prize_3d=True)
 
 Each annotation has a version (`versions.json`; rows carry `annotation`, `annotation_version`, `geometry_version`);
 old versions stay readable under `versions/`, and `query.load(root, versions={"<annotation>": n})` pins one. `query.with_geometry(root, rows)` joins the written face per point. Details in the repository's README.
+
+The 3D rows of the eight scrolls that were reconstructed again on 2026-12-23 (`vctomo-pag1000` scans of PHerc. 0009B,
+0139, 0211, 0343, 0343P, 0358, 0814 and 1447) load in the new scan's voxels with
+`query.load(root, scroll="PHerc0814", volume="vctomo")`; the files here stay on the original scans, and `prize_3d`
+then holds only below the reserved top third of both scans. The move uses the transforms of
+[AndreasHad04/vctomo-align](https://github.com/AndreasHad04/vctomo-align) by Andreas Hadjinicolaou (MIT licence).
+Details in the repository's README (« Use »).
 
 The letters read on the canvases (<!-- LETTERS -->453 on eight scrolls<!-- /LETTERS -->, one row per sign, box in canvas pixels) are under
 `letters/`: `query.letters(root, letter="ε")`.

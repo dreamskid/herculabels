@@ -1,6 +1,6 @@
 # HercuLabels
 
-**Version 2026.12.24.2.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
+**Version 2026.12.24.3.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans; labels that exist only on a 2.40 µm or a 7.91 µm scan sit on shelves of their own. The sets not converted yet are listed below with their links.
 
@@ -982,8 +982,7 @@ back = vctomo.from_vctomo(rows)                 # round-trip back to the origina
 - Normals are transported by the inverse-transpose of the linear part `old_to_new[:3, :3]` and re-normalised to unit
   length. Against the full local Jacobian across all annotated points: omitting the cubic warp changes normals by
   median <= 0.012 deg (max 0.086 deg on the six cubic scrolls); omitting the 8.64 µm spiral slope changes them by
-  median 0.03–0.07 deg (99th percentile <= 0.29 deg, and up to 1.7 deg finite-difference / 2.6 deg analytical near the
-  scroll axis on PHerc. 0343P). Sheet geometry (`with_geometry`) and `ink_depth_vx` remain the original-scan
+  median 0.03–0.08 deg (99th percentile <= 0.29 deg, and up to 2.6 deg near the scroll axis on PHerc. 0343P). Sheet geometry (`with_geometry`) and `ink_depth_vx` remain the original-scan
   measurements.
 - Independent 3D CT block check (30 distinct annotated ink locations per scroll, 41³ voxel normalised cross-correlation
   between the old scan and the `vctomo-pag1000` scan):

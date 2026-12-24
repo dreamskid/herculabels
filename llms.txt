@@ -10,6 +10,7 @@
 - [README, Trust modes](https://github.com/dreamskid/herculabels/blob/main/README.md#trust-modes): who stands behind each row (a person, a model a person confirmed, a model nobody checked, a model a person contradicted), `query.with_mode`, `query.load(modes=...)`
 - [README, Letters](https://github.com/dreamskid/herculabels/blob/main/README.md#letters-letters): one row per sign read on a canvas, `query.letters` (the author's `certainty` and the library's `ink_beyond_map_share`)
 - [README, Trust modes, letter checks](https://github.com/dreamskid/herculabels/blob/main/README.md#trust-modes): contributed letters measured box by box against the ink map their author drew on (`checks/letter_checks.parquet`, `query.letter_checks`); rows of a letter with more than 20 % of its drawn ink off the map load only with a higher `max_ink_beyond_map` (or None)
+- [README, Use, reconstructed scans](https://github.com/dreamskid/herculabels/blob/main/README.md#use): the 3D rows of eight scrolls in the voxels of their 2026-12-23 `vctomo-pag1000` scan, `query.load(root, scroll=..., volume="vctomo")`, `vctomo.to_vctomo` / `vctomo.from_vctomo` (transforms of AndreasHad04/vctomo-align, MIT licence)
 - [CONTRIBUTING.md](https://github.com/dreamskid/herculabels/blob/main/CONTRIBUTING.md): a 2D canvas to rows and pictures, checks, pull requests
 - [Example](https://github.com/dreamskid/herculabels/blob/main/examples/prize_rows_for_stos.py): the prize-allowed rows of one scroll as a stos label file
 - Data: https://huggingface.co/datasets/Dreamskid/herculabels

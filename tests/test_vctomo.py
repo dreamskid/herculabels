@@ -541,5 +541,31 @@ class TestQueryLoadVctomo(unittest.TestCase):
         self.assertEqual(back_chunked.num_rows, t.num_rows)
 
 
+class TestDocumented(unittest.TestCase):
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def test_the_accompanying_texts_name_the_option(self):
+        for name in ("README.md", "AGENTS.md", "llms.txt", "hf/dataset_card.md"):
+            self.assertIn('volume="vctomo"', (self.ROOT / name).read_text(), name)
+
+    def test_the_source_of_the_transforms_is_credited_where_the_option_is_named(self):
+        for name in ("README.md", "AGENTS.md", "llms.txt", "hf/dataset_card.md"):
+            text = (self.ROOT / name).read_text()
+            self.assertIn("AndreasHad04/vctomo-align", text, name)
+        for name in ("README.md", "hf/dataset_card.md"):
+            self.assertIn("Andreas Hadjinicolaou", (self.ROOT / name).read_text(), name)
+
+    def test_the_readme_gives_the_spiral_s_effect_on_normals_as_measured_on_every_point(self):
+        text = (self.ROOT / "README.md").read_text()
+        self.assertIn("up to 2.6 deg near the scroll axis on PHerc. 0343P", text)
+        self.assertNotIn("finite-difference", text)
+
+    def test_the_eight_scrolls_named_in_the_texts_are_those_of_the_transforms(self):
+        for name in ("AGENTS.md", "hf/dataset_card.md"):
+            text = (self.ROOT / name).read_text()
+            for sc in VT.scrolls():
+                self.assertIn(sc.replace("PHerc", ""), text, f"{name}: {sc}")
+
+
 if __name__ == "__main__":
     unittest.main()
