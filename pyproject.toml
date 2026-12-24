@@ -14,4 +14,4 @@ tools = ["scikit-image", "tifffile", "pillow", "numcodecs"]
 packages = ["herculabel"]
 
 [tool.setuptools.package-data]
-herculabel = ["catalogue.json"]
+herculabel = ["catalogue.json", "vctomo_transforms.json"]

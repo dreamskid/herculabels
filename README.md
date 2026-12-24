@@ -955,6 +955,53 @@ maps = query.load(root, series="fine_2.4um", zones=["team_2um_map_pherc1667"], m
 # the rows of the PHerc. 1667 model maps that a person's labels of the same segment confirm
 ```
 
+**Reconstructed scans (`vctomo-pag1000`, 2026-12-23).** On 2026-12-23 the Vesuvius Challenge published new
+`vctomo-pag1000` reconstructions (Zarr v3, `0/zarr.json`) for 19 scans, 8 of which carry annotations in HercuLabels
+(`PHerc0009B`, `PHerc0139`, `PHerc0211`, `PHerc0343`, `PHerc0343P`, `PHerc0358`, `PHerc0814`, `PHerc1447`; the other
+scrolls in the library have no `vctomo-pag1000` scan). Original files on disk remain unchanged on their native prize
+scans. Passing `volume="vctomo"` to `query.load` (or calling `herculabel.vctomo.to_vctomo` / `from_vctomo`) moves
+`points_zyx` and `normals_zyx` on the fly using the full `fit.fine` model from
+[AndreasHad04/vctomo-align](https://github.com/AndreasHad04/vctomo-align) (MIT licence, commit `e771829b` — missing
+slices, 8.64 µm spiral correction, affine and cubic terms, not the affine matrix alone):
+
+```python
+from herculabel import query, vctomo
+
+rows = query.load(root, scroll="PHerc0814", prize_3d=True, volume="vctomo")
+# `volume` carries the vctomo scan id (20261223201937); `source_volume` records the original scan (20250804134230)
+back = vctomo.from_vctomo(rows)                 # round-trip back to the original scan (within 1 float32 step, <= 0.0005 vx per axis)
+```
+
+- Requesting an explicit `scroll`, `zones` or `series` without a `vctomo-pag1000` scan, or a table whose row `volume`
+  does not match the transform's exact starting scan, raises `ValueError`; no row is silently dropped. Calling
+  `query.load(root, volume="vctomo")` without `scroll` or `zones` loads the 8 supported scrolls and emits a
+  `UserWarning` listing the omitted scrolls.
+- On Grand Prize scrolls (`PHerc0211`, `PHerc0358`, `PHerc1447`), `prize_3d` enforces **both** the official reserved
+  top-third guard on the original prize scan and the reserved top-third guard on the new `vctomo-pag1000` volume
+  (with the 512-voxel margin on each); a row is `prize_3d=True` only if it passes both.
+- Normals are transported by the inverse-transpose of the linear part `old_to_new[:3, :3]` and re-normalised to unit
+  length. Against the full local Jacobian across all annotated points: omitting the cubic warp changes normals by
+  median <= 0.012 deg (max 0.086 deg on the six cubic scrolls); omitting the 8.64 µm spiral slope changes them by
+  median 0.03–0.07 deg (99th percentile <= 0.29 deg, and up to 1.7 deg finite-difference / 2.6 deg analytical near the
+  scroll axis on PHerc. 0343P). Sheet geometry (`with_geometry`) and `ink_depth_vx` remain the original-scan
+  measurements.
+- Independent 3D CT block check (30 distinct annotated ink locations per scroll, 41³ voxel normalised cross-correlation
+  between the old scan and the `vctomo-pag1000` scan):
+
+| Scroll | Old scan -> `vctomo-pag1000` scan | Unmoved median | Residual median | p90 | Worst | Across-sheet median (worst) |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| PHerc. 0009B | `20250521125136` -> `20261223152530` | 16.4 vx | 0.30 vx | 0.63 vx | 1.08 vx | 0.11 vx (0.60 vx) |
+| PHerc. 0139 | `20250728140407` -> `20261223220525` | 10.8 vx | 0.58 vx | 0.77 vx | 1.26 vx | 0.16 vx (0.57 vx) |
+| PHerc. 0211 | `20250821151803` -> `20261223201402` | 22.3 vx | 0.54 vx | 0.70 vx | 0.85 vx | 0.11 vx (0.39 vx) |
+| PHerc. 0343 | `20250521140437` -> `20261223155043` | 21.4 vx | 0.22 vx | 0.52 vx | 0.76 vx | 0.07 vx (0.33 vx) |
+| PHerc. 0343P | `20250521134555` -> `20261223151716` | 6.9 vx | 0.37 vx | 0.74 vx | 1.10 vx | 0.07 vx (0.50 vx) |
+| PHerc. 0358 | `20250821151737` -> `20261223203033` | 11.0 vx | 0.33 vx | 0.84 vx | 1.53 vx | 0.12 vx (0.60 vx) |
+| PHerc. 0814 | `20250804134230` -> `20261223201937` | 39.6 vx | 0.40 vx | 0.73 vx | 0.78 vx | 0.13 vx (0.54 vx) |
+| PHerc. 1447 | `20250521151220` -> `20261223155235` | 33.2 vx | 0.21 vx | 0.32 vx | 0.43 vx | 0.13 vx (0.41 vx) |
+
+*(Voxels of 8.64 or 9.36 µm; median CT correlation 0.90–0.97 across all 240 tested locations. On `PHerc0211`, the
+current annotation lies in z = 7595–9285 and straddles none of the three missing slices at 4994, 9988 and 14982.)*
+
 **Density.** Sources are drawn at different densities, and a loss summed per point weights them by it: the 3D scribbles
 seeded on a 2.4 µm scan keep about five points per voxel of path, the grown scribbles fill the width of the stroke, and
 the converted 2D canvases keep one point about every 3 voxels along each stroke's centre line, with blank lines every
@@ -979,6 +1026,10 @@ request » in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Each zone names its authors, licence and links in the catalogue. Where a newer version of a source was published,
 the library holds the newer version and records the commit.
+
+The `vctomo-pag1000` coordinate transforms (`herculabel/vctomo.py`, `herculabel/vctomo_transforms.json`) are adapted
+from [AndreasHad04/vctomo-align](https://github.com/AndreasHad04/vctomo-align) by Andreas Hadjinicolaou (MIT licence,
+commit `e771829b7355ae2d95c23f268a18f14f9f710162`).
 
 ## How this work was done
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Dict, Iterable, Optional
+import warnings
 
 import pyarrow as pa
 import pyarrow.compute as pc
@@ -12,6 +13,7 @@ from . import catalogue as C
 from . import letters as LT
 from . import modes as M
 from . import letter_checks as LC
+from . import vctomo as VT
 from . import versions as V
 from .records import SCHEMA, STOS_COLUMNS
 
@@ -86,7 +88,8 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
          prefer: Optional[Iterable[str]] = None, versions: Optional[Dict[str, int]] = None,
          series=C.DEFAULT_SERIES, include_cautioned: bool = False, include_model_maps: bool = False,
          modes: Optional[Iterable[str]] = None,
-         max_ink_beyond_map: Optional[float] = LC.THRESHOLD) -> pa.Table:
+         max_ink_beyond_map: Optional[float] = LC.THRESHOLD,
+         volume: str = "original") -> pa.Table:
     """Rows of the chosen files, filtered by category and by the 3D-prize flag (None: both). include_cautioned: also
     the zones whose author advises against their use (`author_caution`, see `cautions`); they are left out unless this
     is set or `zones` names them. include_model_maps: also the team's model maps (see `files`); they are read too when
@@ -104,7 +107,13 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
     (`letter_checks`), the rows of a letter with more than this share of its drawn ink off the map are left out,
     whatever `zones` names (0.20 unless given; None keeps every letter; rows in no measured letter are not
     concerned). A copy of the data without the table of that measure is refused for a zone the catalogue says was
-    measured (FileNotFoundError naming what to fetch): its letters drawn off the map could not be left out."""
+    measured (FileNotFoundError naming what to fetch): its letters drawn off the map could not be left out.
+    volume: "original" (default: the native scans on disk) or "vctomo" (transform the 8 scrolls that have a
+    2026-12-23 vctomo-pag1000 reconstruction into those scans via `vctomo.to_vctomo`, leaving the files on disk
+    untouched; raises ValueError if an explicitly requested scroll, zone or series has no vctomo-pag1000 scan, and
+    warns listing the omitted scrolls when called without `scroll` or `zones`)."""
+    if volume not in ("original", "vctomo"):
+        raise ValueError(f"unknown volume {volume!r}; expected 'original' or 'vctomo'")
     root = Path(root)
     cat = C.load(root)
     if modes is not None:
@@ -113,6 +122,28 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
         if unknown:
             raise ValueError(f"unknown mode(s) {unknown}; one of {list(M.MODES)}")
     named = set(zones) if zones is not None else set()      # what the caller named, before any other rule narrows it
+    if volume == "vctomo":
+        want_series = C.series_set(series)
+        if not (want_series & {"prize_9um", "prize_8.64um", "prize_9.36um"}):
+            raise ValueError(
+                f"volume='vctomo' is only available for 8 scrolls on the 8.64 um and 9.36 um prize scans, "
+                f"not series {series!r}"
+            )
+        vt_scrolls = set(VT.scrolls())
+        if scroll is not None and scroll not in vt_scrolls:
+            raise ValueError(
+                f"{scroll} has no 2026-12-23 vctomo-pag1000 reconstruction; "
+                f"available scrolls: {list(VT.scrolls())}"
+            )
+        if named:
+            zmap = {z["id"]: z for z in cat["zones"]}
+            bad_z = sorted(z for z in named if z in zmap and zmap[z]["scroll"] not in vt_scrolls)
+            if bad_z:
+                bad_s = sorted({zmap[z]["scroll"] for z in bad_z})
+                raise ValueError(
+                    f"zone(s) {bad_z} lie on scroll(s) {bad_s} with no 2026-12-23 vctomo-pag1000 reconstruction; "
+                    f"available scrolls: {list(VT.scrolls())}"
+                )
     if documented_only:
         ok = {z["id"] for z in cat["zones"] if (z.get("reserved_model_basis") or C.basis(z)) == "documented"}
         zones = ok if zones is None else set(zones) & ok
@@ -126,8 +157,22 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
     map_zones = {z["id"] for z in cat["zones"] if z.get("kind") in MODEL_MAP_KINDS}
     off_map = {} if max_ink_beyond_map is None else _rows_off_map(root, max_ink_beyond_map)
     measured = set() if max_ink_beyond_map is None else _measured_zones(cat)
-    for f in files(root, cat, scroll, zones, exclude_held_out, exclude_overlapping, min_overlap_share, series,
-                   include_cautioned, named, maps):
+    selected = files(root, cat, scroll, zones, exclude_held_out, exclude_overlapping, min_overlap_share, series,
+                     include_cautioned, named, maps)
+    if volume == "vctomo" and scroll is None and not named:
+        vt_scrolls = set(VT.scrolls())
+        zmap = {z["id"]: z for z in cat["zones"]}
+        skipped = sorted({zmap[f["zone"]]["scroll"] for f in selected if zmap[f["zone"]]["scroll"] not in vt_scrolls})
+        selected = [f for f in selected if zmap[f["zone"]]["scroll"] in vt_scrolls]
+        if skipped:
+            kept = sorted({zmap[f["zone"]]["scroll"] for f in selected})
+            warnings.warn(
+                f"volume='vctomo': omitting scroll(s) without a 2026-12-23 vctomo-pag1000 reconstruction "
+                f"({', '.join(skipped)}); loading {', '.join(kept) or 'none'}.",
+                UserWarning,
+                stacklevel=2,
+            )
+    for f in selected:
         if f["zone"] in measured:
             _need_letter_checks(root, {f["zone"]}, " or pass max_ink_beyond_map=None to load every letter")
         aid = aid_of[f["path"]]
@@ -155,8 +200,15 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
         if (aid, e["version"]) in off_map:             # letters measured off the ink map: left out unless asked
             gone = off_map[aid, e["version"]]
             x = x.filter(pa.array([row not in gone for row in range(n)], pa.bool_()))
+        if volume == "vctomo":                         # transform per file: bounds peak RAM on large model-map scrolls
+            x = VT.to_vctomo(x, cat=cat)
         tables.append(x)
-    t = pa.concat_tables(tables) if tables else _with_version_columns(SCHEMA.empty_table())
+    if tables:
+        t = pa.concat_tables(tables)
+    else:
+        t = _with_version_columns(SCHEMA.empty_table())
+        if volume == "vctomo":
+            t = VT.to_vctomo(t, cat=cat)
     if categories is not None:
         t = t.filter(pc.is_in(t.column("category"), pa.array(list(categories), pa.string())))
     if prize_3d is not None:
