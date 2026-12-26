@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.24.3** · latest change: [bd029ad](https://github.com/dreamskid/herculabels/commit/bd029ad) Version 2026.12.24.3: the 3D labels of eight scrolls load on the 2026-12-23 reconstructions (volume="vctomo"), with the transforms of AndreasHad04/vctomo-align<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.26.1** · latest change: [7753d43](https://github.com/dreamskid/herculabels/commit/7753d43) Roll depth: stretches bounded by points, rows left without a value are counted, outlines out of order refused<!-- /RELEASE -->
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans. Labels that exist
 only on another scan (PHerc. Paris 4 and PHerc. 1667 at 2.40 µm, PHerc. 0172 at 7.91 µm) sit on shelves of their own,
@@ -31,7 +31,7 @@ read by default, and one alone with `series="prize_8.64um"` or `series="prize_9.
 - `pictures/<zone>/<canvas>/`: the CT under every annotated zone (depth stack, ink and blank layers, scan cut, depth
   profile), read by the viewer.
 - `atlas/`: low-resolution full-scroll CT volumes (`<scroll>.vol.gz`) and simplified 3D segment geometry
-  (`<scroll>.meta.json`) for <!-- ATLAS -->all 15 scrolls<!-- /ATLAS -->, loaded on demand by the viewer's Explore 3D tab; the
+  (`<scroll>.meta.json`) for <!-- ATLAS -->all 15 scrolls<!-- /ATLAS -->, loaded on demand by the viewer's Explore tab; the
   descriptions also carry the roll's axis and outer outline, which `query.with_roll_depth(root, rows)` reads to place
   every row between the core (0) and the edge (1) of its roll.
 - `geometry/3d/<shelf>/<scroll>/<zone>/<canvas>.geometry.parquet`: per point, keyed by `row` and `point`, the written

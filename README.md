@@ -1,6 +1,6 @@
 # HercuLabels
 
-**Version 2026.12.24.3.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
+**Version 2026.12.26.1.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans; labels that exist only on a 2.40 µm or a 7.91 µm scan sit on shelves of their own. The sets not converted yet are listed below with their links.
 
@@ -468,8 +468,9 @@ but out of every 3D-prize selection. A row is one stroke: a stroke that crosses 
 
 On the 2D shelf, each canvas of a Grand Prize scroll carries `prize_3d.png`: white where the surface under the pixel
 lies below the guard at every surrounding grid point and the zone's model is cleared. A 2D selection for the 3D prize
-takes the paint inside that mask only. In the viewer, the 3D prize filter offers "every row", "in part" (some rows
-reach the reserved third) and "not".
+takes the paint inside that mask only. In the viewer, the « 3D Prize » filter keeps the canvases allowed whole, and
+the « Info » of each canvas says « Allowed », « Partly » or « Not allowed », with the reason (rows in the reserved
+third, or a provenance that is not verified).
 
 The prize rules are on
 [scrollprize.org/prizes](https://scrollprize.org/prizes). Read them yourself: the flag records the evidence found,
@@ -667,7 +668,8 @@ lies about 1.5 voxels further toward the written side, but it does not decide on
   largest opposite difference;
 - otherwise the value is null.
 
-It is a measurement to look at, not a correction. The profile of every zone is drawn on the viewer. Per file,
+It is a measurement to look at, not a correction. On each canvas of the viewer, the row of depths marks the plane where
+the ink stands out most. Per file,
 `ink_depth_on_written_side` says whether the measured depth lies on the written side, or within a voxel of the
 surface. <!-- DEPTHCHECK -->In this release, 154 files agree and 68 disagree (228 have no depth or no side).<!-- /DEPTHCHECK --> Where they disagree, the grey of the blank depends on where it sits
 on the sheet more than the ink does: trust the written side, not the depth.
@@ -967,12 +969,13 @@ inner = rows.filter(pc.less(rows["roll_depth"], 0.3))                      # pya
 in the same direction, as the median over the points of the row. It is read on the coarse scan of the atlas
 (`atlas/<scroll>.meta.json`: the axis, and the outline at some heights), with no model. A roll crushed evenly keeps
 the value; a roll crushed unevenly spreads one winding over a range of values. It is a coarse stand-in for the winding
-number and counts no winding. The viewer shows the same measure per file, read on the coarse points of the atlas and
-capped at 100 %, in its Explore 3D tab (a bar from the core to the edge) and on a scroll's page of the Collection
-(« Sort core → edge »).
+number and counts no winding. The viewer reads the same measure on the coarse points of the atlas, capped at 100 %:
+in its Explore tab a bar from the core to the edge peels the roll and the « Info » of the selected file gives its
+place; on a scroll's page of the Collection, « Sort core → edge » orders the canvases in four quarters, from the core
+to the edge.
 
 - Against the winding numbers written in file names (the median over each file's rows of `roll_depth`, Spearman rank
-  correlation): on PHerc. 0841, 0.98 over the 57 files of `watsonbrown_inkr_pherc0841` and 0.91 over 56 windings of
+  correlation, every letter loaded: `max_ink_beyond_map=None`): on PHerc. 0841, 0.98 over the 57 files of `watsonbrown_inkr_pherc0841` and 0.91 over 56 windings of
   `studio_pherc0841`; on PHerc. 0814, 0.97 over the 44 files of `watsonbrown_inkr_pherc0814` and 0.90 over 57 windings
   of `studio_pherc0814`. Where each file spans a large part of the radius the order of files means little: 0.30 over
   the 5 numbered sheets of `organisers_pherc0139`.
@@ -981,7 +984,8 @@ capped at 100 %, in its Explore 3D tab (a bar from the core to the edge) and on 
   height of PHerc. 1447, where no row lies today). A `UserWarning` names those scrolls and counts those rows.
 - A row outside the nearest outline reads above 1: the outline is a 36-sided simplification, the outermost sheets lie
   on it, and it shrinks at the ends of a scan. Hand labels stay within 1.14 on the four scrolls measured (PHerc. 0139,
-  0814, 0841, 1667: 9 rows of 62,380 above 1 on PHerc. 0841, 27 of 45,532 on PHerc. 0814). With the model maps, 0.3 % of the 627,548 rows of PHerc. 0139
+  0814, 0841, 1667: 9 rows of 62,380 above 1 on PHerc. 0841, 27 of 45,532 on PHerc. 0814, every letter loaded with
+  `max_ink_beyond_map=None`). With the model maps, 0.3 % of the 627,548 rows of PHerc. 0139
   and 4 % of the 504,065 rows of PHerc. 1667 read above 1, up to 3.2 at the top of the PHerc. 1667 scan.
 - Cost: about two million points a second on a laptop (17 s for the 32.6 million points of PHerc. 1667 with its model
   maps), about 0.3 GB above the loaded table.

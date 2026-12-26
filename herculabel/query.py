@@ -509,6 +509,8 @@ def with_roll_depth(root, table: pa.Table, points_at_once: int = 2_000_000) -> p
     unread: Dict[str, int] = {}                          # per scroll, rows that hold points and get no value
     for k, path in enumerate(files.dictionary.to_pylist()):
         idx = np.flatnonzero(codes == k)
+        if not len(idx):                                 # a name no row carries: a coded column that was cut down
+            continue
         scroll = scrolls[int(idx[0])].as_py()
         if scroll not in frames:
             frames[scroll] = RD.frame(root, scroll)

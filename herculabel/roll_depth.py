@@ -1,7 +1,7 @@
 """Roll depth: where a point sits between a roll's axis (0) and its outer outline (1).
 
 The dataset holds, per scroll, a coarse description of the scan (`atlas/<scroll>.meta.json`, the files the viewer's
-Explore 3D tab reads): the roll's axis as a line through the heights, and the roll's outer outline at some heights.
+Explore tab reads): the roll's axis as a line through the heights, and the roll's outer outline at some heights.
 A point's roll depth is its distance to the axis, over the distance from the axis to the outline in the same
 direction. A roll crushed evenly is an affine image of a round one, and this ratio does not change under such a map.
 

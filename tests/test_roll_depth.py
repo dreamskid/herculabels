@@ -7,6 +7,7 @@ import math
 import sys
 import tempfile
 import unittest
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -326,6 +327,23 @@ class TestColumn(unittest.TestCase):
             with self.assertRaisesRegex(FileNotFoundError, r'--include "atlas/\*\.meta\.json"'):
                 Q.with_roll_depth(root, Q.load(root, scroll="PHerc0841"))
 
+    def test_file_names_already_coded_and_cut_down_read_as_plain_ones(self):
+        """A column of file names stored as codes keeps, once rows are taken out, the names no row carries any more."""
+        with tempfile.TemporaryDirectory() as d:
+            root = self.root(d, [("PHerc0841", ZONE_0841, "a", rows_at([(100, 0, 10)], [(100, 0, 20)])),
+                                 ("PHerc0841", ZONE_0841, "b", rows_at([(100, 0, 30)]))], [meta()])
+            t = Q.load(root, scroll="PHerc0841")
+            plain = Q.with_roll_depth(root, t).column("roll_depth").to_pylist()
+            names = t.column("source_file").to_pylist()
+            k = t.column_names.index("source_file")
+            coded = t.set_column(k, "source_file", pa.array(names).dictionary_encode())
+            keep = pa.array([n == names[0] for n in names])
+            self.assertEqual(len(coded.filter(keep).column("source_file").combine_chunks().dictionary), 2)
+            with warnings.catch_warnings():
+                warnings.simplefilter("error")
+                got = Q.with_roll_depth(root, coded.filter(keep)).column("roll_depth").to_pylist()
+            self.assertEqual(got, [v for v, n in zip(plain, names) if n == names[0]])
+
     def test_a_table_not_given_by_load_is_refused(self):
         with tempfile.TemporaryDirectory() as d:
             root = self.root(d, [("PHerc0841", ZONE_0841, "a", rows_at([(100, 0, 10)]))], [meta()])
@@ -349,6 +367,33 @@ class TestColumn(unittest.TestCase):
             moved = VT.to_vctomo(measured)
             self.assertEqual(moved.column("roll_depth").to_pylist(), measured.column("roll_depth").to_pylist())
             self.assertNotEqual(moved.column("points_zyx").to_pylist(), measured.column("points_zyx").to_pylist())
+
+
+class TestDocumented(unittest.TestCase):
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def test_the_accompanying_texts_name_the_measure(self):
+        for name in ("README.md", "AGENTS.md", "llms.txt", "hf/dataset_card.md"):
+            self.assertIn("with_roll_depth", (self.ROOT / name).read_text(), name)
+
+    def test_every_text_says_it_counts_no_winding(self):
+        for name in ("README.md", "AGENTS.md", "llms.txt"):
+            self.assertIn("counts no winding", " ".join((self.ROOT / name).read_text().split()), name)
+
+    def test_the_counted_measures_say_which_load_they_were_made_on(self):
+        """A plain load leaves out the rows of letters off their ink map: 60,439 rows on PHerc. 0841, not the 62,380
+        the measures count (5 of the 57 numbered files of the contribution then have no row at all)."""
+        text = " ".join((self.ROOT / "README.md").read_text().split())
+        part = text[text.index("**Roll depth.**"):text.index("## Contributing")]
+        for figure in ("62,380", "45,532", "the 57 files", "the 44 files"):
+            self.assertIn(figure, part)
+        self.assertEqual(part.count("max_ink_beyond_map=None"), 2, "once at the rank agreement, once at the rows above 1")
+
+    def test_the_viewer_s_tab_is_named_as_the_page_names_it(self):
+        for name in ("README.md", "hf/dataset_card.md", "herculabel/roll_depth.py"):
+            text = " ".join((self.ROOT / name).read_text().split())
+            self.assertNotIn("Explore 3D tab", text, name)
+            self.assertIn("Explore tab", text, name)
 
 
 if __name__ == "__main__":
