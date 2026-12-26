@@ -947,11 +947,13 @@ def to_stos(table: pa.Table, out) -> Path:
 
 def letters(root, letter: Optional[str] = None, include_alternatives: bool = False, prize_3d: Optional[bool] = None,
             certainty: Optional[str] = None, published_boxes_only: bool = False,
-            max_ink_beyond_map: Optional[float] = None) -> pa.Table:
+            max_ink_beyond_map: Optional[float] = None, include_ai_placed: bool = False) -> pa.Table:
     """The letters read on the canvases (letters/**/*.letters.parquet), one row per sign. `letter`: a Greek letter in
     any form ("ε", "Ε", "epsilon"), matched on the reading kept first, or on any letter the reader allows with
-    `include_alternatives`. `published_boxes_only` keeps only boxes drawn by their author (`published`,
-    `published_box_linked_to_announcement`); a box the library placed, in a published column or after a figure, is left out.
+    `include_alternatives`. Boxes placed by AI agents (`placed_by_ai_from_edition`) are left out unless
+    `include_ai_placed=True` is passed, matching how model maps stay out of `load()` by default. `published_boxes_only`
+    keeps only boxes drawn by their author (`published`, `published_box_linked_to_announcement`), excluding both
+    library-placed and AI-placed boxes.
     Beside its author's own word (`certainty`), every letter carries the library's figure where its contribution was
     measured against the ink map (`letter_checks`): `ink_beyond_map_share`, the share of its drawn ink where the map
     shows none (null where nothing was measured). `max_ink_beyond_map` leaves out the letters measured above it (a
@@ -959,7 +961,7 @@ def letters(root, letter: Optional[str] = None, include_alternatives: bool = Fal
     catalogue says was measured."""
     parts = [pq.read_table(p).cast(LT.SCHEMA) for p in sorted((Path(root) / "letters").rglob("*.letters.parquet"))]
     t = pa.concat_tables(parts) if parts else LT.empty()
-    t = LT.select(t, letter, include_alternatives, prize_3d, certainty, published_boxes_only)
+    t = LT.select(t, letter, include_alternatives, prize_3d, certainty, published_boxes_only, include_ai_placed)
     rv = letter_checks(root)
     if rv is None:                      # what was measured: the data root's catalogue, else the package's own copy
         cat = C.load(root) if (Path(root) / "catalogue.json").exists() else C.load()

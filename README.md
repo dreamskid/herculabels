@@ -828,7 +828,8 @@ Every letter a published reading names on a canvas of the library, one row per s
   letter: a source box that covers two letters is left out, and the zone's notes say so (box 8 of PHerc. 0358 X5c
   covers Α then Ι). `candidates`: every letter the reader allows for that sign. `raw_reading`: the
   sign as published, underdot kept; `certainty` (`sure`, `uncertain`) and `certainty_raw` (the source's own word).
-- `box_yx`: the box on the canvas, `[y0, x0, y1, x1]` in canvas pixels (end excluded), the frame of `2d/`;
+- `box_yx`: the box on the canvas, `[y0, x0, y1, x1]` in canvas pixels (end excluded), the frame of `2d/` (or, on a
+  model-map zone with no `2d/` folder, full-resolution pixels of the ink map stated in `note`);
   `pixel_um` and `size_mm`; `prize_3d`, `z_min`, `z_max` from the surface under the box.
 - `line`, `position_in_line`, `source_sign_id`, `context` (the line or word as published), `read_by`, `read_date`,
   `source_url`, `licence`, `note`.
@@ -840,13 +841,17 @@ Every letter a published reading names on a canvas of the library, one row per s
   (the author's numbered box, named by the organisers' announcement), `published_column` (the library's tight box
   around the author's tracing, inside the published letter column), `placed_from_published_figure` (the library's box,
   placed after a published figure: a word frame cut at the ink gaps, the union of two published boxes, a letter
-  drawn on the canvas, or the ink of the map under a letter of a reading typed below the image); `box_placed_by` names it.
+  drawn on the canvas, or the ink of the map under a letter of a reading typed below the image), and
+  `placed_by_ai_from_edition` (boxes placed by AI agents on an ink map from a published edition, without papyrologist
+  review of the boxes: left out by `query.letters` unless `include_ai_placed=True` is passed, and shown behind the
+  viewer's `AI-placed` filter); `box_placed_by` names who placed it.
 
 ```python
 from herculabel import query
-query.letters(root, letter="ε")                                   # by the reading kept first
+query.letters(root, letter="ε")                                   # by the reading kept first (human-placed boxes)
 query.letters(root, letter="ε", include_alternatives=True)        # or any letter the reader allows
 query.letters(root, published_boxes_only=True)                    # boxes drawn by their author only
+query.letters(root, include_ai_placed=True)                       # also AI-placed boxes (e.g. PHerc. 1667, nerln)
 ```
 
 A box shows where the letter is read; it is not a stroke label. The ink under it is the canvas's own (`2d/`, `3d/`):

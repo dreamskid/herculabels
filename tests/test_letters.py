@@ -77,6 +77,12 @@ class Check(unittest.TestCase):
     def test_a_trace_without_primary_letter_is_allowed(self):
         self.assertEqual(L.check(L.table([sign(letter=None, candidates=[], raw_reading="·")])), [])
 
+    def test_ai_placed_origin_is_known_and_flagged(self):
+        self.assertIn("placed_by_ai_from_edition", L.BOX_ORIGINS)
+        self.assertIn("placed_by_ai_from_edition", L.AI_PLACED)
+        self.assertNotIn("placed_by_ai_from_edition", L.DRAWN_BY_AUTHOR)
+        self.assertEqual(L.check(L.table([sign(box_origin="placed_by_ai_from_edition")])), [])
+
 
 class Path_(unittest.TestCase):
     def test_letters_sit_beside_the_rows(self):
@@ -91,10 +97,16 @@ class Query(unittest.TestCase):
                 sign(source_sign_id="2", letter="Ο", candidates=["Ο", "Ε"], raw_reading="ο", certainty="uncertain",
                      box_yx=[100, 20, 130, 60]),
                 sign(source_sign_id="3", letter="Ε", candidates=["Ε"], raw_reading="ε̣", box_yx=[200, 20, 230, 60],
-                     box_origin="placed_from_published_figure", prize_3d=False)]
+                     box_origin="placed_from_published_figure", prize_3d=False),
+                sign(source_sign_id="4", scroll="PHerc1667", zone="team_2um_map_pherc1667", canvas="seg1",
+                     letter="Ζ", candidates=["Ζ"], raw_reading="Ζ", box_yx=[300, 20, 340, 60],
+                     box_origin="placed_by_ai_from_edition", box_placed_by="nerln (AI agents)", prize_3d=True)]
         p = root / L.path_of("3d/8.64um/PHerc0306B/z/c.parquet")
         p.parent.mkdir(parents=True)
-        pq.write_table(L.table(rows), p)
+        pq.write_table(L.table(rows[:3]), p)
+        p2 = root / L.path_of("3d/2.40um/PHerc1667/team_2um_map_pherc1667/seg1.parquet")
+        p2.parent.mkdir(parents=True)
+        pq.write_table(L.table(rows[3:]), p2)
         self.root = root
 
     def tearDown(self):
@@ -102,6 +114,26 @@ class Query(unittest.TestCase):
 
     def test_all(self):
         self.assertEqual(query.letters(self.root).num_rows, 3)
+
+    def test_ai_placed_excluded_by_default_and_loaded_when_asked(self):
+        self.assertEqual(query.letters(self.root, letter="Ζ").num_rows, 0)
+        got = query.letters(self.root, include_ai_placed=True)
+        self.assertEqual(got.num_rows, 4)
+        self.assertEqual(query.letters(self.root, letter="Ζ", include_ai_placed=True)["source_sign_id"].to_pylist(), ["4"])
+
+    def test_published_boxes_only_never_includes_ai_placed(self):
+        got = query.letters(self.root, published_boxes_only=True, include_ai_placed=True)
+        self.assertEqual(got["source_sign_id"].to_pylist(), ["1", "2"])
+
+    def test_only_ai_placed_root_returns_empty_with_full_schema_by_default(self):
+        with tempfile.TemporaryDirectory() as e:
+            p = Path(e) / L.path_of("3d/2.40um/PHerc1667/team_2um_map_pherc1667/seg1.parquet")
+            p.parent.mkdir(parents=True)
+            pq.write_table(L.table([sign(source_sign_id="4", box_origin="placed_by_ai_from_edition")]), p)
+            t = query.letters(e)
+            self.assertEqual(t.num_rows, 0)
+            self.assertEqual(t.schema.names, L.SCHEMA.names + ["ink_beyond_map_share"])
+            self.assertEqual(query.letters(e, include_ai_placed=True).num_rows, 1)
 
     def test_by_letter_primary_only_then_with_alternatives(self):
         self.assertEqual(query.letters(self.root, letter="Ε")["source_sign_id"].to_pylist(), ["3"])
@@ -111,13 +143,17 @@ class Query(unittest.TestCase):
     def test_filters(self):
         self.assertEqual(query.letters(self.root, published_boxes_only=True).num_rows, 2)
         self.assertEqual(query.letters(self.root, prize_3d=True).num_rows, 2)
+        self.assertEqual(query.letters(self.root, prize_3d=True, include_ai_placed=True).num_rows, 3)
         self.assertEqual(query.letters(self.root, certainty="sure").num_rows, 2)
+        self.assertEqual(query.letters(self.root, certainty="sure", include_ai_placed=True).num_rows, 3)
 
     def test_published_boxes_only_keeps_boxes_drawn_by_their_author(self):
         rows = [sign(source_sign_id=str(i), box_origin=o, box_yx=[0, i * 10, 5, i * 10 + 5])
                 for i, o in enumerate(L.BOX_ORIGINS)]
         t = L.table(rows)
         self.assertEqual(sorted(L.select(t, published_boxes_only=True)["box_origin"].to_pylist()),
+                         ["published", "published_box_linked_to_announcement"])
+        self.assertEqual(sorted(L.select(t, published_boxes_only=True, include_ai_placed=True)["box_origin"].to_pylist()),
                          ["published", "published_box_linked_to_announcement"])
 
     def test_lowercase_or_accented_letter_is_understood(self):

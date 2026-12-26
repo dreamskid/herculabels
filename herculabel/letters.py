@@ -24,8 +24,11 @@ BOX_ORIGINS = {
                                             "announcement",
     "placed_from_published_figure": "placed by the library on the canvas after the annotated figure of a public "
                                     "announcement",
+    "placed_by_ai_from_edition": "placed by AI agents on an ink map from a published edition, without papyrologist "
+                                 "review of the boxes",
 }
 DRAWN_BY_AUTHOR = ("published", "published_box_linked_to_announcement")   # the box itself is its author's
+AI_PLACED = ("placed_by_ai_from_edition",)                                # excluded unless include_ai_placed=True
 CERTAINTY = ("sure", "uncertain")
 
 SCHEMA = pa.schema([
@@ -124,8 +127,10 @@ def check(t: pa.Table) -> List[str]:
 
 def select(t: pa.Table, letter: Optional[str] = None, include_alternatives: bool = False,
            prize_3d: Optional[bool] = None, certainty: Optional[str] = None,
-           published_boxes_only: bool = False) -> pa.Table:
+           published_boxes_only: bool = False, include_ai_placed: bool = False) -> pa.Table:
     rows = t.to_pylist()
+    if not include_ai_placed:
+        rows = [r for r in rows if r["box_origin"] not in AI_PLACED]
     if letter is not None:
         want = normalize(letter)[0]
         rows = [r for r in rows if r["letter"] == want or (include_alternatives and want in (r["candidates"] or []))]
