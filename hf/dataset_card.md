@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.26.3** · latest change: [7c082e4](https://github.com/dreamskid/herculabels/commit/7c082e4) Viewer 2026.12.26.2<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.26.3** · latest change: [ec48e24](https://github.com/dreamskid/herculabels/commit/ec48e24) Version 2026.12.26.3: model map of PHerc. 1667 segment 20260119120000 converted again with the stroke width of the scroll's other segments<!-- /RELEASE -->
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans. Labels that exist
 only on another scan (PHerc. Paris 4 and PHerc. 1667 at 2.40 µm, PHerc. 0172 at 7.91 µm) sit on shelves of their own,
