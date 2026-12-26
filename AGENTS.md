@@ -35,9 +35,16 @@
   measured) and `lattice.json` (mm² per class). Undecided is not a third physical state: it marks where the measure
   does not hold. `written_gap` and `written_contrast` let you draw another cut.
 - Letters: `herculabel.query.letters(root, letter=..., include_alternatives=..., prize_3d=..., certainty=...,
-  published_boxes_only=...)`, one row per sign read on a canvas (`letters/`), box `box_yx` in canvas pixels of `2d/`;
-  `box_origin` says whether the box is the author's or placed by the library. A box is where a letter is read, not a
-  stroke label. `certainty` is the author's word on the reading; `ink_beyond_map_share` (empty where not measured) is
+  published_boxes_only=..., include_ai_placed=...)`, one row per sign read on a canvas (`letters/`), box `box_yx` in
+  canvas pixels of `2d/` (for an AI-placed box: pixels of the team's map that `note` names, a zone with no `2d/`
+  canvas); `box_origin` says whether the box is the author's, placed by the library, or placed by AI
+  agents from a published edition (`placed_by_ai_from_edition`: PHerc. 1667, from nerln/pherc1667-letters, checked by
+  no papyrologist, left out unless `include_ai_placed=True`; a letter that two segments show has one row on each, same
+  `source_sign_id`; the box centre in the scan is in `note`, written x, y, z; their files sit in the model maps' zone,
+  which `ignore_patterns=["*team_2um_map_*"]` leaves out: fetch them with
+  `huggingface-cli download Dreamskid/herculabels --repo-type dataset --local-dir <root> --include "letters/*"`, a copy
+  without them is refused when they are asked for; their `certainty` is the edition's word on the reading, not a check
+  of the box). A box is where a letter is read, not a stroke label. `certainty` is the author's word on the reading; `ink_beyond_map_share` (empty where not measured) is
   the library's measure of where the drawing lies against the ink map its author drew on
   (`query.letters(root, max_ink_beyond_map=0.2)`).
 - Versions: `versions.json` (per annotation: every version, what changed, when, by whom, at which commit, its files).

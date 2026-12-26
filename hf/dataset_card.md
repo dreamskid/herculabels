@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.26.1** · latest change: [5885101](https://github.com/dreamskid/herculabels/commit/5885101) Version 2026.12.26.1: roll depth of every row (query.with_roll_depth) and a viewer redesigned around the picture, readings in papyrus tones<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.26.2** · latest change: [dacd184](https://github.com/dreamskid/herculabels/commit/dacd184) Version 2026.12.26.2: letter boxes of PHerc. 1667 placed by AI agents from the published edition (nerln/pherc1667-letters), loaded only with include_ai_placed=True<!-- /RELEASE -->
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans. Labels that exist
 only on another scan (PHerc. Paris 4 and PHerc. 1667 at 2.40 µm, PHerc. 0172 at 7.91 µm) sit on shelves of their own,
@@ -156,8 +156,13 @@ then holds only below the reserved top third of both scans. The move uses the tr
 [AndreasHad04/vctomo-align](https://github.com/AndreasHad04/vctomo-align) by Andreas Hadjinicolaou (MIT licence).
 Details in the repository's README (« Use »).
 
-The letters read on the canvases (<!-- LETTERS -->453 on eight scrolls<!-- /LETTERS -->, one row per sign, box in canvas pixels) are under
-`letters/`: `query.letters(root, letter="ε")`.
+The letters read on the canvases (<!-- LETTERS -->453 human-placed on eight scrolls, plus 519 AI-placed on PHerc. 1667<!-- /LETTERS -->, one row per sign, box in canvas pixels) are under
+`letters/`: `query.letters(root, letter="ε")`. Boxes that AI agents placed from a published edition (PHerc. 1667, from
+[nerln/pherc1667-letters](https://github.com/nerln/pherc1667-letters); no papyrologist checked a box) are loaded only
+with `include_ai_placed=True`. Their box is in pixels of the team's map that `note` names (their zone has no `2d/`
+canvas), and their files are filed in the model maps' zone, which the pattern `*team_2um_map_*` above leaves out:
+`huggingface-cli download Dreamskid/herculabels --repo-type dataset --local-dir <root> --include "letters/*"` fetches
+them.
 
 ## Licence and credits
 

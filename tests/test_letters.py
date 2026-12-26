@@ -1,4 +1,5 @@
 """Letters read on the canvases: one row per physical sign."""
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -84,6 +85,83 @@ class Check(unittest.TestCase):
         self.assertEqual(L.check(L.table([sign(box_origin="placed_by_ai_from_edition")])), [])
 
 
+class AiPlacedLettersLeftOutOfACopy(unittest.TestCase):
+    """The documented download leaves the model maps' zones out (`*team_2um_map_*`), and with them the letters files
+    of the boxes placed by AI agents on those maps. Asked for and not there, they are refused with the command that
+    fetches them: an answer without them would read as « this library holds none »."""
+    AI_FILE = "letters/3d/2.40um/PHerc1667/team_2um_map_pherc1667/seg1.letters.parquet"
+
+    def setUp(self):
+        self.d = tempfile.TemporaryDirectory()
+        self.root = Path(self.d.name)
+        p = self.root / L.path_of("3d/8.64um/PHerc0306B/z/c.parquet")
+        p.parent.mkdir(parents=True)
+        pq.write_table(L.table([sign(source_sign_id="1")]), p)
+
+    def tearDown(self):
+        self.d.cleanup()
+
+    def catalogue(self, **more):
+        (self.root / "catalogue.json").write_text(json.dumps(dict({"zones": [], "files": []}, **more)))
+
+    def put_ai_file(self):
+        p = self.root / self.AI_FILE
+        p.parent.mkdir(parents=True)
+        pq.write_table(L.table([sign(source_sign_id="4", scroll="PHerc1667", zone="team_2um_map_pherc1667",
+                                     canvas="seg1", box_origin="placed_by_ai_from_edition")]), p)
+
+    def test_asked_for_and_not_in_the_copy_they_are_refused_with_the_command_that_fetches_them(self):
+        self.catalogue(ai_placed_letters={"rows": 1, "files": [self.AI_FILE]})
+        with self.assertRaises(FileNotFoundError) as e:
+            query.letters(self.root, include_ai_placed=True)
+        said = str(e.exception)
+        self.assertIn('--include "letters/*"', said)
+        self.assertIn("Dreamskid/herculabels", said)
+        self.assertIn(self.AI_FILE, said)
+        self.assertIn("1 of 1", said)
+        # with snapshot_download the pattern that leaves the model maps out wins over `allow_patterns`: the call
+        # that fetches these files is one of its own, without it
+        self.assertIn('allow_patterns=["letters/*"]', said)
+        self.assertIn("without the `ignore_patterns` that leave the model maps out", said)
+        self.assertNotIn("among the `allow_patterns`", said)
+
+    def test_not_asked_for_the_copy_is_read_as_before(self):
+        self.catalogue(ai_placed_letters={"rows": 1, "files": [self.AI_FILE]})
+        self.assertEqual(query.letters(self.root).num_rows, 1)
+
+    def test_in_the_copy_they_are_read(self):
+        self.catalogue(ai_placed_letters={"rows": 1, "files": [self.AI_FILE]})
+        self.put_ai_file()
+        self.assertEqual(query.letters(self.root, include_ai_placed=True).num_rows, 2)
+
+    def test_a_copy_whose_catalogue_lists_none_is_read_as_it_is(self):
+        self.catalogue()
+        self.assertEqual(query.letters(self.root, include_ai_placed=True).num_rows, 1)
+
+    def test_a_folder_without_a_catalogue_is_read_as_it_is(self):
+        # a library built with the package, a test folder: what the published catalogue lists says nothing of it
+        self.assertEqual(query.letters(self.root, include_ai_placed=True).num_rows, 1)
+
+    def test_the_published_catalogue_lists_the_letters_files_of_ai_placed_boxes(self):
+        from herculabel import catalogue as C
+        cat = C.load()
+        fact = cat.get("ai_placed_letters")
+        self.assertTrue(fact and fact["files"], "the published catalogue names no letters file of AI-placed boxes")
+        self.assertEqual(fact["files"], sorted(set(fact["files"])))
+        self.assertTrue(all(f.startswith("letters/") and f.endswith(".letters.parquet") for f in fact["files"]))
+        self.assertGreaterEqual(fact["rows"], len(fact["files"]))
+
+    def test_every_text_that_leaves_the_model_maps_out_says_how_to_fetch_these_letters(self):
+        root = Path(__file__).resolve().parents[1]
+        for name in ("README.md", "AGENTS.md", "hf/dataset_card.md", "llms.txt"):
+            text = (root / name).read_text()
+            if "team_2um_map_*" in text:
+                self.assertIn('letters/*', text, f"{name} leaves the model maps out and does not say how to fetch "
+                                                 f"the AI-placed letters filed in their zones")
+        for name in ("README.md", "AGENTS.md", "hf/dataset_card.md"):
+            self.assertIn('--include "letters/*"', (root / name).read_text(), name)
+
+
 class Path_(unittest.TestCase):
     def test_letters_sit_beside_the_rows(self):
         self.assertEqual(L.path_of("3d/8.64um/PHerc0306B/z/c.parquet"), "letters/3d/8.64um/PHerc0306B/z/c.letters.parquet")
@@ -120,6 +198,11 @@ class Query(unittest.TestCase):
         got = query.letters(self.root, include_ai_placed=True)
         self.assertEqual(got.num_rows, 4)
         self.assertEqual(query.letters(self.root, letter="Ζ", include_ai_placed=True)["source_sign_id"].to_pylist(), ["4"])
+
+    def test_select_itself_leaves_ai_placed_out_unless_asked(self):
+        t = L.table([sign(source_sign_id="1"), sign(source_sign_id="4", box_origin="placed_by_ai_from_edition")])
+        self.assertEqual(L.select(t)["source_sign_id"].to_pylist(), ["1"])
+        self.assertEqual(L.select(t, include_ai_placed=True)["source_sign_id"].to_pylist(), ["1", "4"])
 
     def test_published_boxes_only_never_includes_ai_placed(self):
         got = query.letters(self.root, published_boxes_only=True, include_ai_placed=True)

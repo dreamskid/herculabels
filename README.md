@@ -1,6 +1,6 @@
 # HercuLabels
 
-**Version 2026.12.26.1.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
+**Version 2026.12.26.2.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans; labels that exist only on a 2.40 µm or a 7.91 µm scan sit on shelves of their own. The sets not converted yet are listed below with their links.
 
@@ -337,7 +337,9 @@ person drew or checked them.
   `categories=["model_labels"]`. They are large (table above, their per-point geometry about twice as much again):
   the documented downloads leave them out (`ignore_patterns=["*team_2um_map_*"]` of `snapshot_download`, `--exclude`
   of `huggingface-cli download`), and `--include "*team_2um_map_pherc1667*" --include "checks/*"` fetches one
-  scroll's, with the rows a person's labels judged. `one_per_place` compares every point with the other sources of
+  scroll's, with the rows a person's labels judged. The same patterns leave out the letter boxes that AI agents
+  placed on these maps, whose small files are filed in the maps' zones (`letters/.../team_2um_map_*/`):
+  `--include "letters/*"` fetches them (see Letters). `one_per_place` compares every point with the other sources of
   the scroll: load one scroll at a time.
 - **In the catalogue.** `catalogue.json` lists the model maps' files apart, under `model_map_files` (counted in
   `model_map_totals`): `files` and `totals` keep describing what people annotated, and a reader written before the
@@ -822,7 +824,7 @@ be drawn. Limits:
 ## Letters (`letters/`)
 
 Every letter a published reading names on a canvas of the library, one row per sign, in
-`letters/3d/<shelf>/<scroll>/<zone>/<canvas>.letters.parquet`: <!-- LETTERS -->453 letters on eight scrolls (PHerc. 0211 13, 0306B 21, 0343 11, 0358 11, 0814 78, 0841 139, 0846A 20, 0846B 160), 22 of the 24 Greek letters (no Ζ, Ξ yet), 416 allowed for the 3D Ink Prize.<!-- /LETTERS -->
+`letters/3d/<shelf>/<scroll>/<zone>/<canvas>.letters.parquet`: <!-- LETTERS -->453 human-placed letters on eight scrolls (PHerc. 0211 13, 0306B 21, 0343 11, 0358 11, 0814 78, 0841 139, 0846A 20, 0846B 160), 22 of the 24 Greek letters (no Ζ, Ξ yet), 416 allowed for the 3D Ink Prize; plus 519 AI-placed letters on one scroll (PHerc. 1667 519; 494 different letters, a letter that two segments show has one row on each; all 24 Greek letters together, loaded only with `include_ai_placed=True`).<!-- /LETTERS -->
 
 - `letter`: the reading kept first, as a Greek capital (accents removed, lunate and final sigma as Σ); one row is one
   letter: a source box that covers two letters is left out, and the zone's notes say so (box 8 of PHerc. 0358 X5c
@@ -854,6 +856,26 @@ query.letters(root, published_boxes_only=True)                    # boxes drawn 
 query.letters(root, include_ai_placed=True)                       # also AI-placed boxes (e.g. PHerc. 1667, nerln)
 ```
 
+The AI-placed boxes come from [nerln/pherc1667-letters](https://github.com/nerln/pherc1667-letters) (version 1.4), on the
+segments of PHerc. 1667: the letters of the published reading (Angelotti et al. 2026,
+[arXiv 2606.29085](https://arxiv.org/abs/2606.29085)), boxed on the team's ink maps by AI agents that knew the text. No
+papyrologist checked a box. The library holds the rows their author gives as certain in the edition, clear on the map
+and not contradicted by a second segment; the whole set is in that repository. A letter that two segments show has one
+row on each, under one `source_sign_id`: both belong on the same side of a train / validation split. The box is in
+pixels of the map that `note` names, which is not a canvas of `2d/`; `note` also gives the box centre in the scan
+(x, y, z, not the z, y, x of `points_zyx`), and `z_min`, `z_max` the height of the surface under the box. `certainty`
+is the edition's word on the reading (every row held is `sure` there), not a check of the box. Boxes and positions:
+MIT (nerln); the reading and the maps: CC BY-NC 4.0.
+
+Their letters files are filed in the zone of the maps (`letters/3d/2.40um/PHerc1667/team_2um_map_pherc1667/`), which
+the documented download leaves out with the model maps; `catalogue.json` names them under `ai_placed_letters`. One
+line fetches them, and
+`query.letters(root, include_ai_placed=True)` refuses a copy of the data without them, with that line:
+
+```bash
+huggingface-cli download Dreamskid/herculabels --repo-type dataset --local-dir herculabels_data --include "letters/*"
+```
+
 A box shows where the letter is read; it is not a stroke label. The ink under it is the canvas's own (`2d/`, `3d/`):
 on PHerc. 0343 the hand strokes do not draw γ and ι, and the note of each such row says so.
 
@@ -862,7 +884,8 @@ ink map, a picture only (no label is read from it): the map the letter was read 
 (PHerc. 0211, 0846B, 0358, and David de Meij's PHerc. 0306B canvases); on Warner-Bodill's PHerc. 0306B their « TRACE v3B x A » product map; on PHerc. 0343 the
 four-model ensemble of Erwin Nieuwlaar's figure, recovered from its overlay; on PHerc. 0846A the Chens' product
 composite of four models, published on their sheet PRIZESHEET_11_16 and carried through 3D onto the labelled sheet
-PRIZESHEET_11_19.
+PRIZESHEET_11_19. For the AI-placed boxes of PHerc. 1667 the map is the team's ink map they were placed on, and the ink
+drawn over the CT is that map at 128 or more.
 
 <!-- INKMAPS -->Every canvas in the viewer carries an ink map (360 of 360), a picture only (no label is read from it): 132 published by the label's author (6 on the 8.64 um scans and 107 on the 9.36 um scans, plus 19 official 2.40 um canonical maps of PHerc. 1667 and PHerc. Paris 4 from the Vesuvius Challenge open-data bucket), 2 Vesuvius Challenge team ink maps on PHerc. 0172 (`timesformer_scroll5_november19`, CC BY-NC 4.0, published on the same segments), and 226 preview readings rendered for the viewer and named as such above the picture and in its details: a Vesuvius Studio reading (`studio_softloss`, Priyank Aranke; weights and maps CC BY-NC 4.0) on 36 canvases, and a Reader V4 reading (`domenicor046/reader-v4`, MIT) on 190 canvases (6 hand-labelled canvases plus all 184 `studio_*` patches).<!-- /INKMAPS --> A reader takes the CT planes in one order or
 the other; the order shown is the one where the annotated strokes stand out most from the blank beside them

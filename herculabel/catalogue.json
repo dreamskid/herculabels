@@ -2340,10 +2340,11 @@
    ],
    "licence": "CC BY-NC 4.0",
    "urls": [
-    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1667/segments/"
+    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1667/segments/",
+    "https://github.com/nerln/pherc1667-letters"
    ],
    "status": "built",
-   "note": "ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's canvas on the 2.399 um scan); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.399 um scan and kept there, in its level-0 voxels (no registration). 5 segments (20251206103305, 20260108140509, 20260130150000, 20260203210000, 20260205070000) are not converted: looked at whole, their maps show scattered dots or clouds and no row of letters. Their files, published until release 2026.12.23.7, were withdrawn with their earlier versions. Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added",
+   "note": "ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's canvas on the 2.399 um scan); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.399 um scan and kept there, in its level-0 voxels (no registration). 5 segments (20251206103305, 20260108140509, 20260130150000, 20260203210000, 20260205070000) are not converted: looked at whole, their maps show scattered dots or clouds and no row of letters. Their files, published until release 2026.12.23.7, were withdrawn with their earlier versions. Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added; letters/ carries letter boxes on these segments from nerln/pherc1667-letters (version 1.4, commit b90161d): the letters of the published reading (Angelotti et al. 2026, arXiv 2606.29085), boxed on the team's -t2 ink maps by AI agents that knew the text; no papyrologist checked a box. Only the rows their author gives as certain in the edition, clear on the map and not contradicted by a second segment; a letter that two segments show has one row on each. Never loaded by default: query.letters(..., include_ai_placed=True). Boxes and positions MIT (nerln); the reading under the organisers' Creative Commons licence (scrollprize.org/firstscroll; CC BY-NC 4.0 on the scroll's data page)",
    "credits": {
     "model_labels": "Vesuvius Challenge team (map); placed in 3D by this library"
    },
@@ -90760,5 +90761,24 @@
     }
    }
   }
+ },
+ "ai_placed_letters": {
+  "rows": 519,
+  "files": [
+   "letters/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20240304141531-2.399um-20260417190342.letters.parquet",
+   "letters/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20240304144031-2.399um-20260417190342.letters.parquet",
+   "letters/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20240304161941-2.399um-20260417190342.letters.parquet",
+   "letters/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20251208130119-2.399um-20260417190342.letters.parquet",
+   "letters/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20251212185248-2.399um-20260417190342.letters.parquet",
+   "letters/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20251220020000-2.399um-20260417190342.letters.parquet",
+   "letters/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20251223230000-2.399um-20260417190342.letters.parquet",
+   "letters/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260105050000-2.399um-20260417190342.letters.parquet",
+   "letters/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260110010000-2.399um-20260417190342.letters.parquet",
+   "letters/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260115160000-2.399um-20260417190342.letters.parquet",
+   "letters/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260116230000-2.399um-20260417190342.letters.parquet",
+   "letters/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260119120000-2.399um-20260417190342.letters.parquet",
+   "letters/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260123230000-2.399um-20260417190342.letters.parquet",
+   "letters/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260128140000-2.399um-20260417190342.letters.parquet"
+  ]
  }
 }

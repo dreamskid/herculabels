@@ -3,7 +3,8 @@
 A sign keeps one row however many letters its reader allows: `letter` is the reading kept first (a canonical Greek
 capital, no diacritics), `candidates` every letter the reader allows, `raw_reading` the sign as written. A letter
 restored in a lacuna (inside [ ]) is not ink and never a row. `box_yx` is [y0, x0, y1, x1] in pixels of the canvas's
-`ink.png` (end exclusive), in the canvas frame, not the display frame.
+`ink.png` (end exclusive), in the canvas frame, not the display frame. A box placed by AI agents on a team's ink map
+(`placed_by_ai_from_edition`) is in pixels of the map that `note` names: its zone has no `2d/` canvas.
 """
 from __future__ import annotations
 

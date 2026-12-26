@@ -384,6 +384,25 @@ def _need_letter_checks(root, zones, otherwise: str = "") -> None:
         f"--include \"checks/*\" (\"checks/*\" among the `allow_patterns` of snapshot_download){otherwise}.")
 
 
+def _need_ai_placed_letters(root) -> None:
+    """Stops where this copy's own catalogue lists letters files of boxes placed by AI agents and the copy lacks some:
+    they are filed in the zones of the maps they were placed on, which the documented download leaves out
+    (`*team_2um_map_*`), and an answer without them would read as « the library holds none ». A folder without a
+    catalogue of its own is read as it is."""
+    if not (Path(root) / "catalogue.json").exists():
+        return
+    listed = (C.load(root).get("ai_placed_letters") or {}).get("files") or []
+    missing = [f for f in listed if not (Path(root) / f).exists()]
+    if missing:
+        raise FileNotFoundError(
+            f"{Path(root) / missing[0]}: {len(missing)} of {len(listed)} letters files of the boxes placed by AI "
+            f"agents are not in this copy of the data (they are filed in the zones of the model maps, which the "
+            f"documented download leaves out). Fetch them with: huggingface-cli download Dreamskid/herculabels "
+            f"--repo-type dataset --local-dir {root} --include \"letters/*\" (with snapshot_download: a call of its "
+            f"own, allow_patterns=[\"letters/*\"], without the `ignore_patterns` that leave the model maps out, "
+            f"which win over `allow_patterns`), or call without include_ai_placed.")
+
+
 def with_mode(root, table: pa.Table, cat: Optional[dict] = None) -> pa.Table:
     """The loaded rows with their trust mode appended (`mode`: sure_human, sure_model, not_sure or junk; null where
     nobody claimed ink or blank) and the fact it rests on (`mode_basis`). Derived here from the row's category and its
@@ -951,7 +970,9 @@ def letters(root, letter: Optional[str] = None, include_alternatives: bool = Fal
     """The letters read on the canvases (letters/**/*.letters.parquet), one row per sign. `letter`: a Greek letter in
     any form ("ε", "Ε", "epsilon"), matched on the reading kept first, or on any letter the reader allows with
     `include_alternatives`. Boxes placed by AI agents (`placed_by_ai_from_edition`) are left out unless
-    `include_ai_placed=True` is passed, matching how model maps stay out of `load()` by default. `published_boxes_only`
+    `include_ai_placed=True` is passed, matching how model maps stay out of `load()` by default; asked for and not in
+    this copy of the data (the documented download leaves their files out with the model maps), they are refused with
+    the command that fetches them. `published_boxes_only`
     keeps only boxes drawn by their author (`published`, `published_box_linked_to_announcement`), excluding both
     library-placed and AI-placed boxes.
     Beside its author's own word (`certainty`), every letter carries the library's figure where its contribution was
@@ -959,6 +980,8 @@ def letters(root, letter: Optional[str] = None, include_alternatives: bool = Fal
     shows none (null where nothing was measured). `max_ink_beyond_map` leaves out the letters measured above it (a
     letter without a measure stays). A copy of the data without the table of the measure is refused for the letters of a zone the
     catalogue says was measured."""
+    if include_ai_placed:
+        _need_ai_placed_letters(root)
     parts = [pq.read_table(p).cast(LT.SCHEMA) for p in sorted((Path(root) / "letters").rglob("*.letters.parquet"))]
     t = pa.concat_tables(parts) if parts else LT.empty()
     t = LT.select(t, letter, include_alternatives, prize_3d, certainty, published_boxes_only, include_ai_placed)
