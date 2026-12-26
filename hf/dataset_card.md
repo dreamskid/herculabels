@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.26.2** · latest change: [3086f76](https://github.com/dreamskid/herculabels/commit/3086f76) Version 2026.12.26.2: letter boxes of PHerc. 1667 placed by AI agents from the published edition (nerln/pherc1667-letters), loaded only with include_ai_placed=True<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.26.3** · latest change: [7c082e4](https://github.com/dreamskid/herculabels/commit/7c082e4) Viewer 2026.12.26.2<!-- /RELEASE -->
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans. Labels that exist
 only on another scan (PHerc. Paris 4 and PHerc. 1667 at 2.40 µm, PHerc. 0172 at 7.91 µm) sit on shelves of their own,
@@ -96,7 +96,7 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 | PHerc. 0846B | 47,251 | 13 % | 3 % | 66 % | 31 % | 19 % | 74 % |
 | PHerc. 1447 | 7,048 | 19 % | 12 % | 27 % | 61 % | 59 % | 31 % |
 | PHerc. 1667 | 2,470,396 | 100 % | 88 % | 1 % | 11 % | 37 % | 31 % |
-| PHerc. 1667, model maps | 824,046 | 66 % | 43 % | 10 % | 47 % | 39 % | 27 % |
+| PHerc. 1667, model maps | 851,084 | 65 % | 42 % | 10 % | 48 % | 38 % | 26 % |
 | PHerc. Paris 4 | 200,326 | 64 % | 37 % | 16 % | 48 % | 51 % | 36 % |
 <!-- /GEOMETRY -->
 
@@ -125,7 +125,7 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 | PHerc. 0846B | 20250804142305, 9.36 µm | Brian Koenders; David de Meij; Jeff Chen, David Chen; VSkinox | 6 | 3,685 | 2,267 |
 | PHerc. 1447 | 20250521151220, 8.64 µm | Youssef Nader | 2 | 1,994 | 1,994 |
 | PHerc. 1667 | 20251217075048, 2.40 µm | Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 12 | 27,488 | 27,488 |
-| PHerc. 1667, model maps | 20251217075048, 2.40 µm | Vesuvius Challenge team (ink detection) | 14 | 476,577 | 476,577 |
+| PHerc. 1667, model maps | 20251217075048, 2.40 µm | Vesuvius Challenge team (ink detection) | 14 | 484,004 | 484,004 |
 | PHerc. Paris 4 | 20260411134726, 2.40 µm | Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 9 | 35,402 | 35,402 |
 <!-- /SCROLLS -->
 

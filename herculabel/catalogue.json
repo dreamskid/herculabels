@@ -2344,7 +2344,7 @@
     "https://github.com/nerln/pherc1667-letters"
    ],
    "status": "built",
-   "note": "ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's canvas on the 2.399 um scan); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.399 um scan and kept there, in its level-0 voxels (no registration). 5 segments (20251206103305, 20260108140509, 20260130150000, 20260203210000, 20260205070000) are not converted: looked at whole, their maps show scattered dots or clouds and no row of letters. Their files, published until release 2026.12.23.7, were withdrawn with their earlier versions. Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added; letters/ carries letter boxes on these segments from nerln/pherc1667-letters (version 1.4, commit b90161d): the letters of the published reading (Angelotti et al. 2026, arXiv 2606.29085), boxed on the team's -t2 ink maps by AI agents that knew the text; no papyrologist checked a box. Only the rows their author gives as certain in the edition, clear on the map and not contradicted by a second segment; a letter that two segments show has one row on each. Never loaded by default: query.letters(..., include_ai_placed=True). Boxes and positions MIT (nerln); the reading under the organisers' Creative Commons licence (scrollprize.org/firstscroll; CC BY-NC 4.0 on the scroll's data page)",
+   "note": "ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's canvas on the 2.399 um scan); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.399 um scan and kept there, in its level-0 voxels (no registration). Segment 20260119120000 was converted again for release 2026.12.26.3: the pen's stroke width, which sets the paint left untaught as merged forms (wider than 2.2 widths), is measured on a segment's most painted tile, and on this one that tile holds paint shredded along the fibres and no letter (0.13 mm, where the scroll's 13 other converted segments measure 0.31 to 0.63 mm); its first version left untaught every form wider than 0.29 mm, the strokes of its letters among them. It takes the median of the other segments, 0.48 mm. 5 segments (20251206103305, 20260108140509, 20260130150000, 20260203210000, 20260205070000) are not converted: looked at whole, their maps show scattered dots or clouds and no row of letters. Their files, published until release 2026.12.23.7, were withdrawn with their earlier versions. Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added; letters/ carries letter boxes on these segments from nerln/pherc1667-letters (version 1.4, commit b90161d): the letters of the published reading (Angelotti et al. 2026, arXiv 2606.29085), boxed on the team's -t2 ink maps by AI agents that knew the text; no papyrologist checked a box. Only the rows their author gives as certain in the edition, clear on the map and not contradicted by a second segment; a letter that two segments show has one row on each. Never loaded by default: query.letters(..., include_ai_placed=True). Boxes and positions MIT (nerln); the reading under the organisers' Creative Commons licence (scrollprize.org/firstscroll; CC BY-NC 4.0 on the scroll's data page)",
    "credits": {
     "model_labels": "Vesuvius Challenge team (map); placed in 3D by this library"
    },
@@ -53752,24 +53752,24 @@
     },
     {
      "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260119120000-2.399um-20260417190342.parquet",
-     "share": 0.031
+     "share": 0.038
     }
    ]
   },
   {
    "path": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260119120000-2.399um-20260417190342.parquet",
-   "rows": 11623,
-   "sha256": "3ea2e25afe670ee7091125f5d931cb086cf13ea8059b3576e7973f66cc77c3ba",
-   "prize_3d_rows": 11623,
+   "rows": 19050,
+   "sha256": "55d9d8aebf2a3394cfa7c8ed6eaabfe38fd5e603dcb8ea2851ecbc99be83ba80",
+   "prize_3d_rows": 19050,
    "has_normals": true,
-   "rows_with_normals": 11623,
-   "ink_point_spacing_vx": 10.388,
+   "rows_with_normals": 19050,
+   "ink_point_spacing_vx": 10.787,
    "rows_by_category": {
-    "model_labels": 11623
+    "model_labels": 19050
    },
    "rows_by_label": {
-    "ink": 1799,
-    "no_ink": 9824
+    "ink": 4902,
+    "no_ink": 14148
    },
    "ink_depth_vx": null,
    "normals_source": "the surface the annotation was drawn on",
@@ -53781,55 +53781,55 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.002,
-    "toward_axis_share": 0.003,
+    "inward_share": 0.005,
+    "toward_axis_share": 0.006,
     "measured": -1,
     "source_states": null,
-    "points": 523922,
-    "toward_axis_voters": 0.997,
+    "points": 655643,
+    "toward_axis_voters": 0.996,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.931,
-     "local_plus": 0.001,
-     "local_minus": 0.93
+     "points_with_local_side": 0.928,
+     "local_plus": 0.002,
+     "local_minus": 0.925
     }
    },
    "written_side_sidecar": "written_side/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260119120000-2.399um-20260417190342.side.parquet",
    "ink_depth_on_written_side": null,
    "sheet_geometry": {
-    "surface_to_written_face_median_vx": 6.388308525085449,
-    "share_over_3vx": 0.41183309781435673,
-    "points": 523922,
+    "surface_to_written_face_median_vx": 7.3659772872924805,
+    "share_over_3vx": 0.44652534671529664,
+    "points": 655643,
     "packing_points": {
      "ink": {
-      "undecided": 5662,
-      "air": 728,
-      "packed": 184
+      "undecided": 22493,
+      "air": 9632,
+      "packed": 1487
      },
      "blank": {
-      "undecided": 278536,
-      "air": 187082,
-      "packed": 51730
+      "undecided": 369577,
+      "air": 196613,
+      "packed": 55841
      }
     },
     "packing_rows": {
-     "undecided": 1748,
-     "air": 47,
-     "packed": 4
+     "undecided": 4508,
+     "air": 372,
+     "packed": 22
     },
     "ink_rows_without_normals": 0,
-    "thickness_limit_vx": 27.44,
-    "written_face_seen": 0.9373799916781506,
-    "steady": 0.4939437549864293,
-    "annotated_sheet": 0.8004473948412169,
+    "thickness_limit_vx": 27.56,
+    "written_face_seen": 0.8744225134715081,
+    "steady": 0.46014370625477585,
+    "annotated_sheet": 0.712389211811916,
     "face_measured": {
-     "ink": 0.2189,
-     "blank": 0.5598
+     "ink": 0.468,
+     "blank": 0.4923
     },
     "packed_behind_ink": {
-     "air": 729,
-     "packed": 528,
-     "unknown": 5317
+     "air": 4497,
+     "packed": 3528,
+     "unknown": 25587
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260119120000-2.399um-20260417190342.geometry.parquet"
@@ -53837,11 +53837,11 @@
    "same_sheet": [
     {
      "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260116230000-2.399um-20260417190342.parquet",
-     "share": 0.043
+     "share": 0.044
     },
     {
      "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260123230000-2.399um-20260417190342.parquet",
-     "share": 0.025
+     "share": 0.028
     }
    ]
   },
@@ -53930,7 +53930,7 @@
     },
     {
      "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260119120000-2.399um-20260417190342.parquet",
-     "share": 0.03
+     "share": 0.04
     }
    ]
   },
@@ -58898,8 +58898,8 @@
  },
  "model_map_totals": {
   "files": 70,
-  "rows": 1318851,
-  "prize_3d_rows": 1318851
+  "rows": 1326278,
+  "prize_3d_rows": 1326278
  },
  "columns": {
   "canvas": "what the annotator drew on: a surface canvas, or for 3D scribbles (zones stos_*) the fine-scan volume they were drawn in; the points are always in `volume`, the library scan",
