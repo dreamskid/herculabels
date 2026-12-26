@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.26.2** · latest change: [dacd184](https://github.com/dreamskid/herculabels/commit/dacd184) Version 2026.12.26.2: letter boxes of PHerc. 1667 placed by AI agents from the published edition (nerln/pherc1667-letters), loaded only with include_ai_placed=True<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.26.2** · latest change: [3086f76](https://github.com/dreamskid/herculabels/commit/3086f76) Version 2026.12.26.2: letter boxes of PHerc. 1667 placed by AI agents from the published edition (nerln/pherc1667-letters), loaded only with include_ai_placed=True<!-- /RELEASE -->
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans. Labels that exist
 only on another scan (PHerc. Paris 4 and PHerc. 1667 at 2.40 µm, PHerc. 0172 at 7.91 µm) sit on shelves of their own,
