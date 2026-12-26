@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.26.1** · latest change: [7753d43](https://github.com/dreamskid/herculabels/commit/7753d43) Roll depth: stretches bounded by points, rows left without a value are counted, outlines out of order refused<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.26.1** · latest change: [5885101](https://github.com/dreamskid/herculabels/commit/5885101) Version 2026.12.26.1: roll depth of every row (query.with_roll_depth) and a viewer redesigned around the picture, readings in papyrus tones<!-- /RELEASE -->
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans. Labels that exist
 only on another scan (PHerc. Paris 4 and PHerc. 1667 at 2.40 µm, PHerc. 0172 at 7.91 µm) sit on shelves of their own,
