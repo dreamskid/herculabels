@@ -1,19 +1,21 @@
 """Move 3D annotations between the original 8.64 / 9.36 um prize scans and the 2026-12-23 vctomo-pag1000 scans.
 
-Transforms are taken from AndreasHad04/vctomo-align (MIT licence, Copyright (c) 2026 Andreas Hadjinicolaou; exact
-commit recorded in vctomo_transforms.json). This module applies the full `fit.fine` model from `align.py` (missing
-slices, spiral correction on the 8.64 um scans, affine old_to_new, and cubic warp where present), never the affine
-matrix alone.
+Transforms are those of HARMOS, AndreasHad04/vctomo-align (MIT licence, Copyright (c) 2026 Andreas Hadjinicolaou;
+exact commit recorded in vctomo_transforms.json). This module applies the whole `fit.fine` model, version 2, of its
+`align.py` (missing slices, smooth part, drift, the shifts of the scan's views, the step of the 8.64 um scans between
+two rounds, the rest on a grid), in its default mode (a place goes to the mean of all directions), never the matrix
+alone.
 
 Coordinate order: HercuLabels stores `points_zyx` and `normals_zyx` in (z, y, x) order, whereas vctomo-align operates
 in (x, y, z); axes are converted at the boundary. Surface normals are transported by the inverse-transpose of the
-linear part `old_to_new[:3, :3]` and re-normalised to unit length (omitting the cubic term changes normals by
-median <= 0.012 deg, max 0.086 deg across the six cubic scrolls; omitting the 8.64 um spiral slope changes them by
-median 0.03 to 0.08 deg, 99th percentile <= 0.29 deg, and up to 2.6 deg near the scroll axis on PHerc0343P).
+linear part of the source's matrix and re-normalised to unit length (what that leaves out is measured in the README).
 """
 from __future__ import annotations
 
+import base64
 import json
+import zlib
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Dict, Optional, Tuple
 
@@ -33,7 +35,13 @@ LEVEL_KEY = b"herculabel_level"
 SOURCE_VOLUME_COL = "source_volume"
 _CHUNK_ROWS = 20_000   # bounds peak memory when transforming a large table directly
 
+_PART = 16_384         # points moved at a time: the arrays of one part stay in the processor's cache
+_THREADS = 4
+_BACK_ROUNDS = 60      # the way back stops before, once every point is within _BACK_ERROR
+_BACK_ERROR = 1e-9     # voxels
+
 _CACHE: Optional[dict] = None
+_PREPARED: Dict[str, dict] = {}
 
 
 def _data() -> dict:
@@ -79,160 +87,206 @@ def prize_guard_z(cat: dict, scroll: str, margin: Optional[int] = None) -> Optio
     return None if floor is None else floor - int(m)
 
 
-def _spiral_shift(x: np.ndarray, y: np.ndarray, z: np.ndarray, e: dict) -> np.ndarray:
-    s = e["spiral"]
-    turn = (
-        np.arctan2(y - e["centre"][1], x - e["centre"][0]) / (2.0 * np.pi)
-        - z / s["period"]
-        - s["phase"]
-    ) % 1.0
-    fall = s["fall"]
-    return s["height"] * (np.where(turn < 1.0 - fall, turn / (1.0 - fall), (1.0 - turn) / fall) - 0.5)
-
-
-def _mended_z(x: np.ndarray, y: np.ndarray, z: np.ndarray, e: dict) -> np.ndarray:
+def _mended_z(z: np.ndarray, e: dict) -> np.ndarray:
+    """z once the slices missing from the original scan are counted."""
     out = z.astype(np.float64, copy=True)
-    for first in e.get("missing_slices", ()):
+    for first in e["missing_slices"]:
         out += np.clip(z - first + 1.0, 0.0, 1.0)
-    if "spiral" in e:
-        out += _spiral_shift(x, y, z, e)
     return out
 
 
-def _mended_xyz(p_xyz: np.ndarray, e: dict) -> np.ndarray:
-    a = np.array(p_xyz, dtype=np.float64, copy=True)
-    a[:, 2] = _mended_z(a[:, 0], a[:, 1], a[:, 2], e)
-    return a
+def _unmended_z(a: np.ndarray, e: dict) -> np.ndarray:
+    """Exact inverse of `_mended_z`, which is piecewise linear: slope 2 over the voxel before a missing slice, else 1."""
+    out = a.astype(np.float64, copy=True)
+    for k, first in enumerate(sorted(e["missing_slices"])):
+        out -= np.clip((a - (first - 1.0 + k)) / 2.0, 0.0, 1.0)
+    return out
 
 
-def _cubic_basis(p_xyz: np.ndarray, centre) -> np.ndarray:
-    x = (p_xyz[:, 0] - centre[0]) / 4000.0
-    y = (p_xyz[:, 1] - centre[1]) / 4000.0
-    return np.stack([x * x, x * y, y * y, x ** 3, x * x * y, x * y * y, y ** 3], axis=1)
+def _cell(knots: np.ndarray, x: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+    """Between which knots x lies, and how far on (held at the ends)."""
+    i = np.clip(np.searchsorted(knots, x, "right") - 1, 0, len(knots) - 2)
+    return i, np.clip((x - knots[i]) / (knots[i + 1] - knots[i]), 0.0, 1.0)
 
 
-def _smooth_forward_xyz(a_xyz: np.ndarray, e: dict) -> np.ndarray:
-    m = np.asarray(e["old_to_new"], dtype=np.float64)
-    q = a_xyz @ m[:, :3].T + m[:, 3]
-    if "cubic" in e:
-        q = q + _cubic_basis(a_xyz, e["centre"]) @ np.asarray(e["cubic"], dtype=np.float64).T
-    return q
+def _prepared(scroll: str) -> dict:
+    """The scroll's `fit.fine` record as arrays, made once."""
+    if scroll not in _PREPARED:
+        rec = info(scroll)
+        e = rec["fine"]
+        if e.get("version") != 2:
+            raise ValueError(f"{scroll}: fit.fine version {e.get('version')!r}, this module reads version 2")
+        g = e["point"]
+        new_to_old = np.asarray(rec["transformation_matrix"], np.float64)
+        parts = [{k: np.asarray(v, np.float64) for k, v in g[name].items()} for name in ("across", "along")]
+        rest = dict(g["rest"])
+        raw = np.frombuffer(zlib.decompress(base64.b64decode(rest["shift"])), "<i2")
+        out = dict(e, new_to_old=new_to_old, smooth=np.asarray(g["smooth"], np.float64),
+                   drift=np.asarray(g["drift"], np.float64), z=np.asarray(e["z"], np.float64),
+                   centre=np.asarray(e["centre"], np.float64), s=np.asarray(e["s"], np.float64),
+                   joint=np.asarray(e["joint"], np.float64), floors=np.asarray(e["floors"], np.float64), parts=parts,
+                   rest=dict(corner=np.asarray(rest["corner"], np.float64), step=float(rest["step"]),
+                             nodes=np.asarray(rest["nodes"]), shift=raw.reshape(*rest["nodes"], 3) * rest["unit"]))
+        if "jump" in g:
+            out["jump"] = {k: np.asarray(v, np.float64) for k, v in g["jump"].items()}
+        _PREPARED[scroll] = out
+    return _PREPARED[scroll]
 
 
-def _invert_mended_z(x: np.ndarray, y: np.ndarray, a_z: np.ndarray, e: dict) -> np.ndarray:
-    """Exact inverse of z -> _mended_z(x, y, z, e) to < 1e-11 voxels everywhere, including inside
-    (first - 1, first) of missing slices where a slope-1 fixed point oscillates."""
-    ms = list(e.get("missing_slices", ()))
-    has_spiral = "spiral" in e
-    z = a_z.astype(np.float64, copy=True)
-    # Initial guess: exact piecewise-linear inverse for missing slices alone (handles all jumps cleanly)
-    if ms:
-        offset = 0.0
-        z_init = a_z.copy()
-        for first in sorted(ms):
-            lo_a = (first - 1.0) + offset
-            hi_a = (first + 1.0) + offset
-            in_ramp = (a_z > lo_a) & (a_z < hi_a)
-            above = a_z >= hi_a
-            z_init = np.where(in_ramp, (first - 1.0) + 0.5 * (a_z - lo_a), z_init)
-            z_init = np.where(above, a_z - (offset + 1.0), z_init)
-            offset += 1.0
-        z = z_init
-    if not has_spiral and ms:
-        # Exact in one shot when only missing slices are present; refine once for float safety
-        res = _mended_z(x, y, z, e) - a_z
-        if np.abs(res).max(initial=0.0) <= 1e-11:
-            return z
-    # Piecewise-slope Newton + bracketed bisection fallback for any point near a kink
-    for _ in range(8):
-        res = _mended_z(x, y, z, e) - a_z
-        if np.abs(res).max(initial=0.0) <= 1e-11:
-            break
-        slope = np.ones_like(z)
-        for first in ms:
-            slope += ((z > first - 1.0) & (z < first)).astype(np.float64)
-        z -= res / slope
-    res = _mended_z(x, y, z, e) - a_z
-    bad = np.abs(res) > 1e-10
-    if np.any(bad):
-        max_shift = float(len(ms)) + (float(e["spiral"]["height"]) if has_spiral else 0.0) + 2.0
-        xb, yb, target = x[bad], y[bad], a_z[bad]
-        lo = target - max_shift
-        hi = target + max_shift
-        for _ in range(48):
-            mid = 0.5 * (lo + hi)
-            go_right = _mended_z(xb, yb, mid, e) < target
-            lo = np.where(go_right, mid, lo)
-            hi = np.where(go_right, hi, mid)
-        z[bad] = 0.5 * (lo + hi)
-    return z
+def _views_shift(d: np.ndarray, z: np.ndarray, e: dict) -> np.ndarray:
+    """Mean shift (x, y, z) of a place over the views of the original scan (`views` of align.py, all directions alike).
+
+    The view at angle f displaces what it sees by `across` along f and by `along` in z, by the place `a` across the
+    beam, the height `u` at the detector (in turns), the way `t` along the ray and the height `h` in the scan."""
+    s, joint = e["s"], e["joint"]
+    h = z / e["height"] - 0.5
+    k0, w = _cell(e["floors"], z)
+    n = len(d)
+    cc, cb, bb, total = (np.zeros(n) for _ in range(4))
+    right = np.zeros((3, n))
+    for f in np.arange(e["views"]) * 2.0 * np.pi / e["views"]:
+        c, b = np.cos(f), np.sin(f)
+        a, t = d @ [c, b], d @ [-b, c] / 3000.0
+        u = (z / e["pitch"] - e["sense"] * f / (2.0 * np.pi)) % 1.0
+        i, x = _cell(s, a)
+        i0, x0 = _cell(joint, a)
+        off = []
+        for v in e["parts"]:
+            m = v["turn"].shape[1]
+            j = np.floor(u * m).astype(int)
+            y = u * m - j
+            j, k = j % m, (j + 1) % m
+            # still and deep are lines between the knots s, like turn: all are read in the cell already found
+            still = v["still"]
+            deep = v["deep"]
+            flat = np.stack([still[:, :4] @ [c, b, np.cos(2.0 * f), np.sin(2.0 * f)], still[:, 4:] @ [1.0, c, b],
+                             deep @ [1.0, 0.0, c, b], deep[:, 1]], 1)
+            q = flat[i] * (1.0 - x)[:, None] + flat[i + 1] * x[:, None]
+            r = ((1.0 - x) * ((1.0 - y) * v["turn"][i, j] + y * v["turn"][i, k])
+                 + x * ((1.0 - y) * v["turn"][i + 1, j] + y * v["turn"][i + 1, k]))
+            r += q[:, 0] + h * q[:, 1] + t * (q[:, 2] + h * q[:, 3] + (1.0 - y) * v["late"][j] + y * v["late"][k])
+            mv = v["moves"] @ [1.0, c, b]
+            r += ((1.0 - x0) * ((1.0 - w) * mv[i0, k0] + w * mv[i0, k0 + 1])
+                  + x0 * ((1.0 - w) * mv[i0 + 1, k0] + w * mv[i0 + 1, k0 + 1]))
+            off.append(r)
+        share = np.clip(0.5 - a / (2.0 * e["overlap"]), 0.0, 1.0)
+        cc += share * c * c
+        cb += share * c * b
+        bb += share * b * b
+        total += share
+        right += share * np.stack([off[0] * c, off[0] * b, off[1]])
+    det = cc * bb - cb * cb
+    return np.stack([(bb * right[0] - cb * right[1]) / det, (cc * right[1] - cb * right[0]) / det, right[2] / total], 1)
+
+
+def _jump_shift(d: np.ndarray, z: np.ndarray, e: dict) -> np.ndarray:
+    """The step of the 8.64 um scans from one round of the scan to the next, a table over radius and turn (`jump`)."""
+    v = e["jump"]
+    f, shift = np.arctan2(d[:, 1], d[:, 0]), v["shift"]
+    m = shift.shape[1]
+    u = (z / e["pitch"] - e["sense"] * f / (2.0 * np.pi)) % 1.0 * m
+    i, x = _cell(v["radius"], np.hypot(d[:, 0], d[:, 1]))
+    j = np.floor(u).astype(int)
+    x, y, j, k = x[:, None], (u - j)[:, None], j % m, (j + 1) % m
+    s = ((1.0 - x) * ((1.0 - y) * shift[i, j] + y * shift[i, k])
+         + x * ((1.0 - y) * shift[i + 1, j] + y * shift[i + 1, k]))
+    c, b = np.cos(f), np.sin(f)
+    return np.stack([s[:, 0] * c - s[:, 1] * b, s[:, 0] * b + s[:, 1] * c, s[:, 2]], 1)
+
+
+def _rest_shift(p: np.ndarray, r: dict) -> np.ndarray:
+    """What is left, on a grid, straight lines between the nodes (`grid` of align.py)."""
+    q = np.clip((p - r["corner"]) / r["step"], 0.0, r["nodes"] - 1)
+    i = np.minimum(q.astype(int), r["nodes"] - 2)
+    t = q - i
+    out = np.zeros(p.shape)
+    for c in np.ndindex(2, 2, 2):
+        out += np.prod(np.where(c, t, 1.0 - t), axis=1)[:, None] * r["shift"][tuple((i + c).T)]
+    return out
+
+
+def _forward_xyz(p: np.ndarray, e: dict) -> np.ndarray:
+    """Points (x, y, z) of the original scan, missing slices counted, to the new scan (`to_new` of align.py)."""
+    d, z = p[:, :2] - e["centre"], p[:, 2]
+    x, y = d.T / 4000.0
+    q = p + np.stack([np.ones(len(p)), x, y, x * x, x * y, y * y, z / 1e4 - 1.0], 1) @ e["smooth"]
+    i, w = _cell(e["z"], z)
+    q += e["drift"][i] * (1.0 - w)[:, None] + e["drift"][i + 1] * w[:, None]
+    q += _views_shift(d, z, e) + _rest_shift(p, e["rest"])
+    return q + _jump_shift(d, z, e) if "jump" in e else q
+
+
+def _by_parts(points_zyx, move) -> np.ndarray:
+    """`move` on the finite points, as (x, y, z), a part at a time; the others stay nan."""
+    p = np.asarray(points_zyx, dtype=np.float64)
+    if p.ndim != 2 or p.shape[1] != 3:
+        raise ValueError(f"expected (N, 3) array of points_zyx, got shape {p.shape}")
+    out = np.full_like(p, np.nan)
+    ok = np.flatnonzero(np.isfinite(p).all(axis=1))
+    parts = [ok[a:a + _PART] for a in range(0, len(ok), _PART)]
+
+    def one(k):
+        out[k] = move(p[k, ::-1])[:, ::-1]
+    if len(parts) < 2:
+        for k in parts:
+            one(k)
+    else:                                              # numpy works outside Python's lock: threads share the parts
+        with ThreadPoolExecutor(min(_THREADS, len(parts))) as pool:
+            list(pool.map(one, parts))
+    return out
 
 
 def old_to_new(points_zyx, scroll: str) -> np.ndarray:
     """Move (N, 3) level-0 points in (z, y, x) from the original scan to the vctomo-pag1000 scan."""
-    e = info(scroll)["fine"]
-    p = np.asarray(points_zyx, dtype=np.float64)
-    if p.ndim != 2 or p.shape[1] != 3:
-        raise ValueError(f"expected (N, 3) array of points_zyx, got shape {p.shape}")
-    if len(p) == 0:
-        return p.copy()
-    ok = np.isfinite(p).all(axis=1)
-    out = np.full_like(p, np.nan)
-    if np.any(ok):
-        p_xyz = p[ok, ::-1]
-        a_xyz = _mended_xyz(p_xyz, e)
-        q_xyz = _smooth_forward_xyz(a_xyz, e)
-        out[ok] = q_xyz[:, ::-1]
-    return out
+    e = _prepared(scroll)
+
+    def move(p):
+        p = p.copy()
+        p[:, 2] = _mended_z(p[:, 2], e)
+        return _forward_xyz(p, e)
+    return _by_parts(points_zyx, move)
 
 
 def new_to_old(points_zyx, scroll: str) -> np.ndarray:
-    """Move (N, 3) level-0 points in (z, y, x) from the vctomo-pag1000 scan back to the original scan."""
-    e = info(scroll)["fine"]
-    p = np.asarray(points_zyx, dtype=np.float64)
-    if p.ndim != 2 or p.shape[1] != 3:
-        raise ValueError(f"expected (N, 3) array of points_zyx, got shape {p.shape}")
-    if len(p) == 0:
-        return p.copy()
-    ok = np.isfinite(p).all(axis=1)
-    out = np.full_like(p, np.nan)
-    if np.any(ok):
-        q_xyz = p[ok, ::-1]
-        m = np.asarray(e["old_to_new"], dtype=np.float64)
-        m_inv = np.linalg.inv(m[:, :3])
-        a_xyz = (q_xyz - m[:, 3]) @ m_inv.T
-        if "cubic" in e:
-            for _ in range(8):
-                diff = _smooth_forward_xyz(a_xyz, e) - q_xyz
-                a_xyz -= diff @ m_inv.T
-                if np.abs(diff).max(initial=0.0) <= 1e-11:
-                    break
-        p_xyz = a_xyz.copy()
-        p_xyz[:, 2] = _invert_mended_z(a_xyz[:, 0], a_xyz[:, 1], a_xyz[:, 2], e)
-        out[ok] = p_xyz[:, ::-1]
-    return out
+    """Move (N, 3) level-0 points in (z, y, x) from the vctomo-pag1000 scan back to the original scan.
+
+    Closer than 0.8 voxel to the axis of an 8.64 um scan the source's model takes two places to one, and the way back
+    may give the other (up to 2.3 voxels off, on PHerc0343P); no annotation lies there (the nearest is 11 voxels away)."""
+    e = _prepared(scroll)
+    m = e["new_to_old"]
+
+    def move(q):
+        p = q @ m[:, :3].T + m[:, 3]
+        todo = np.arange(len(p))
+        for n in range(_BACK_ROUNDS):                  # each round leaves a hundredth of the error or less ...
+            diff = _forward_xyz(p[todo], e) - q[todo]
+            far = np.abs(diff).max(axis=1) > _BACK_ERROR
+            todo, diff = todo[far], diff[far]
+            if not len(todo):
+                break
+            # ... but by the axis of the 8.64 um scans, where the step turns fast: shorter steps settle there
+            p[todo] -= (1.0 if n < 8 else 0.5) * diff @ m[:, :3].T
+        p[:, 2] = _unmended_z(p[:, 2], e)
+        return p
+    return _by_parts(points_zyx, move)
 
 
 def transform_normals(normals_zyx, scroll: str, back: bool = False) -> np.ndarray:
-    """Transport (N, 3) unit surface normals in (z, y, x) by the inverse-transpose of the linear part
-    `old_to_new[:3, :3]` (re-normalised to unit length)."""
-    e = info(scroll)["fine"]
+    """Transport (N, 3) unit surface normals in (z, y, x) by the inverse-transpose of the linear part of the move
+    (the source's matrix alone), re-normalised to unit length."""
     n = np.asarray(normals_zyx, dtype=np.float64)
     if n.ndim != 2 or n.shape[1] != 3:
         raise ValueError(f"expected (N, 3) array of normals_zyx, got shape {n.shape}")
-    if len(n) == 0:
-        return n.copy()
-    ok = np.isfinite(n).all(axis=1)
+    new_to_old_m = _prepared(scroll)["new_to_old"][:, :3]
+    op = np.linalg.inv(new_to_old_m) if back else new_to_old_m
     out = np.full_like(n, np.nan)
-    if np.any(ok):
-        m = np.asarray(e["old_to_new"], dtype=np.float64)[:, :3]
-        op = m if back else np.linalg.inv(m)
-        n_xyz = n[ok, ::-1] @ op
-        norm = np.linalg.norm(n_xyz, axis=1, keepdims=True)
-        good = norm[:, 0] > 0.0
-        n_unit = np.full_like(n_xyz, np.nan)
-        n_unit[good] = n_xyz[good] / norm[good]
-        out[ok] = n_unit[:, ::-1]
+    ok = np.isfinite(n).all(axis=1)
+    n_xyz = n[ok, ::-1] @ op
+    norm = np.linalg.norm(n_xyz, axis=1, keepdims=True)
+    good = norm[:, 0] > 0.0
+    n_unit = np.full_like(n_xyz, np.nan)
+    n_unit[good] = n_xyz[good] / norm[good]
+    out[ok] = n_unit[:, ::-1]
     return out
 
 
@@ -302,6 +356,11 @@ def _check_level_and_frame(table: pa.Table, want_vctomo: bool) -> None:
     if LEVEL_KEY in meta:
         raise ValueError("vctomo transforms are defined in level-0 voxels: convert before calling rescale()")
     frame = meta.get(VOLUME_FRAME_KEY)
+    made_with = meta.get(VCTOMO_COMMIT_KEY)
+    if not want_vctomo and made_with is not None and made_with != source()["commit"].encode():
+        raise ValueError(
+            f"these rows were moved with the transforms of vctomo-align {made_with.decode()[:8]}, this version holds "
+            f"{source()['commit'][:8]}: load them again from the original files, or go back with the version that moved them")
     if want_vctomo and frame == b"vctomo":
         raise ValueError("table is already in vctomo-pag1000 coordinates")
     if not want_vctomo and frame == b"original":

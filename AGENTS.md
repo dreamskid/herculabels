@@ -108,7 +108,7 @@
   0139, 0211, 0343, 0343P, 0358, 0814, 1447) load in that scan's voxels with
   `query.load(root, scroll=..., volume="vctomo")`: `volume` then names the new scan and `source_volume` the original
   one; the files are not changed, and `vctomo.from_vctomo(rows)` goes back. Points and normals are moved with the
-  transforms of AndreasHad04/vctomo-align (MIT licence; the commit is in `herculabel/vctomo_transforms.json`).
+  transforms of HARMOS, AndreasHad04/vctomo-align (files of 2026-12-25; MIT licence; the commit is in `herculabel/vctomo_transforms.json`).
   `prize_3d` holds only below the reserved top third of both the original and the new scan. A scroll, a zone or a
   series without such a scan raises; a call that names none loads the eight scrolls and warns with the names of the
   others. Sheet geometry and `ink_depth_vx` stay the measurements made on the original scan.

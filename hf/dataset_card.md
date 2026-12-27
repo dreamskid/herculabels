@@ -153,7 +153,8 @@ The 3D rows of the eight scrolls that were reconstructed again on 2026-12-23 (`v
 0139, 0211, 0343, 0343P, 0358, 0814 and 1447) load in the new scan's voxels with
 `query.load(root, scroll="PHerc0814", volume="vctomo")`; the files here stay on the original scans, and `prize_3d`
 then holds only below the reserved top third of both scans. The move uses the transforms of
-[AndreasHad04/vctomo-align](https://github.com/AndreasHad04/vctomo-align) by Andreas Hadjinicolaou (MIT licence).
+HARMOS (files of 2026-12-25), [AndreasHad04/vctomo-align](https://github.com/AndreasHad04/vctomo-align) by Andreas
+Hadjinicolaou (MIT licence).
 Details in the repository's README (« Use »).
 
 The letters read on the canvases (<!-- LETTERS -->453 human-placed on eight scrolls, plus 519 AI-placed on PHerc. 1667<!-- /LETTERS -->, one row per sign, box in canvas pixels) are under

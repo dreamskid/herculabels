@@ -8,6 +8,7 @@ import tempfile
 import unittest
 import warnings
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 import pyarrow as pa
@@ -156,10 +157,10 @@ class TestVctomoMath(unittest.TestCase):
         for idx, m in enumerate(ms):
             z_before = VT.old_to_new(np.array([[m - 1.0, cy, cx]]), "PHerc0211")[0, 0]
             z_after = VT.old_to_new(np.array([[float(m), cy, cx]]), "PHerc0211")[0, 0]
-            self.assertAlmostEqual(z_after - z_before, 2.0 * info["fine"]["old_to_new"][2][2], delta=0.05)
+            self.assertAlmostEqual(z_after - z_before, 2.0 / info["transformation_matrix"][2][2], delta=0.05)
 
-    def test_spiral_wrap_continuity_and_roundtrip(self):
-        """On 8.64 um spiral scrolls, round-trip stays accurate right across the spiral phase wrap."""
+    def test_roundtrip_all_round_the_turn(self):
+        """On the 8.64 um scrolls the way back is exact all round a turn, across the step between two rounds."""
         for sc in ("PHerc0009B", "PHerc0343", "PHerc0343P", "PHerc1447"):
             info = VT.info(sc)
             cx, cy = info["fine"]["centre"][:2]
@@ -174,6 +175,36 @@ class TestVctomoMath(unittest.TestCase):
             back_pts = VT.new_to_old(new_pts, sc)
             self.assertLess(float(np.linalg.norm(back_pts - pts, axis=1).max()), 1e-6, sc)
 
+    def test_way_back_near_the_axis_and_across_parts(self):
+        """The way back holds from 0.8 voxel off the axis on, near which the step of the 8.64 um scans turns fastest, and a long
+        list moved in parts gives what each point gives alone, a point that is not finite staying nan in its place."""
+        angles = np.linspace(0.0, 2.0 * np.pi, 500, endpoint=False)
+        for sc in ("PHerc0009B", "PHerc0343", "PHerc0343P", "PHerc1447"):
+            cx, cy = VT.info(sc)["fine"]["centre"]
+            for r in (0.8, 1.0, 5.0):
+                pts = np.column_stack([np.linspace(1500.0, 3500.0, 500), cy + r * np.sin(angles), cx + r * np.cos(angles)])
+                back = VT.new_to_old(VT.old_to_new(pts, sc), sc)
+                self.assertLess(float(np.linalg.norm(back - pts, axis=1).max()), 1e-3, f"{sc} radius {r}")
+        rng = np.random.default_rng(3)
+        pts = rng.uniform(1500.0, 3500.0, (300, 3))
+        pts[123] = np.nan
+        whole = VT.old_to_new(pts, "PHerc0814")
+        kept = VT._PART
+        try:
+            VT._PART = 7
+            np.testing.assert_array_equal(VT.old_to_new(pts, "PHerc0814"), whole)
+        finally:
+            VT._PART = kept
+        self.assertTrue(np.isnan(whole[123]).all())
+        self.assertTrue(np.isfinite(np.delete(whole, 123, 0)).all())
+
+    def test_a_record_of_another_model_is_refused(self):
+        rec = json.loads(json.dumps(VT.info("PHerc0814")))
+        rec["fine"]["version"] = 1
+        with mock.patch.object(VT, "info", return_value=rec), mock.patch.dict(VT._PREPARED, clear=True):
+            with self.assertRaisesRegex(ValueError, "version"):
+                VT.old_to_new([[3000.0, 2000.0, 2000.0]], "PHerc0814")
+
     def test_normals_unit_length_and_roundtrip(self):
         rng = np.random.default_rng(11)
         raw = rng.normal(size=(100, 3))
@@ -185,50 +216,50 @@ class TestVctomoMath(unittest.TestCase):
             self.assertLess(float(np.linalg.norm(n_back - unit, axis=1).max()), 1e-6, sc)
 
     def test_golden_reference_points_and_normals_without_upstream(self):
-        """Hard-coded reference outputs computed with upstream AndreasHad04/vctomo-align (commit e771829b)
-        at asymmetric off-centre points across all 8 scrolls, catching spiral, cubic, x/y swap, missing-slice,
+        """Hard-coded reference outputs computed with upstream AndreasHad04/vctomo-align (commit ab5b5635)
+        at asymmetric off-centre points across all 8 scrolls, catching view, step, grid, x/y swap, missing-slice,
         and normal-direction regressions even in CI without a vctomo-align checkout."""
         n_diag = np.array([[1.0, 1.0, 1.0]], dtype=np.float64) / np.sqrt(3.0)
         golden = {
             "PHerc0009B": (
                 [[2345.25, 2817.5, 5768.75], [5123.75, 5338.25, 3187.5]],
-                [[2321.139064, 2817.309379, 5767.903082], [5111.514037, 5338.152123, 3187.971211]],
-                [0.57586810, 0.57818383, 0.57799601],
+                [[2322.695252, 2817.960237, 5768.369478], [5110.405081, 5337.787774, 3187.728434]],
+                [0.57598956, 0.57806058, 0.57799827],
             ),
             "PHerc0139": (
                 [[2345.25, 2209.5, 5160.75], [5123.75, 4730.25, 2579.5]],
-                [[2349.554004, 2211.577260, 5160.959047], [5135.463551, 4732.327351, 2580.240858]],
-                [0.57636361, 0.57789855, 0.57778738],
+                [[2349.662094, 2211.821293, 5160.825642], [5135.119181, 4732.331437, 2580.608495]],
+                [0.57635482, 0.57786175, 0.57783295],
             ),
             "PHerc0211": (
                 [[2345.25, 2873.0, 5824.25], [5123.75, 5393.75, 3243.0]],
-                [[2349.874374, 2873.595396, 5824.136785], [5136.826538, 5394.004007, 3243.505041]],
-                [0.57631526, 0.57785406, 0.57788010],
+                [[2349.751765, 2873.522042, 5824.903436], [5136.745630, 5394.258008, 3243.541170]],
+                [0.57626854, 0.57790507, 0.57787568],
             ),
             "PHerc0343": (
                 [[2345.25, 3196.5, 6147.75], [5123.75, 5717.25, 3566.5]],
-                [[2296.087624, 3196.853334, 6147.204080], [5084.292571, 5716.976959, 3566.642403]],
-                [0.57594588, 0.57810710, 0.57799527],
+                [[2296.148704, 3196.931279, 6147.326453], [5083.952742, 5716.774180, 3566.651466]],
+                [0.57601124, 0.57799573, 0.57804151],
             ),
             "PHerc0343P": (
                 [[2345.25, 1427.5, 4378.75], [3210.75, 3948.25, 1797.5]],
-                [[2337.991972, 1427.397301, 4378.809079], [3206.991083, 3948.316312, 1797.395680]],
-                [0.57602176, 0.57813054, 0.57789620],
+                [[2338.530221, 1428.209002, 4377.673969], [3207.515667, 3950.255113, 1797.279572]],
+                [0.57609668, 0.57797479, 0.57797730],
             ),
             "PHerc0358": (
                 [[2345.25, 2790.5, 5741.75], [5123.75, 5311.25, 3160.5]],
-                [[2315.537929, 2790.451976, 5741.447985], [5100.697591, 5311.341527, 3160.530820]],
-                [0.57635392, 0.57783151, 0.57786409],
+                [[2315.214207, 2790.710862, 5741.470891], [5100.752668, 5311.411563, 3160.518630]],
+                [0.57628442, 0.57784727, 0.57791764],
             ),
             "PHerc0814": (
                 [[2345.25, 1791.0, 4742.25], [5123.75, 4311.75, 2161.0]],
-                [[2300.757016, 1792.621718, 4744.377187], [5086.534745, 4314.447439, 2162.085121]],
-                [0.57653325, 0.57772609, 0.57779060],
+                [[2300.791775, 1792.730323, 4744.349039], [5086.542969, 4314.696201, 2161.995884]],
+                [0.57653502, 0.57773597, 0.57777895],
             ),
             "PHerc1447": (
                 [[2345.25, 3070.5, 6021.75], [5123.75, 5591.25, 3440.5]],
-                [[2273.882027, 3070.501377, 6021.660342], [5062.349164, 5591.269850, 3440.510564]],
-                [0.57604302, 0.57798098, 0.57802459],
+                [[2273.918853, 3070.723145, 6021.695946], [5062.014753, 5591.040713, 3440.443834]],
+                [0.57604929, 0.57798329, 0.57801603],
             ),
         }
         self.assertEqual(set(golden), EXPECTED_SCROLLS)
@@ -330,6 +361,30 @@ class TestVctomoTableAndGuards(unittest.TestCase):
             VT.to_vctomo(moved, cat=cat)
         with self.assertRaises(ValueError):
             VT.to_vctomo(Q.rescale(t_ok, level=2), cat=cat)
+
+    def test_rows_moved_with_other_transforms_are_not_taken_back(self):
+        """Rows moved by an earlier version sit elsewhere: going back with these transforms would misplace them."""
+        cat = C.load()
+        moved = VT.to_vctomo(R.from_rows(cat, [{
+            "scroll": "PHerc0814", "volume": "20250804134230", "scribble_id": "x", "label": "ink",
+            "grown": False, "parent_id": "", "canvas": "c", "category": "fine_scan_transfer",
+            "zone": "stos_pherc0814", "points_zyx": [[3000.0, 2000.0, 2000.0]], "normals_zyx": [],
+        }]), cat=cat)
+        self.assertEqual(moved.schema.metadata[VT.VCTOMO_COMMIT_KEY], VT.source()["commit"].encode())
+        old = moved.replace_schema_metadata({**moved.schema.metadata,
+                                             VT.VCTOMO_COMMIT_KEY: b"e771829b7355ae2d95c23f268a18f14f9f710162"})
+        with self.assertRaisesRegex(ValueError, "e771829b"):
+            VT.from_vctomo(old, cat=cat)
+        self.assertEqual(VT.from_vctomo(moved, cat=cat).num_rows, 1)
+        with tempfile.TemporaryDirectory() as td:                       # written and read again: still told apart
+            for name, t in (("new", moved), ("old", old)):
+                pq.write_table(t, Path(td) / f"{name}.parquet")
+            self.assertEqual(VT.from_vctomo(pq.read_table(Path(td) / "new.parquet"), cat=cat).num_rows, 1)
+            with self.assertRaisesRegex(ValueError, "e771829b"):
+                VT.from_vctomo(pq.read_table(Path(td) / "old.parquet"), cat=cat)
+        # rows that do not say what moved them (drawn on the new scan, say) are taken
+        bare = moved.replace_schema_metadata({k: v for k, v in moved.schema.metadata.items() if k != VT.VCTOMO_COMMIT_KEY})
+        self.assertEqual(VT.from_vctomo(bare, cat=cat).num_rows, 1)
 
     def test_grand_prize_dual_guard_both_directions(self):
         """A GP row is prize_3d=True on vctomo ONLY if it passes BOTH the official old guard AND the new guard."""
@@ -553,12 +608,12 @@ class TestDocumented(unittest.TestCase):
             text = (self.ROOT / name).read_text()
             self.assertIn("AndreasHad04/vctomo-align", text, name)
         for name in ("README.md", "hf/dataset_card.md"):
-            self.assertIn("Andreas Hadjinicolaou", (self.ROOT / name).read_text(), name)
+            self.assertIn("Andreas Hadjinicolaou", " ".join((self.ROOT / name).read_text().split()), name)
 
-    def test_the_readme_gives_the_spiral_s_effect_on_normals_as_measured_on_every_point(self):
+    def test_the_readme_names_the_transforms_shipped(self):
         text = (self.ROOT / "README.md").read_text()
-        self.assertIn("up to 2.6 deg near the scroll axis on PHerc. 0343P", text)
-        self.assertNotIn("finite-difference", text)
+        self.assertIn(VT.source()["commit"], text)
+        self.assertNotIn("e771829b7355ae2d95c23f268a18f14f9f710162", text)
 
     def test_the_eight_scrolls_named_in_the_texts_are_those_of_the_transforms(self):
         for name in ("AGENTS.md", "hf/dataset_card.md"):
