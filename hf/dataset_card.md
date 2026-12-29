@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.29.3** · latest change: [df894e6](https://github.com/dreamskid/herculabels/commit/df894e6) Viewer 2026.12.29.3<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.29.3** · latest change: [1a49d6b](https://github.com/dreamskid/herculabels/commit/1a49d6b) Records: the licence of pherc0257_aranke as the announcement states it, Reader V4 among the models of H127 and H78<!-- /RELEASE -->
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans. Labels that exist
 only on another scan (PHerc. Paris 4 and PHerc. 1667 at 2.40 µm, PHerc. 0172 at 7.91 µm) sit on shelves of their own,
