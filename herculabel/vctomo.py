@@ -381,8 +381,9 @@ def _prize_flags_vec(cat: dict, scrolls_list, zones_list, lengths: np.ndarray, p
         z = zones.get(zones_list[i])
         if z is None or z.get("reserved_model") != "no":
             ok[i] = False
-            why[i] = (f"model behind the labels not cleared of the reserved thirds ({z.get('reserved_model')})" if z
-                      else "unknown zone")
+            why[i] = ("unknown zone" if not z else
+                      "a model behind the labels was trained on a reserved third (yes)" if z.get("reserved_model") == "yes"
+                      else f"model behind the labels not cleared of the reserved thirds ({z.get('reserved_model')})")
             continue
         sc = scrolls_list[i]
         if sc not in cat["volumes"]:

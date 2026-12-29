@@ -100,7 +100,8 @@
   `checks/hand_checks.parquet` (`query.checks(root)`). A score, or two models agreeing, is not a mode. To train on
   what a person stands behind: `modes=["sure_human", "sure_model"]`.
 - Letter checks: a contribution that comes with its ink map is measured letter box by letter box, the share of the
-  drawn ink where the map shows none (`checks/letter_checks.parquet`, `query.letter_checks(root)`,
+  drawn ink where the map shows none, or of the length of its strokes where the pen is wider than the ink
+  (`measured_on` = `stroke_middle`) (`checks/letter_checks.parquet`, `query.letter_checks(root)`,
   `ink_beyond_map_share`; a measure of where the drawing lies, not a verdict on the reading). Rows of a letter above
   20 % are `not_sure` and NOT loaded unless `max_ink_beyond_map` is raised or set to None; leave the default to train
   on sure labels. `query.letter_check_counts(root)` says how many letters that leaves out.
