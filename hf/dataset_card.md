@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.29.1** · latest change: [e742d0c](https://github.com/dreamskid/herculabels/commit/e742d0c) Letters: a box and letter proposed by AI models and accepted by eye have their own origin, proposed_by_ai_accepted_by_eye<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.29.1** · latest change: [06fed2d](https://github.com/dreamskid/herculabels/commit/06fed2d) Version 2026.12.29.1: 21 letters of PHerc. 1447 on Forrest's unwrap and ink maps, accepted by eye (4 canvases, 296 rows)<!-- /RELEASE -->
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans. Labels that exist
 only on another scan (PHerc. Paris 4 and PHerc. 1667 at 2.40 µm, PHerc. 0172 at 7.91 µm) sit on shelves of their own,
