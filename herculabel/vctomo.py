@@ -62,11 +62,11 @@ def scrolls() -> Tuple[str, ...]:
 
 
 def info(scroll: str) -> dict:
-    """Transform record for one scroll; ValueError when the scroll has no vctomo-pag1000 scan."""
+    """Transform record for one scroll; ValueError when HercuLabels holds none for the scroll."""
     sc = _data()["scrolls"]
     if scroll not in sc:
         raise ValueError(
-            f"{scroll} has no 2026-12-23 vctomo-pag1000 reconstruction; "
+            f"{scroll} has no 2026-12-23 vctomo-pag1000 transform in HercuLabels; "
             f"available scrolls: {list(sorted(sc))}"
         )
     return sc[scroll]

@@ -111,7 +111,7 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
     measured (FileNotFoundError naming what to fetch): its letters drawn off the map could not be left out.
     volume: "original" (default: the native scans on disk) or "vctomo" (transform the 8 scrolls that have a
     2026-12-23 vctomo-pag1000 reconstruction into those scans via `vctomo.to_vctomo`, leaving the files on disk
-    untouched; raises ValueError if an explicitly requested scroll, zone or series has no vctomo-pag1000 scan, and
+    untouched; raises ValueError if an explicitly requested scroll, zone or series has no vctomo-pag1000 transform here, and
     warns listing the omitted scrolls when called without `scroll` or `zones`)."""
     if volume not in ("original", "vctomo"):
         raise ValueError(f"unknown volume {volume!r}; expected 'original' or 'vctomo'")
@@ -133,7 +133,7 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
         vt_scrolls = set(VT.scrolls())
         if scroll is not None and scroll not in vt_scrolls:
             raise ValueError(
-                f"{scroll} has no 2026-12-23 vctomo-pag1000 reconstruction; "
+                f"{scroll} has no 2026-12-23 vctomo-pag1000 transform in HercuLabels; "
                 f"available scrolls: {list(VT.scrolls())}"
             )
         if named:
@@ -142,7 +142,7 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
             if bad_z:
                 bad_s = sorted({zmap[z]["scroll"] for z in bad_z})
                 raise ValueError(
-                    f"zone(s) {bad_z} lie on scroll(s) {bad_s} with no 2026-12-23 vctomo-pag1000 reconstruction; "
+                    f"zone(s) {bad_z} lie on scroll(s) {bad_s} with no 2026-12-23 vctomo-pag1000 transform in HercuLabels; "
                     f"available scrolls: {list(VT.scrolls())}"
                 )
     if documented_only:
@@ -168,7 +168,7 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
         if skipped:
             kept = sorted({zmap[f["zone"]]["scroll"] for f in selected})
             warnings.warn(
-                f"volume='vctomo': omitting scroll(s) without a 2026-12-23 vctomo-pag1000 reconstruction "
+                f"volume='vctomo': omitting scroll(s) without a 2026-12-23 vctomo-pag1000 transform in HercuLabels "
                 f"({', '.join(skipped)}); loading {', '.join(kept) or 'none'}.",
                 UserWarning,
                 stacklevel=2,

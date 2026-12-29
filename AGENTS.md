@@ -105,8 +105,8 @@
   20 % are `not_sure` and NOT loaded unless `max_ink_beyond_map` is raised or set to None; leave the default to train
   on sure labels. `query.letter_check_counts(root)` says how many letters that leaves out.
   Download `checks/*` with any zone's rows: a load of a measured zone raises on a copy of the data without the table.
-- Reconstructed scans: the 3D rows of the eight scrolls that have a `vctomo-pag1000` scan of 2026-12-23 (PHerc. 0009B,
-  0139, 0211, 0343, 0343P, 0358, 0814, 1447) load in that scan's voxels with
+- Reconstructed scans: the 3D rows of eight scrolls that have a `vctomo-pag1000` scan of 2026-12-23 (PHerc. 0009B,
+  0139, 0211, 0343, 0343P, 0358, 0814, 1447; not yet 0257 and 1218, which have one too) load in that scan's voxels with
   `query.load(root, scroll=..., volume="vctomo")`: `volume` then names the new scan and `source_volume` the original
   one; the files are not changed, and `vctomo.from_vctomo(rows)` goes back. Points and normals are moved with the
   transforms of HARMOS, AndreasHad04/vctomo-align (files of 2026-12-25; MIT licence; the commit is in `herculabel/vctomo_transforms.json`).

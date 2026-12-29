@@ -1,6 +1,6 @@
 # HercuLabels
 
-**Version 2026.12.29.1.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
+**Version 2026.12.29.2.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans; labels that exist only on a 2.40 µm or a 7.91 µm scan sit on shelves of their own. The sets not converted yet are listed below with their links.
 
@@ -467,14 +467,16 @@ A row is allowed (`prize_3d = true`) when both of these hold:
 The two other values of `reserved_model` never allow a row. `not recorded`: which model the labels rest on, or what
 that model was trained on, is not established by what the source publishes. `yes`: a model behind the labels was
 trained on a reserved third, on its author's word or on its own record; in this release, the labels lifted from an
-ensemble map one of whose models was pretrained on surfaces of reserved regions. Where an author answered since a
+ensemble map one of whose models was pretrained on surfaces of reserved regions, and the two PHerc. 1545 zones
+`tschudi_pherc1545_h127` and `tschudi_pherc1545_h78`, whose ink was proposed by readers tuned on pages of that scroll's
+reserved third. Where an author answered since a
 zone was first described, the evidence gives the dated answer and what the zone stood as before; the annotations of
 that zone get a new version (`provenance`, see [Versions](#versions)), and the rows written before stay under
 `versions/`.
 
 A row that is not allowed stays in the library, with the reason, and is public; `load(..., prize_3d=True)` never
 returns it. On PHerc. 0358, for example, the parts of three annotations that reach the reserved third stay readable
-but out of every 3D-prize selection. A row is one stroke: a stroke that crosses the guard is left out whole.
+but out of every 3D-prize selection, and no row of PHerc. 0257 is allowed. A row is one stroke: a stroke that crosses the guard is left out whole.
 
 On the 2D shelf, each canvas of a Grand Prize scroll carries `prize_3d.png`: white where the surface under the pixel
 lies below the guard at every surrounding grid point and the zone's model is cleared. A 2D selection for the 3D prize
@@ -891,7 +893,8 @@ on PHerc. 0343 the hand strokes do not draw γ and ι, and the note of each such
 
 The viewer shows each letter three ways: the CT at the written face, the library's ink over it, and the author's own
 ink map, a picture only (no label is read from it): the map the letter was read on where the source publishes it
-(PHerc. 0211, 0846B, 0358, and David de Meij's PHerc. 0306B canvases); on Warner-Bodill's PHerc. 0306B their « TRACE v3B x A » product map; on PHerc. 0343 the
+(PHerc. 0211, 0257, 0846B, 0358, 1218, 1447, The Garden Variety's PHerc. 1545, and David de Meij's PHerc. 0306B canvases); on
+David de Meij's PHerc. 0257 canvases a comparison map he chose, not always the map he drew on; on Warner-Bodill's PHerc. 0306B their « TRACE v3B x A » product map; on PHerc. 0343 the
 four-model ensemble of Erwin Nieuwlaar's figure, recovered from its overlay; on PHerc. 0846A the Chens' product
 composite of four models, published on their sheet PRIZESHEET_11_16 and carried through 3D onto the labelled sheet
 PRIZESHEET_11_19. For the AI-placed boxes of PHerc. 1667 the map is the team's ink map they were placed on, and the ink
@@ -1032,9 +1035,10 @@ to the edge.
   rescaled or moved raises `ValueError`.
 
 **Reconstructed scans (`vctomo-pag1000`, 2026-12-23).** On 2026-12-23 the Vesuvius Challenge published new
-`vctomo-pag1000` reconstructions (Zarr v3, `0/zarr.json`) for 19 scans, 8 of which carry annotations in HercuLabels
-(`PHerc0009B`, `PHerc0139`, `PHerc0211`, `PHerc0343`, `PHerc0343P`, `PHerc0358`, `PHerc0814`, `PHerc1447`; the other
-scrolls in the library have no `vctomo-pag1000` scan). Original files on disk remain unchanged on their native prize
+`vctomo-pag1000` reconstructions (Zarr v3, `0/zarr.json`) for 19 scans. HercuLabels moves the annotations of eight
+scrolls onto them (`PHerc0009B`, `PHerc0139`, `PHerc0211`, `PHerc0343`, `PHerc0343P`, `PHerc0358`, `PHerc0814`,
+`PHerc1447`); PHerc. 0257 and 1218 have such a scan too, and their annotations are not moved in this release; the other
+scrolls in the library have none. Original files on disk remain unchanged on their native prize
 scans. Passing `volume="vctomo"` to `query.load` (or calling `herculabel.vctomo.to_vctomo` / `from_vctomo`) moves
 `points_zyx` and `normals_zyx` on the fly using the whole model of HARMOS,
 [AndreasHad04/vctomo-align](https://github.com/AndreasHad04/vctomo-align) (MIT licence, commit `ab5b5635`, the files of
