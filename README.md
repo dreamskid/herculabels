@@ -76,7 +76,7 @@ Scan 20250821151750, 9.36 µm, 113 keV; 9 canvases, 603 rows, 0 allowed for the 
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
-| `pherc0257_aranke` | Priyank Aranke | read_letters | 1 | 81 | 0 | inferred |  | not stated; published under the First Letters open-source rule |
+| `pherc0257_aranke` | Priyank Aranke | read_letters | 1 | 81 | 0 | inferred |  | CC BY-NC 4.0 |
 | `pherc0257_demeij_hand` | David de Meij | hand_strokes | 8 | 522 | 0 | not recorded |  | CC BY-NC 4.0 |
 
 ### PHerc. 0306B
@@ -927,7 +927,7 @@ A box shows where the letter is read; it is not a stroke label. The ink under it
 on PHerc. 0343 the hand strokes do not draw γ and ι, and the note of each such row says so.
 
 The viewer shows each letter three ways: the CT at the written face, the library's ink over it, and the author's own
-ink map, a picture only (no label is read from it): the map the letter was read on where the source publishes it
+ink map, shown as a picture: the map the letter was read on where the source publishes it
 (PHerc. 0211, 0257, 0846B, 0358, 1218, 1447, The Garden Variety's PHerc. 1545, and David de Meij's PHerc. 0306B canvases); on
 David de Meij's PHerc. 0257 canvases a comparison map he chose, not always the map he drew on; on Warner-Bodill's PHerc. 0306B their « TRACE v3B x A » product map; on PHerc. 0343 the
 four-model ensemble of Erwin Nieuwlaar's figure, recovered from its overlay; on PHerc. 0846A the Chens' product
@@ -935,7 +935,7 @@ composite of four models, published on their sheet PRIZESHEET_11_16 and carried 
 PRIZESHEET_11_19. For the AI-placed boxes of PHerc. 1667 the map is the team's ink map they were placed on, and the ink
 drawn over the CT is that map at 128 or more.
 
-<!-- INKMAPS -->Every canvas in the viewer carries an ink map (377 of 377), a picture only (no label is read from it): 147 published by the label's author (11 on the 8.64 um scans and 117 on the 9.36 um scans, plus 19 official 2.40 um canonical maps of PHerc. 1667 and PHerc. Paris 4 from the Vesuvius Challenge open-data bucket), 2 Vesuvius Challenge team ink maps on PHerc. 0172 (`timesformer_scroll5_november19`, CC BY-NC 4.0, published on the same segments), and 228 preview readings rendered for the viewer and named as such above the picture and in its details: a Vesuvius Studio reading (`studio_softloss`, Priyank Aranke; weights and maps CC BY-NC 4.0) on 36 canvases, and a Reader V4 reading (`domenicor046/reader-v4`, MIT) on 192 canvases (8 hand-labelled canvases plus all 184 `studio_*` patches).<!-- /INKMAPS --> A reader takes the CT planes in one order or
+<!-- INKMAPS -->Every canvas in the viewer carries an ink map (377 of 377), shown as a picture (a zone whose ink was taken from a map, or tightened onto one, says so in its note): 147 published by the label's author (11 on the 8.64 um scans and 117 on the 9.36 um scans, plus 19 official 2.40 um canonical maps of PHerc. 1667 and PHerc. Paris 4 from the Vesuvius Challenge open-data bucket), 2 Vesuvius Challenge team ink maps on PHerc. 0172 (`timesformer_scroll5_november19`, CC BY-NC 4.0, published on the same segments), and 228 preview readings rendered for the viewer and named as such above the picture and in its details: a Vesuvius Studio reading (`studio_softloss`, Priyank Aranke; weights and maps CC BY-NC 4.0) on 36 canvases, and a Reader V4 reading (`domenicor046/reader-v4`, MIT) on 192 canvases (8 hand-labelled canvases plus all 184 `studio_*` patches).<!-- /INKMAPS --> A reader takes the CT planes in one order or
 the other; the order shown is the one where the annotated strokes stand out most from the blank beside them
 (`reading_source`, `reading_order` and `reading_contrast` in the canvas's `canvas.json` under `pictures/`).
 

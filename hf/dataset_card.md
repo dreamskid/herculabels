@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.29.3** · latest change: [6fa82d8](https://github.com/dreamskid/herculabels/commit/6fa82d8) Version 2026.12.29.3: the ink of zones H127 and H78 of PHerc. 1545 drawn tighter, on the ink map<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.29.3** · latest change: [df894e6](https://github.com/dreamskid/herculabels/commit/df894e6) Viewer 2026.12.29.3<!-- /RELEASE -->
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans. Labels that exist
 only on another scan (PHerc. Paris 4 and PHerc. 1667 at 2.40 µm, PHerc. 0172 at 7.91 µm) sit on shelves of their own,
@@ -176,4 +176,4 @@ them.
 CC BY-NC 4.0. The data derive from the Vesuvius Challenge open data and from the sources named per zone in
 `catalogue.json`, each under its own licence. Credit the authors of each zone you use.
 
-<!-- INKMAPS -->Ink maps under `pictures/`: all 377 viewer canvases carry an ink map (a picture only; no label is read from it): 147 published by the label's author (11 on the 8.64 µm scans and 117 on the 9.36 µm scans, plus 19 official 2.40 µm canonical maps of PHerc. 1667 and PHerc. Paris 4 from the Vesuvius Challenge open-data bucket), 2 Vesuvius Challenge team ink maps on PHerc. 0172 (`timesformer_scroll5_november19`, CC BY-NC 4.0, published on the same segments), and 228 preview readings named as such above the picture: 36 Vesuvius Studio readings (`studio_softloss`, Priyank Aranke, [vesuvius-studio-multiscroll-cpt](https://github.com/priyankaranke/vesuvius-studio-multiscroll-cpt); weights and probability maps CC BY-NC 4.0) and 192 Reader V4 readings ([domenicor046/reader-v4](https://huggingface.co/domenicor046/reader-v4), MIT; 8 hand-labelled canvases plus all 184 `studio_*` patches).<!-- /INKMAPS --> Credit these readers with the pictures.
+<!-- INKMAPS -->Ink maps under `pictures/`: all 377 viewer canvases carry an ink map (shown as a picture; a zone whose ink was taken from a map, or tightened onto one, says so in its note): 147 published by the label's author (11 on the 8.64 µm scans and 117 on the 9.36 µm scans, plus 19 official 2.40 µm canonical maps of PHerc. 1667 and PHerc. Paris 4 from the Vesuvius Challenge open-data bucket), 2 Vesuvius Challenge team ink maps on PHerc. 0172 (`timesformer_scroll5_november19`, CC BY-NC 4.0, published on the same segments), and 228 preview readings named as such above the picture: 36 Vesuvius Studio readings (`studio_softloss`, Priyank Aranke, [vesuvius-studio-multiscroll-cpt](https://github.com/priyankaranke/vesuvius-studio-multiscroll-cpt); weights and probability maps CC BY-NC 4.0) and 192 Reader V4 readings ([domenicor046/reader-v4](https://huggingface.co/domenicor046/reader-v4), MIT; 8 hand-labelled canvases plus all 184 `studio_*` patches).<!-- /INKMAPS --> Credit these readers with the pictures.

@@ -2823,7 +2823,7 @@
     "read_letters",
     "surface"
    ],
-   "licence": "not stated; published under the First Letters open-source rule",
+   "licence": "CC BY-NC 4.0",
    "urls": [
     "https://scrollprize.substack.com/p/santa-brought-letters-first-letters",
     "https://drive.google.com/drive/folders/1uxuUVz2qFVL7lHEy4dLG3fg7fedEW57V"
@@ -2837,8 +2837,8 @@
    "reserved_model": "no",
    "reserved_model_evidence": "the map of Studio alone (his README: paranke/vesuvius-814-841-9b-resunet-studio-20260926 @ d4eba91a, epoch 9; « PHerc0257 was not used to train the model »), whose training data are published (0814, 0841, 0009B) [inferred: Studio's training labels were painted with the help of four teachers, one of them PS48, whose training data are not published (see studio_pherc0814)]; the letters themselves lie in the reserved third of PHerc. 0257",
    "reserved_model_basis": "inferred",
-   "licence_spdx": "NOASSERTION",
-   "licence_notes": "not stated; published under the First Letters open-source rule",
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
    "models": [
     {
      "name": "Studio",
@@ -2985,7 +2985,7 @@
     "surface": "Yohann Tschudi"
    },
    "reserved_model": "yes",
-   "reserved_model_evidence": "ink proposed by readers fine-tuned on PHerc. 1545 by the annotator, whose training pages reach into the reserved third of the scroll; each cell was then accepted by eye. The prize page forbids any model trained on reserved data as a teacher",
+   "reserved_model_evidence": "ink proposed by readers fine-tuned on PHerc. 1545 by the annotator, whose training pages reach into the reserved third of the scroll; each cell was then accepted by eye, and the ink tightened onto Reader V4's map. The prize page forbids any model trained on reserved data as a teacher",
    "reserved_model_basis": null,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
@@ -2994,6 +2994,11 @@
      "name": "readers fine-tuned on PHerc. 1545 by the annotator",
      "used_as": "map",
      "weights": "not recorded"
+    },
+    {
+     "name": "reader-v4",
+     "used_as": "map",
+     "weights": "domenicor046/reader-v4, sha256 d3bf96b910916d0a9653aaaf11d6033cbc17b3db32c0130a56084917fab8fecb"
     }
    ],
    "models_complete": true,
@@ -3023,7 +3028,7 @@
     "surface": "Yohann Tschudi"
    },
    "reserved_model": "yes",
-   "reserved_model_evidence": "ink proposed by readers fine-tuned on PHerc. 1545 by the annotator, whose training pages reach into the reserved third of the scroll; each cell was then accepted by eye. The prize page forbids any model trained on reserved data as a teacher",
+   "reserved_model_evidence": "ink proposed by readers fine-tuned on PHerc. 1545 by the annotator, whose training pages reach into the reserved third of the scroll; each cell was then accepted by eye, and the ink tightened onto Reader V4's map. The prize page forbids any model trained on reserved data as a teacher",
    "reserved_model_basis": null,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
@@ -3032,6 +3037,11 @@
      "name": "readers fine-tuned on PHerc. 1545 by the annotator",
      "used_as": "map",
      "weights": "not recorded"
+    },
+    {
+     "name": "reader-v4",
+     "used_as": "map",
+     "weights": "domenicor046/reader-v4, sha256 d3bf96b910916d0a9653aaaf11d6033cbc17b3db32c0130a56084917fab8fecb"
     }
    ],
    "models_complete": true,
