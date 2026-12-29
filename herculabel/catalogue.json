@@ -306,6 +306,51 @@
  "prize_guard_margin_vx": 512,
  "zones": [
   {
+   "id": "pherc0841_community_hand",
+   "scroll": "PHerc0841",
+   "kind": "hand_labels",
+   "winners": "David de Meij, nataliia, Yohann, Tib - axio.nyx, Bálint Vuchetich, Stephane",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "hand_strokes",
+    "surface"
+   ],
+   "licence": "Contributor permission for HercuLabels",
+   "licence_spdx": "NOASSERTION",
+   "licence_notes": "David de Meij confirmed contributor permission for this submission. Preserve per-sign credit. No separate blanket licence asserted. Forrest ensemble and Studio previews CC BY-NC 4.0.",
+   "urls": [
+    "https://pherc0841.daviddemeij.chatgpt.site/",
+    "https://dl.ash2txt.org/community-uploads/forrest/volcomp/PHerc0841/segments/max-unroll-20261228/",
+    "https://github.com/daviddemeij/pherc0841-herculabels/releases/tag/v1"
+   ],
+   "status": "proposed",
+   "note": "Hand strokes on Forrest’s max-unroll-20261228. Individual authors and alternate readings in boxes.json. Positive ink only. Ensemble comparison, selected display model not recorded.",
+   "reserved_model": "not recorded",
+   "reserved_model_evidence": "The viewer offered Reader V3, Reader V4 and Studio. Per-label model choice and full checkpoint lineage unrecorded. Exclude from 3D Ink Prize training.",
+   "reserved_model_basis": null,
+   "models": [
+    {
+     "name": "Reader V3",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "Reader V4",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "Studio soft-loss",
+     "used_as": "guide",
+     "weights": "not recorded"
+    }
+   ],
+   "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null
+  },
+  {
    "id": "pherc0343_nieuwlaar",
    "scroll": "PHerc0343",
    "kind": "first_letters",
