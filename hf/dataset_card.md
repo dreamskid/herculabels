@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.29.2** · latest change: [a00c4cf](https://github.com/dreamskid/herculabels/commit/a00c4cf) Records: a zone whose model saw a reserved third gives that reason, as its files state it<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.29.2** · latest change: [3b215db](https://github.com/dreamskid/herculabels/commit/3b215db) Version 2026.12.29.2: the First Letters surfaces awarded for PHerc. 0257, 1218 and 1545, David de Meij's hand labels on PHerc. 0257, and zones H127 and H78 of PHerc. 1545<!-- /RELEASE -->
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans. Labels that exist
 only on another scan (PHerc. Paris 4 and PHerc. 1667 at 2.40 µm, PHerc. 0172 at 7.91 µm) sit on shelves of their own,
