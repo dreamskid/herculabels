@@ -37,7 +37,8 @@
 - Letters: `herculabel.query.letters(root, letter=..., include_alternatives=..., prize_3d=..., certainty=...,
   published_boxes_only=..., include_ai_placed=...)`, one row per sign read on a canvas (`letters/`), box `box_yx` in
   canvas pixels of `2d/` (for an AI-placed box: pixels of the team's map that `note` names, a zone with no `2d/`
-  canvas); `box_origin` says whether the box is the author's, placed by the library, or placed by AI
+  canvas); `box_origin` says whether the box is the author's, placed by the library, proposed by
+  AI models and accepted by eye (`proposed_by_ai_accepted_by_eye`: PHerc. 1447, no papyrologist), or placed by AI
   agents from a published edition (`placed_by_ai_from_edition`: PHerc. 1667, from nerln/pherc1667-letters, checked by
   no papyrologist, left out unless `include_ai_placed=True`; a letter that two segments show has one row on each, same
   `source_sign_id`; the box centre in the scan is in `note`, written x, y, z; their files sit in the model maps' zone,

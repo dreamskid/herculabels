@@ -850,14 +850,16 @@ Every letter a published reading names on a canvas of the library, one row per s
   (the author's numbered box, named by the organisers' announcement), `published_column` (the library's tight box
   around the author's tracing, inside the published letter column), `placed_from_published_figure` (the library's box,
   placed after a published figure: a word frame cut at the ink gaps, the union of two published boxes, a letter
-  drawn on the canvas, or the ink of the map under a letter of a reading typed below the image), and
+  drawn on the canvas, or the ink of the map under a letter of a reading typed below the image),
+  `proposed_by_ai_accepted_by_eye` (box and letter proposed by AI models on an ink map, then accepted one by one by eye
+  by the person `read_by` names, who is not a papyrologist: PHerc. 1447, on Forrest's unwrap and ink maps), and
   `placed_by_ai_from_edition` (boxes placed by AI agents on an ink map from a published edition, without papyrologist
   review of the boxes: left out by `query.letters` unless `include_ai_placed=True` is passed, and shown behind the
   viewer's `AI-placed` filter); `box_placed_by` names who placed it.
 
 ```python
 from herculabel import query
-query.letters(root, letter="ε")                                   # by the reading kept first (human-placed boxes)
+query.letters(root, letter="ε")                                   # by the reading kept first (AI-placed boxes left out)
 query.letters(root, letter="ε", include_alternatives=True)        # or any letter the reader allows
 query.letters(root, published_boxes_only=True)                    # boxes drawn by their author only
 query.letters(root, include_ai_placed=True)                       # also AI-placed boxes (e.g. PHerc. 1667, nerln)

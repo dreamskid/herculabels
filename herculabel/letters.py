@@ -27,6 +27,8 @@ BOX_ORIGINS = {
                                     "announcement",
     "placed_by_ai_from_edition": "placed by AI agents on an ink map from a published edition, without papyrologist "
                                  "review of the boxes",
+    "proposed_by_ai_accepted_by_eye": "box and letter proposed by AI models on an ink map, then accepted one by one by "
+                                      "eye by the person `read_by` names, who is not a papyrologist",
 }
 DRAWN_BY_AUTHOR = ("published", "published_box_linked_to_announcement")   # the box itself is its author's
 AI_PLACED = ("placed_by_ai_from_edition",)                                # excluded unless include_ai_placed=True

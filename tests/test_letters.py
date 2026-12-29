@@ -204,6 +204,14 @@ class Query(unittest.TestCase):
         self.assertEqual(L.select(t)["source_sign_id"].to_pylist(), ["1"])
         self.assertEqual(L.select(t, include_ai_placed=True)["source_sign_id"].to_pylist(), ["1", "4"])
 
+    def test_a_letter_accepted_by_eye_is_loaded_but_is_not_its_author_s_box(self):
+        origin = "proposed_by_ai_accepted_by_eye"
+        self.assertIn(origin, L.BOX_ORIGINS)
+        self.assertNotIn(origin, L.AI_PLACED)
+        t = pa.Table.from_pylist([{f.name: (origin if f.name == "box_origin" else None) for f in L.SCHEMA}], schema=L.SCHEMA)
+        self.assertEqual(L.select(t).num_rows, 1)
+        self.assertEqual(L.select(t, published_boxes_only=True).num_rows, 0)
+
     def test_published_boxes_only_never_includes_ai_placed(self):
         got = query.letters(self.root, published_boxes_only=True, include_ai_placed=True)
         self.assertEqual(got["source_sign_id"].to_pylist(), ["1", "2"])
