@@ -2774,82 +2774,6 @@
    "files_in_build": 4
   },
   {
-   "id": "tschudi_pherc1545_h127",
-   "scroll": "PHerc1545",
-   "kind": "hand_labels",
-   "winners": "Yohann Tschudi",
-   "held_out_by": null,
-   "team_split": null,
-   "categories": [
-    "model_assisted_strokes",
-    "surface"
-   ],
-   "licence": "CC BY-NC 4.0",
-   "urls": [
-    "https://huggingface.co/datasets/Dreamskid/herculabels"
-   ],
-   "status": "built",
-   "note": "zone H127 on one sheet: the written face traced by eye on native CT cuts with its two neighbouring sheets (submitted to First Letters 2026-11-11, not awarded; the papyrology team found the possible readings too tentative); ink: the clear strokes of the submitted rows where the three readers of that submission agree, and blank: the clear interlines, each cell accepted by eye (2026-11-13/14); the label file is the one the last PHerc. 1545 submission trained on (2026-12-10)",
-   "credits": {
-    "model_assisted_strokes": "Yohann Tschudi",
-    "surface": "Yohann Tschudi"
-   },
-   "reserved_model": "yes",
-   "reserved_model_evidence": "ink proposed by readers fine-tuned on PHerc. 1545 by the annotator, whose training pages reach into the reserved third of the scroll; each cell was then accepted by eye. The prize page forbids any model trained on reserved data as a teacher",
-   "reserved_model_basis": null,
-   "licence_spdx": "CC-BY-NC-4.0",
-   "licence_notes": null,
-   "models": [
-    {
-     "name": "readers fine-tuned on PHerc. 1545 by the annotator",
-     "used_as": "map",
-     "weights": "not recorded"
-    }
-   ],
-   "models_complete": true,
-   "surface_snapped": "not recorded",
-   "surface_snap_method": null,
-   "files_in_build": 1
-  },
-  {
-   "id": "tschudi_pherc1545_h78",
-   "scroll": "PHerc1545",
-   "kind": "hand_labels",
-   "winners": "Yohann Tschudi",
-   "held_out_by": null,
-   "team_split": null,
-   "categories": [
-    "model_assisted_strokes",
-    "surface"
-   ],
-   "licence": "CC BY-NC 4.0",
-   "urls": [
-    "https://huggingface.co/datasets/Dreamskid/herculabels"
-   ],
-   "status": "built",
-   "note": "zone H78 on one sheet: the written face traced by eye (final assembly of 2026-11-12); an earlier surface of this zone was submitted to First Letters (2026-10-31, not awarded); ink: clear letter forms inside boxes drawn by eye where three readers agree, and blank: the clear interlines, each cell accepted by eye (2026-11-13/14); the label file is the one the last PHerc. 1545 submission trained on (2026-12-10)",
-   "credits": {
-    "model_assisted_strokes": "Yohann Tschudi",
-    "surface": "Yohann Tschudi"
-   },
-   "reserved_model": "yes",
-   "reserved_model_evidence": "ink proposed by readers fine-tuned on PHerc. 1545 by the annotator, whose training pages reach into the reserved third of the scroll; each cell was then accepted by eye. The prize page forbids any model trained on reserved data as a teacher",
-   "reserved_model_basis": null,
-   "licence_spdx": "CC-BY-NC-4.0",
-   "licence_notes": null,
-   "models": [
-    {
-     "name": "readers fine-tuned on PHerc. 1545 by the annotator",
-     "used_as": "map",
-     "weights": "not recorded"
-    }
-   ],
-   "models_complete": true,
-   "surface_snapped": "not recorded",
-   "surface_snap_method": null,
-   "files_in_build": 1
-  },
-  {
    "id": "pherc1218_aranke",
    "scroll": "PHerc1218",
    "kind": "first_letters",
@@ -3038,6 +2962,82 @@
    "surface_snapped": "not recorded",
    "surface_snap_method": null,
    "files_in_build": 8
+  },
+  {
+   "id": "tschudi_pherc1545_h127",
+   "scroll": "PHerc1545",
+   "kind": "hand_labels",
+   "winners": "Yohann Tschudi",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "model_assisted_strokes",
+    "surface"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://huggingface.co/datasets/Dreamskid/herculabels"
+   ],
+   "status": "built",
+   "note": "zone H127 on one sheet: the written face traced by eye on native CT cuts with its two neighbouring sheets (submitted to First Letters 2026-11-11, not awarded; the papyrology team found the possible readings too tentative); ink: the clear strokes of the submitted rows where the three readers of that submission agree, and blank: the clear interlines, each cell accepted by eye (2026-11-13/14); on 2026-12-29 the ink was tightened onto Reader V4's ink map and accepted by eye; what was left out is unlabelled",
+   "credits": {
+    "model_assisted_strokes": "Yohann Tschudi",
+    "surface": "Yohann Tschudi"
+   },
+   "reserved_model": "yes",
+   "reserved_model_evidence": "ink proposed by readers fine-tuned on PHerc. 1545 by the annotator, whose training pages reach into the reserved third of the scroll; each cell was then accepted by eye. The prize page forbids any model trained on reserved data as a teacher",
+   "reserved_model_basis": null,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "readers fine-tuned on PHerc. 1545 by the annotator",
+     "used_as": "map",
+     "weights": "not recorded"
+    }
+   ],
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 1
+  },
+  {
+   "id": "tschudi_pherc1545_h78",
+   "scroll": "PHerc1545",
+   "kind": "hand_labels",
+   "winners": "Yohann Tschudi",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "model_assisted_strokes",
+    "surface"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://huggingface.co/datasets/Dreamskid/herculabels"
+   ],
+   "status": "built",
+   "note": "zone H78 on one sheet: the written face traced by eye (final assembly of 2026-11-12); an earlier surface of this zone was submitted to First Letters (2026-10-31, not awarded); ink: clear letter forms inside boxes drawn by eye where three readers agree, and blank: the clear interlines, each cell accepted by eye (2026-11-13/14); on 2026-12-29 the ink was tightened onto Reader V4's ink map and accepted by eye; what was left out is unlabelled",
+   "credits": {
+    "model_assisted_strokes": "Yohann Tschudi",
+    "surface": "Yohann Tschudi"
+   },
+   "reserved_model": "yes",
+   "reserved_model_evidence": "ink proposed by readers fine-tuned on PHerc. 1545 by the annotator, whose training pages reach into the reserved third of the scroll; each cell was then accepted by eye. The prize page forbids any model trained on reserved data as a teacher",
+   "reserved_model_basis": null,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "readers fine-tuned on PHerc. 1545 by the annotator",
+     "used_as": "map",
+     "weights": "not recorded"
+    }
+   ],
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 1
   }
  ],
  "files": [
@@ -53444,168 +53444,6 @@
    "has_vouched_blank": false
   },
   {
-   "path": "3d/9.36um/PHerc1545/tschudi_pherc1545_h127/tschudi-1545-H127.parquet",
-   "rows": 407,
-   "sha256": "8b4f2bdb488e7b102c0e79807e383e6101ac545df3178f68112b0a431aaac993",
-   "prize_3d_rows": 0,
-   "has_normals": true,
-   "rows_with_normals": 407,
-   "ink_point_spacing_vx": 2.791,
-   "rows_by_category": {
-    "model_assisted_strokes": 407
-   },
-   "rows_by_label": {
-    "ink": 81,
-    "no_ink": 326
-   },
-   "ink_depth_vx": null,
-   "normals_source": "the surface the annotation was drawn on",
-   "duplicates_removed": 0,
-   "overlaps": [],
-   "junction_stubs_removed": 0,
-   "version": null,
-   "zone": "tschudi_pherc1545_h127",
-   "written_side": -1,
-   "written_side_detail": {
-    "basis": "measured; the source does not state it",
-    "inward_share": 0.001,
-    "toward_axis_share": 0.042,
-    "measured": -1,
-    "source_states": null,
-    "points": 16446,
-    "toward_axis_voters": 0.703,
-    "axis_basis": null,
-    "per_point": {
-     "points_with_local_side": 0.989,
-     "local_plus": 0.0,
-     "local_minus": 0.989
-    }
-   },
-   "written_side_sidecar": "written_side/3d/9.36um/PHerc1545/tschudi_pherc1545_h127/tschudi-1545-H127.side.parquet",
-   "ink_depth_on_written_side": null,
-   "sheet_geometry": {
-    "surface_to_written_face_median_vx": 1.8547912240028381,
-    "share_over_3vx": 0.4298245614035088,
-    "points": 16446,
-    "packing_points": {
-     "ink": {
-      "undecided": 1144,
-      "air": 265,
-      "packed": 491
-     },
-     "blank": {
-      "undecided": 7517,
-      "air": 1079,
-      "packed": 5950
-     }
-    },
-    "packing_rows": {
-     "undecided": 77,
-     "air": 2,
-     "packed": 2
-    },
-    "ink_rows_without_normals": 0,
-    "thickness_limit_vx": 8.48,
-    "written_face_seen": 0.9912440715067493,
-    "steady": 0.3869633953544935,
-    "annotated_sheet": 0.9680773440350238,
-    "face_measured": {
-     "ink": 0.3432,
-     "blank": 0.228
-    },
-    "packed_behind_ink": {
-     "air": 930,
-     "packed": 832,
-     "unknown": 138
-    },
-    "every_point": true,
-    "sidecar": "geometry/3d/9.36um/PHerc1545/tschudi_pherc1545_h127/tschudi-1545-H127.geometry.parquet"
-   },
-   "vouched_blank_px": 488041,
-   "has_vouched_blank": true
-  },
-  {
-   "path": "3d/9.36um/PHerc1545/tschudi_pherc1545_h78/tschudi-1545-H78.parquet",
-   "rows": 116,
-   "sha256": "b1b1e81f966ec827ee7634fc183c62b4f4db6ab9fd2acafbfe007c8bf1372e5b",
-   "prize_3d_rows": 0,
-   "has_normals": true,
-   "rows_with_normals": 116,
-   "ink_point_spacing_vx": 2.845,
-   "rows_by_category": {
-    "model_assisted_strokes": 116
-   },
-   "rows_by_label": {
-    "ink": 20,
-    "no_ink": 96
-   },
-   "ink_depth_vx": null,
-   "normals_source": "the surface the annotation was drawn on",
-   "duplicates_removed": 0,
-   "overlaps": [],
-   "junction_stubs_removed": 0,
-   "version": null,
-   "zone": "tschudi_pherc1545_h78",
-   "written_side": -1,
-   "written_side_detail": {
-    "basis": "measured; the source does not state it",
-    "inward_share": 0.001,
-    "toward_axis_share": 0.0,
-    "measured": -1,
-    "source_states": null,
-    "points": 5145,
-    "toward_axis_voters": 0.898,
-    "axis_basis": null,
-    "per_point": {
-     "points_with_local_side": 0.999,
-     "local_plus": 0.0,
-     "local_minus": 0.999
-    }
-   },
-   "written_side_sidecar": "written_side/3d/9.36um/PHerc1545/tschudi_pherc1545_h78/tschudi-1545-H78.side.parquet",
-   "ink_depth_on_written_side": null,
-   "sheet_geometry": {
-    "surface_to_written_face_median_vx": 0.13463683426380157,
-    "share_over_3vx": 0.2626341463414634,
-    "points": 5145,
-    "packing_points": {
-     "ink": {
-      "undecided": 503,
-      "air": 210,
-      "packed": 254
-     },
-     "blank": {
-      "undecided": 1524,
-      "air": 926,
-      "packed": 1728
-     }
-    },
-    "packing_rows": {
-     "undecided": 19,
-     "air": 0,
-     "packed": 1
-    },
-    "ink_rows_without_normals": 0,
-    "thickness_limit_vx": 7.38,
-    "written_face_seen": 0.9961127308066083,
-    "steady": 0.5671525753158406,
-    "annotated_sheet": 0.9920310981535472,
-    "face_measured": {
-     "ink": 0.5657,
-     "blank": 0.4782
-    },
-    "packed_behind_ink": {
-     "air": 548,
-     "packed": 394,
-     "unknown": 25
-    },
-    "every_point": true,
-    "sidecar": "geometry/3d/9.36um/PHerc1545/tschudi_pherc1545_h78/tschudi-1545-H78.geometry.parquet"
-   },
-   "vouched_blank_px": 154140,
-   "has_vouched_blank": true
-  },
-  {
    "path": "3d/8.64um/PHerc1218/pherc1218_aranke/aranke-1218-feuille100.parquet",
    "rows": 59,
    "sha256": "a05d2feb6b5ca3324cbb4090fe8e2ba3695e73633a40df0a157ded75b1441e55",
@@ -54484,6 +54322,168 @@
    },
    "vouched_blank_px": 0,
    "has_vouched_blank": false
+  },
+  {
+   "path": "3d/9.36um/PHerc1545/tschudi_pherc1545_h127/tschudi-1545-H127.parquet",
+   "rows": 371,
+   "sha256": "c7f44ef1cbea8c877ce319fa886e4c6a4732428f05da3d642fb2297d2ae1db6b",
+   "prize_3d_rows": 0,
+   "has_normals": true,
+   "rows_with_normals": 371,
+   "ink_point_spacing_vx": 2.788,
+   "rows_by_category": {
+    "model_assisted_strokes": 371
+   },
+   "rows_by_label": {
+    "ink": 45,
+    "no_ink": 326
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "tschudi_pherc1545_h127",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.001,
+    "toward_axis_share": 0.039,
+    "measured": -1,
+    "source_states": null,
+    "points": 15982,
+    "toward_axis_voters": 0.705,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.991,
+     "local_plus": 0.0,
+     "local_minus": 0.991
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc1545/tschudi_pherc1545_h127/tschudi-1545-H127.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.8827229738235474,
+    "share_over_3vx": 0.43220552960484787,
+    "points": 15982,
+    "packing_points": {
+     "ink": {
+      "undecided": 801,
+      "air": 276,
+      "packed": 359
+     },
+     "blank": {
+      "undecided": 7517,
+      "air": 1079,
+      "packed": 5950
+     }
+    },
+    "packing_rows": {
+     "undecided": 42,
+     "air": 2,
+     "packed": 1
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 8.51,
+    "written_face_seen": 0.9912401451633087,
+    "steady": 0.3808659742209986,
+    "annotated_sheet": 0.9669628331873358,
+    "face_measured": {
+     "ink": 0.3928,
+     "blank": 0.228
+    },
+    "packed_behind_ink": {
+     "air": 654,
+     "packed": 653,
+     "unknown": 129
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc1545/tschudi_pherc1545_h127/tschudi-1545-H127.geometry.parquet"
+   },
+   "vouched_blank_px": 488041,
+   "has_vouched_blank": true
+  },
+  {
+   "path": "3d/9.36um/PHerc1545/tschudi_pherc1545_h78/tschudi-1545-H78.parquet",
+   "rows": 114,
+   "sha256": "4fab4abf73e48d0e79dbd45a4f676f34719b27676b489a70453d782e7036f633",
+   "prize_3d_rows": 0,
+   "has_normals": true,
+   "rows_with_normals": 114,
+   "ink_point_spacing_vx": 2.835,
+   "rows_by_category": {
+    "model_assisted_strokes": 114
+   },
+   "rows_by_label": {
+    "ink": 18,
+    "no_ink": 96
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "tschudi_pherc1545_h78",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.001,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 5058,
+    "toward_axis_voters": 0.893,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 1.0,
+     "local_plus": 0.0,
+     "local_minus": 1.0
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc1545/tschudi_pherc1545_h78/tschudi-1545-H78.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 0.13186593353748322,
+    "share_over_3vx": 0.26066256695100176,
+    "points": 5058,
+    "packing_points": {
+     "ink": {
+      "undecided": 520,
+      "air": 130,
+      "packed": 230
+     },
+     "blank": {
+      "undecided": 1524,
+      "air": 926,
+      "packed": 1728
+     }
+    },
+    "packing_rows": {
+     "undecided": 18,
+     "air": 0,
+     "packed": 0
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.35,
+    "written_face_seen": 0.9966389877421906,
+    "steady": 0.5658362989323843,
+    "annotated_sheet": 0.9930802688809807,
+    "face_measured": {
+     "ink": 0.5216,
+     "blank": 0.4782
+    },
+    "packed_behind_ink": {
+     "air": 468,
+     "packed": 391,
+     "unknown": 21
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc1545/tschudi_pherc1545_h78/tschudi-1545-H78.geometry.parquet"
+   },
+   "vouched_blank_px": 154140,
+   "has_vouched_blank": true
   }
  ],
  "model_map_files": [
@@ -60590,7 +60590,7 @@
  ],
  "totals": {
   "files": 397,
-  "rows": 263016,
+  "rows": 262978,
   "prize_3d_rows": 206840,
   "duplicates_removed": 651
  },

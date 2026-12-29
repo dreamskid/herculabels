@@ -1,6 +1,6 @@
 # HercuLabels
 
-**Version 2026.12.29.2.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
+**Version 2026.12.29.3.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans; labels that exist only on a 2.40 µm or a 7.91 µm scan sit on shelves of their own. The sets not converted yet are listed below with their links.
 
@@ -205,13 +205,13 @@ Scan 20250521151220, 8.64 µm, 116 keV; 6 canvases, 2,290 rows, 2,290 allowed fo
 
 ### PHerc. 1545
 
-Scan 20250821151648, 9.36 µm, 113 keV; 3 canvases, 651 rows, 128 allowed for the 3D prize.
+Scan 20250821151648, 9.36 µm, 113 keV; 3 canvases, 613 rows, 128 allowed for the 3D prize.
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
 | `pherc1545_garden_variety` | The Garden Variety (Otto Watson-Brown, Liam Warner, Nicola Bodill) | read_letters | 1 | 128 | 128 | inferred |  | MIT |
-| `tschudi_pherc1545_h127` | Yohann Tschudi | model_assisted_strokes | 1 | 407 | 0 | yes |  | CC BY-NC 4.0 |
-| `tschudi_pherc1545_h78` | Yohann Tschudi | model_assisted_strokes | 1 | 116 | 0 | yes |  | CC BY-NC 4.0 |
+| `tschudi_pherc1545_h127` | Yohann Tschudi | model_assisted_strokes | 1 | 371 | 0 | yes |  | CC BY-NC 4.0 |
+| `tschudi_pherc1545_h78` | Yohann Tschudi | model_assisted_strokes | 1 | 114 | 0 | yes |  | CC BY-NC 4.0 |
 
 ### PHerc. 1667
 
@@ -233,7 +233,7 @@ Scan 20260411134726, 2.40 µm, 78 keV; 9 canvases, 35,402 rows, 35,402 allowed f
 | `organisers_2um_phercparis4` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_labels | 8 | 33,566 | 33,566 | inferred |  | CC BY-NC 4.0 |
 | `stos_2um_phercparis4` | Vesuvius Challenge team (stos labels) | fine_scan_labels | 1 | 1,836 | 1,836 | documented |  | MIT |
 
-**8.64 um prize scans: 72 canvases, 42,287 rows, 23,072 allowed for the 3D prize. 9.36 um prize scans: 302 canvases, 152,450 rows, 120,878 allowed for the 3D prize. 2.40 um scans (separate shelf): 21 canvases, 62,890 rows. 7.91 um scan (separate shelf): 2 canvases, 5,389 rows. Model maps (loaded only when asked): 70 segments, 1,326,278 rows.**
+**8.64 um prize scans: 72 canvases, 42,287 rows, 23,072 allowed for the 3D prize. 9.36 um prize scans: 302 canvases, 152,412 rows, 120,878 allowed for the 3D prize. 2.40 um scans (separate shelf): 21 canvases, 62,890 rows. 7.91 um scan (separate shelf): 2 canvases, 5,389 rows. Model maps (loaded only when asked): 70 segments, 1,326,278 rows.**
 <!-- /ZONES -->
 
 Published annotations not converted yet, with links:
@@ -298,7 +298,7 @@ in one of them. The labels each holds in this release (the model maps are counte
 | Shelf | `query.load(series=...)` | Scan | Scrolls | Files | Rows | Ink rows | Blank rows | Allowed for the 3D prize | Letters |
 | :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `3d/8.64um/` | `prize_8.64um` | 8.64 um, 116 keV | PHerc. 0009B, 0306B, 0343, 1218, 1447 | 72 | 42,287 | 3,101 | 39,186 | 23,072 | 67 |
-| `3d/9.36um/` | `prize_9.36um` | 9.36 um, 113 keV | PHerc. 0139, 0211, 0257, 0358, 0500P2, 0814, 0841, 0846A, 0846B, 1545 | 302 | 152,450 | 15,297 | 137,153 | 120,878 | 546 |
+| `3d/9.36um/` | `prize_9.36um` | 9.36 um, 113 keV | PHerc. 0139, 0211, 0257, 0358, 0500P2, 0814, 0841, 0846A, 0846B, 1545 | 302 | 152,412 | 15,259 | 137,153 | 120,878 | 546 |
 <!-- /SCANS -->
 
 - `query.load` reads both by default (`series="prize_9um"`). `series="prize_8.64um"` or `series="prize_9.36um"` reads
@@ -468,7 +468,7 @@ Categories that hold rows in this release, with their labels (generated from the
 | Category | Evidence | Rows | Labels in the rows |
 | :--- | :--- | ---: | :--- |
 | `hand_strokes` | strokes drawn by a person on the surface, and the blank that person vouched for | 51,984 | no_ink 47,951, ink 4,033 |
-| `model_assisted_strokes` | strokes painted with a model's help and approved by a person (e.g. the Studio training labels) | 126,755 | no_ink 115,871, ink 10,884 |
+| `model_assisted_strokes` | strokes painted with a model's help and approved by a person (e.g. the Studio training labels) | 126,717 | no_ink 115,871, ink 10,846 |
 | `read_letters` | a reader's ink map kept only inside letters a person read and marked (traces or letter boxes) | 668 | ink 668 |
 | `raw_winner_map` | the winners' ink map over their whole surface, no reading applied | 1,127 | ink 1,127 |
 | `model_labels` | ink and blank placed in 3D by a program from a model's ink map, with no person drawing or approving them | 1,338,574 | no_ink 1,159,201, ink 179,373 |
@@ -579,7 +579,7 @@ the fact behind each row's mode.
 <!-- MODES -->
 | Mode | What it holds | Rows | of which in the model maps |
 | :--- | :--- | ---: | ---: |
-| `sure_human` | drawn, read or approved by a person, with no caution from its author | 205,982 | 0 |
+| `sure_human` | drawn, read or approved by a person, with no caution from its author | 205,944 | 0 |
 | `sure_model` | a model's label that a person's labels of the same segment confirm | 19,688 | 19,688 |
 | `not_sure` | a model's label nobody checked, a person's labels their author cautions against, or a contributed letter measured off the ink map it was drawn on | 1,362,405 | 1,305,371 |
 | `junk` | a model's label that a person's labels of the same segment contradict | 1,219 | 1,219 |
@@ -830,7 +830,7 @@ the written face; behind the sheet: air or a neighbouring sheet behind it):
 | PHerc. 0846B | 47,251 | 13 % | 3 % | 66 % | 31 % | 19 % | 74 % |
 | PHerc. 1218 | 2,324 | 7 % | 3 % | 69 % | 28 % | 7 % | 77 % |
 | PHerc. 1447 | 12,997 | 29 % | 20 % | 26 % | 54 % | 54 % | 36 % |
-| PHerc. 1545 | 5,326 | 38 % | 17 % | 26 % | 57 % | 52 % | 40 % |
+| PHerc. 1545 | 4,775 | 39 % | 18 % | 26 % | 56 % | 51 % | 41 % |
 | PHerc. 1667 | 2,470,396 | 100 % | 88 % | 1 % | 11 % | 37 % | 31 % |
 | PHerc. 1667, model maps | 851,084 | 65 % | 42 % | 10 % | 48 % | 38 % | 26 % |
 | PHerc. Paris 4 | 200,326 | 64 % | 37 % | 16 % | 48 % | 51 % | 36 % |

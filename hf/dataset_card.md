@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.29.2** · latest change: [3b215db](https://github.com/dreamskid/herculabels/commit/3b215db) Version 2026.12.29.2: the First Letters surfaces awarded for PHerc. 0257, 1218 and 1545, David de Meij's hand labels on PHerc. 0257, and zones H127 and H78 of PHerc. 1545<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.29.3** · latest change: [6fb1018](https://github.com/dreamskid/herculabels/commit/6fb1018) Viewer 2026.12.29.2<!-- /RELEASE -->
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans. Labels that exist
 only on another scan (PHerc. Paris 4 and PHerc. 1667 at 2.40 µm, PHerc. 0172 at 7.91 µm) sit on shelves of their own,
@@ -97,7 +97,7 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 | PHerc. 0846B | 47,251 | 13 % | 3 % | 66 % | 31 % | 19 % | 74 % |
 | PHerc. 1218 | 2,324 | 7 % | 3 % | 69 % | 28 % | 7 % | 77 % |
 | PHerc. 1447 | 12,997 | 29 % | 20 % | 26 % | 54 % | 54 % | 36 % |
-| PHerc. 1545 | 5,326 | 38 % | 17 % | 26 % | 57 % | 52 % | 40 % |
+| PHerc. 1545 | 4,775 | 39 % | 18 % | 26 % | 56 % | 51 % | 41 % |
 | PHerc. 1667 | 2,470,396 | 100 % | 88 % | 1 % | 11 % | 37 % | 31 % |
 | PHerc. 1667, model maps | 851,084 | 65 % | 42 % | 10 % | 48 % | 38 % | 26 % |
 | PHerc. Paris 4 | 200,326 | 64 % | 37 % | 16 % | 48 % | 51 % | 36 % |
@@ -129,7 +129,7 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 | PHerc. 0846B | 20250804142305, 9.36 µm | Brian Koenders; David de Meij; Jeff Chen, David Chen; VSkinox | 6 | 3,685 | 2,267 |
 | PHerc. 1218 | 20250521120456, 8.64 µm | Priyank Aranke | 1 | 59 | 59 |
 | PHerc. 1447 | 20250521151220, 8.64 µm | Forrest; Youssef Nader | 6 | 2,290 | 2,290 |
-| PHerc. 1545 | 20250821151648, 9.36 µm | The Garden Variety (Otto Watson-Brown, Liam Warner, Nicola Bodill); Yohann Tschudi | 3 | 651 | 128 |
+| PHerc. 1545 | 20250821151648, 9.36 µm | The Garden Variety (Otto Watson-Brown, Liam Warner, Nicola Bodill); Yohann Tschudi | 3 | 613 | 128 |
 | PHerc. 1667 | 20251217075048, 2.40 µm | Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 12 | 27,488 | 27,488 |
 | PHerc. 1667, model maps | 20251217075048, 2.40 µm | Vesuvius Challenge team (ink detection) | 14 | 484,004 | 484,004 |
 | PHerc. Paris 4 | 20260411134726, 2.40 µm | Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 9 | 35,402 | 35,402 |
