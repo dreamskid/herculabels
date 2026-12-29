@@ -265,6 +265,27 @@
    "kev": 116,
    "z_size": null,
    "gp": false
+  },
+  "PHerc1545": {
+   "volume": "20250821151648",
+   "um": 9.362,
+   "kev": 113,
+   "z_size": 20961,
+   "gp": true
+  },
+  "PHerc1218": {
+   "volume": "20250521120456",
+   "um": 8.64,
+   "kev": 116,
+   "z_size": 23247,
+   "gp": true
+  },
+  "PHerc0257": {
+   "volume": "20250821151750",
+   "um": 9.362,
+   "kev": 113,
+   "z_size": 18872,
+   "gp": true
   }
  },
  "grand_prize_scrolls": [
@@ -2751,6 +2772,272 @@
    "surface_snapped": "not recorded",
    "surface_snap_method": null,
    "files_in_build": 4
+  },
+  {
+   "id": "tschudi_pherc1545_h127",
+   "scroll": "PHerc1545",
+   "kind": "hand_labels",
+   "winners": "Yohann Tschudi",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "model_assisted_strokes",
+    "surface"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://huggingface.co/datasets/Dreamskid/herculabels"
+   ],
+   "status": "built",
+   "note": "zone H127 on one sheet: the written face traced by eye on native CT cuts with its two neighbouring sheets (submitted to First Letters 2026-11-11, not awarded; the papyrology team found the possible readings too tentative); ink: the clear strokes of the submitted rows where the three readers of that submission agree, and blank: the clear interlines, each cell accepted by eye (2026-11-13/14); the label file is the one the last PHerc. 1545 submission trained on (2026-12-10)",
+   "credits": {
+    "model_assisted_strokes": "Yohann Tschudi",
+    "surface": "Yohann Tschudi"
+   },
+   "reserved_model": "yes",
+   "reserved_model_evidence": "ink proposed by readers fine-tuned on PHerc. 1545 by the annotator, whose training pages reach into the reserved third of the scroll; each cell was then accepted by eye. The prize page forbids any model trained on reserved data as a teacher",
+   "reserved_model_basis": null,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "readers fine-tuned on PHerc. 1545 by the annotator",
+     "used_as": "map",
+     "weights": "not recorded"
+    }
+   ],
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 1
+  },
+  {
+   "id": "tschudi_pherc1545_h78",
+   "scroll": "PHerc1545",
+   "kind": "hand_labels",
+   "winners": "Yohann Tschudi",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "model_assisted_strokes",
+    "surface"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://huggingface.co/datasets/Dreamskid/herculabels"
+   ],
+   "status": "built",
+   "note": "zone H78 on one sheet: the written face traced by eye (final assembly of 2026-11-12); an earlier surface of this zone was submitted to First Letters (2026-10-31, not awarded); ink: clear letter forms inside boxes drawn by eye where three readers agree, and blank: the clear interlines, each cell accepted by eye (2026-11-13/14); the label file is the one the last PHerc. 1545 submission trained on (2026-12-10)",
+   "credits": {
+    "model_assisted_strokes": "Yohann Tschudi",
+    "surface": "Yohann Tschudi"
+   },
+   "reserved_model": "yes",
+   "reserved_model_evidence": "ink proposed by readers fine-tuned on PHerc. 1545 by the annotator, whose training pages reach into the reserved third of the scroll; each cell was then accepted by eye. The prize page forbids any model trained on reserved data as a teacher",
+   "reserved_model_basis": null,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "readers fine-tuned on PHerc. 1545 by the annotator",
+     "used_as": "map",
+     "weights": "not recorded"
+    }
+   ],
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 1
+  },
+  {
+   "id": "pherc1218_aranke",
+   "scroll": "PHerc1218",
+   "kind": "first_letters",
+   "winners": "Priyank Aranke",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "read_letters",
+    "surface"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://scrollprize.substack.com/p/santa-brought-letters-first-letters",
+    "https://drive.google.com/drive/folders/1hbV1SGNSBaScjL8ldvTkqV1SoemT_6z_"
+   ],
+   "status": "built",
+   "note": "First Letters Prize for PHerc. 1218: 14 letters of two lines, on the surface feuille_100 as submitted. The ink is where the author's Studio map is at least 0.5, inside the letter; it is not drawn by hand. The letters are the papyrologists' reading in the announcement; their boxes were placed by HercuLabels and each was accepted by eye by Yohann Tschudi (2026-12-29). Ν of line 2, whose place on the map is not clear, is left out. No blank is given. The papyrus is packed at this place: CT sections do not show on their own that the surface stays on one sheet",
+   "credits": {
+    "read_letters": "Priyank Aranke (surface and ink map); reading by the Vesuvius Challenge papyrology team",
+    "surface": "Priyank Aranke"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the map of Studio alone (his README: studio-softloss-20261023, checkpoint sha256 96b32628...; « PHerc1218 was not used to train the model »), whose training data are published (0814, 0841, 0009B and Expanded 9um, no Grand Prize scroll) [inferred: Studio's training labels were painted with the help of four teachers, one of them PS48, whose training data are not published (see studio_pherc0814)]; the letters lie under the 14,986 guard of PHerc. 1218",
+   "reserved_model_basis": "inferred",
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "Studio",
+     "used_as": "map",
+     "weights": "studio-softloss-20261023, sha256 96b326286e38de99047f7cab36170c53749a18d5f43e5fde0c7c20f2980b0e90"
+    }
+   ],
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 1
+  },
+  {
+   "id": "pherc0257_aranke",
+   "scroll": "PHerc0257",
+   "kind": "first_letters",
+   "winners": "Priyank Aranke",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "read_letters",
+    "surface"
+   ],
+   "licence": "not stated; published under the First Letters open-source rule",
+   "urls": [
+    "https://scrollprize.substack.com/p/santa-brought-letters-first-letters",
+    "https://drive.google.com/drive/folders/1uxuUVz2qFVL7lHEy4dLG3fg7fedEW57V"
+   ],
+   "status": "built",
+   "note": "First Letters Prize for PHerc. 0257: 9 letters of two lines, on the surface p22-w032-round20 as submitted. The ink is where the author's Studio map is at least 0.5, inside the letter; it is not drawn by hand. The letters are the papyrologists' reading in the announcement; their boxes were placed by HercuLabels and each was accepted by eye by Yohann Tschudi (2026-12-29). Letters whose place on the map is not clear are left out (Θ and ταϲ of line 2, ου of line 3). No blank is given. All the letters lie in the reserved third of the scroll (z 12,991 to 14,177, reserved from 12,581), so no row is allowed for the 3D Ink Prize",
+   "credits": {
+    "read_letters": "Priyank Aranke (surface and ink map); reading by the Vesuvius Challenge papyrology team",
+    "surface": "Priyank Aranke"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the map of Studio alone (his README: paranke/vesuvius-814-841-9b-resunet-studio-20260926 @ d4eba91a, epoch 9; « PHerc0257 was not used to train the model »), whose training data are published (0814, 0841, 0009B) [inferred: Studio's training labels were painted with the help of four teachers, one of them PS48, whose training data are not published (see studio_pherc0814)]; the letters themselves lie in the reserved third of PHerc. 0257",
+   "reserved_model_basis": "inferred",
+   "licence_spdx": "NOASSERTION",
+   "licence_notes": "not stated; published under the First Letters open-source rule",
+   "models": [
+    {
+     "name": "Studio",
+     "used_as": "map",
+     "weights": "paranke/vesuvius-814-841-9b-resunet-studio-20260926 @ d4eba91a, epoch 9"
+    }
+   ],
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 1
+  },
+  {
+   "id": "pherc1545_garden_variety",
+   "scroll": "PHerc1545",
+   "kind": "first_letters",
+   "winners": "The Garden Variety (Otto Watson-Brown, Liam Warner, Nicola Bodill)",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "read_letters",
+    "surface"
+   ],
+   "licence": "MIT",
+   "urls": [
+    "https://scrollprize.substack.com/p/santa-brought-letters-first-letters",
+    "https://github.com/GreenTomato5/First-Letters-PHerc1545"
+   ],
+   "status": "built",
+   "note": "First Letters Prize for PHerc. 1545: 11 letters of three lines, on the submitted surface (text_surface_02). The ink is where the mean of Reader V3 and Studio the authors published is at least 0.5, inside the letter; it is not drawn by hand. The letters are the papyrologists' reading in the announcement; their boxes were placed by HercuLabels and each was accepted by eye by Yohann Tschudi (2026-12-29). No blank is given. The first Α crosses a tear: the 5 % of its ink that lay in air was removed. On a later version of the surface, not in the library, Nicola Bodill reads the first line as πάθη ψυχῆϲ. The canvas is their surface turned a quarter clockwise, so that the lines read upright",
+   "credits": {
+    "read_letters": "The Garden Variety (surface and ink map); reading by the Vesuvius Challenge papyrology team",
+    "surface": "The Garden Variety (Otto Watson-Brown, Liam Warner, Nicola Bodill)"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the mean of the maps of reader-v3 (named allowed on the prize page) and of Studio (studio-softloss-20261023, sha256 96b32628...), both used without fine-tuning (their README); Studio's training data are published (no Grand Prize scroll) [inferred: Studio's training labels were painted with the help of four teachers, one of them PS48, whose training data are not published (see studio_pherc0814)]; the letters lie under the 13,462 guard of PHerc. 1545",
+   "reserved_model_basis": "inferred",
+   "licence_spdx": "MIT",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "reader-v3",
+     "used_as": "map",
+     "weights": "domenicor046/reader-v3 @ aee1d64, sha256 ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"
+    },
+    {
+     "name": "Studio",
+     "used_as": "map",
+     "weights": "studio-softloss-20261023, sha256 96b326286e38de99047f7cab36170c53749a18d5f43e5fde0c7c20f2980b0e90"
+    }
+   ],
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 1
+  },
+  {
+   "id": "pherc0257_demeij_hand",
+   "scroll": "PHerc0257",
+   "kind": "hand_labels",
+   "winners": "David de Meij",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "hand_strokes",
+    "surface"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://github.com/daviddemeij/pherc0257-herculabels"
+   ],
+   "status": "built",
+   "note": "106 marks drawn by hand as pen strokes on eight surfaces, one surface per area: 105 letters (62 sure, 43 uncertain, his own judgement) and one mark of ink without a letter. 62 were drawn on these surfaces; 44 were drawn on other surfaces and moved through CT coordinates; five are partial. A stroke may complete a part that the reading shown here does not show: that image is a comparison map, not always the map he drew on. For 14 letters (4 of the sure, 10 of the uncertain) more than 20 % of the length of the strokes runs where that map shows no ink: they are published as drawn and load only when asked for (max_ink_beyond_map). No blank is given. The guide names are his own names for the maps; his source manifest gives their hashes. The surfaces are not the one of pherc0257_aranke",
+   "credits": {
+    "hand_strokes": "David de Meij",
+    "surface": "David de Meij"
+   },
+   "reserved_model": "not recorded",
+   "reserved_model_evidence": "its author's words: « Full checkpoint and training-region lineage is unverified for the combined guides. Exclude from 3D Ink Prize training. »",
+   "reserved_model_basis": null,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "erwin_3m",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "reader_v3",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "reader_v5",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "studio_jeff",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "studio_jeff_d0",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "studio_soft",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "studio_strongest",
+     "used_as": "guide",
+     "weights": "not recorded"
+    }
+   ],
+   "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 8
   }
  ],
  "files": [
@@ -53155,6 +53442,1048 @@
    },
    "vouched_blank_px": 0,
    "has_vouched_blank": false
+  },
+  {
+   "path": "3d/9.36um/PHerc1545/tschudi_pherc1545_h127/tschudi-1545-H127.parquet",
+   "rows": 407,
+   "sha256": "8b4f2bdb488e7b102c0e79807e383e6101ac545df3178f68112b0a431aaac993",
+   "prize_3d_rows": 0,
+   "has_normals": true,
+   "rows_with_normals": 407,
+   "ink_point_spacing_vx": 2.791,
+   "rows_by_category": {
+    "model_assisted_strokes": 407
+   },
+   "rows_by_label": {
+    "ink": 81,
+    "no_ink": 326
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "tschudi_pherc1545_h127",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.001,
+    "toward_axis_share": 0.042,
+    "measured": -1,
+    "source_states": null,
+    "points": 16446,
+    "toward_axis_voters": 0.703,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.989,
+     "local_plus": 0.0,
+     "local_minus": 0.989
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc1545/tschudi_pherc1545_h127/tschudi-1545-H127.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.8547912240028381,
+    "share_over_3vx": 0.4298245614035088,
+    "points": 16446,
+    "packing_points": {
+     "ink": {
+      "undecided": 1144,
+      "air": 265,
+      "packed": 491
+     },
+     "blank": {
+      "undecided": 7517,
+      "air": 1079,
+      "packed": 5950
+     }
+    },
+    "packing_rows": {
+     "undecided": 77,
+     "air": 2,
+     "packed": 2
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 8.48,
+    "written_face_seen": 0.9912440715067493,
+    "steady": 0.3869633953544935,
+    "annotated_sheet": 0.9680773440350238,
+    "face_measured": {
+     "ink": 0.3432,
+     "blank": 0.228
+    },
+    "packed_behind_ink": {
+     "air": 930,
+     "packed": 832,
+     "unknown": 138
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc1545/tschudi_pherc1545_h127/tschudi-1545-H127.geometry.parquet"
+   },
+   "vouched_blank_px": 488041,
+   "has_vouched_blank": true
+  },
+  {
+   "path": "3d/9.36um/PHerc1545/tschudi_pherc1545_h78/tschudi-1545-H78.parquet",
+   "rows": 116,
+   "sha256": "b1b1e81f966ec827ee7634fc183c62b4f4db6ab9fd2acafbfe007c8bf1372e5b",
+   "prize_3d_rows": 0,
+   "has_normals": true,
+   "rows_with_normals": 116,
+   "ink_point_spacing_vx": 2.845,
+   "rows_by_category": {
+    "model_assisted_strokes": 116
+   },
+   "rows_by_label": {
+    "ink": 20,
+    "no_ink": 96
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "tschudi_pherc1545_h78",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.001,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 5145,
+    "toward_axis_voters": 0.898,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.999,
+     "local_plus": 0.0,
+     "local_minus": 0.999
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc1545/tschudi_pherc1545_h78/tschudi-1545-H78.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 0.13463683426380157,
+    "share_over_3vx": 0.2626341463414634,
+    "points": 5145,
+    "packing_points": {
+     "ink": {
+      "undecided": 503,
+      "air": 210,
+      "packed": 254
+     },
+     "blank": {
+      "undecided": 1524,
+      "air": 926,
+      "packed": 1728
+     }
+    },
+    "packing_rows": {
+     "undecided": 19,
+     "air": 0,
+     "packed": 1
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.38,
+    "written_face_seen": 0.9961127308066083,
+    "steady": 0.5671525753158406,
+    "annotated_sheet": 0.9920310981535472,
+    "face_measured": {
+     "ink": 0.5657,
+     "blank": 0.4782
+    },
+    "packed_behind_ink": {
+     "air": 548,
+     "packed": 394,
+     "unknown": 25
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc1545/tschudi_pherc1545_h78/tschudi-1545-H78.geometry.parquet"
+   },
+   "vouched_blank_px": 154140,
+   "has_vouched_blank": true
+  },
+  {
+   "path": "3d/8.64um/PHerc1218/pherc1218_aranke/aranke-1218-feuille100.parquet",
+   "rows": 59,
+   "sha256": "a05d2feb6b5ca3324cbb4090fe8e2ba3695e73633a40df0a157ded75b1441e55",
+   "prize_3d_rows": 59,
+   "has_normals": true,
+   "rows_with_normals": 59,
+   "ink_point_spacing_vx": 3.032,
+   "rows_by_category": {
+    "read_letters": 59
+   },
+   "rows_by_label": {
+    "ink": 59
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "pherc1218_aranke",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 2324,
+    "toward_axis_voters": 0.928,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.999,
+     "local_plus": 0.0,
+     "local_minus": 0.999
+    }
+   },
+   "written_side_sidecar": "written_side/3d/8.64um/PHerc1218/pherc1218_aranke/aranke-1218-feuille100.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.3040542602539062,
+    "share_over_3vx": 0.49977095739807603,
+    "points": 2324,
+    "packing_points": {
+     "ink": {
+      "undecided": 660,
+      "air": 67,
+      "packed": 1597
+     },
+     "blank": {
+      "undecided": 0,
+      "air": 0,
+      "packed": 0
+     }
+    },
+    "packing_rows": {
+     "undecided": 30,
+     "air": 0,
+     "packed": 29
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 10.37,
+    "written_face_seen": 0.939328743545611,
+    "steady": 0.24612736660929432,
+    "annotated_sheet": 0.9974182444061962,
+    "face_measured": {
+     "ink": 0.0676,
+     "blank": null
+    },
+    "packed_behind_ink": {
+     "air": 168,
+     "packed": 1793,
+     "unknown": 363
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/8.64um/PHerc1218/pherc1218_aranke/aranke-1218-feuille100.geometry.parquet"
+   },
+   "vouched_blank_px": 0,
+   "has_vouched_blank": false
+  },
+  {
+   "path": "3d/9.36um/PHerc0257/pherc0257_aranke/aranke-0257-w032.parquet",
+   "rows": 81,
+   "sha256": "8208639a5d51c6b348a1ef4faffede5ea2f02140468092cd833bcadc10c4e0c6",
+   "prize_3d_rows": 0,
+   "has_normals": true,
+   "rows_with_normals": 81,
+   "ink_point_spacing_vx": 2.862,
+   "rows_by_category": {
+    "read_letters": 81
+   },
+   "rows_by_label": {
+    "ink": 81
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "pherc0257_aranke",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.004,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 2200,
+    "toward_axis_voters": 0.985,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.969,
+     "local_plus": 0.012,
+     "local_minus": 0.957
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0257/pherc0257_aranke/aranke-0257-w032.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.0178295373916626,
+    "share_over_3vx": 0.42889699179580676,
+    "points": 2200,
+    "packing_points": {
+     "ink": {
+      "undecided": 1366,
+      "air": 220,
+      "packed": 614
+     },
+     "blank": {
+      "undecided": 0,
+      "air": 0,
+      "packed": 0
+     }
+    },
+    "packing_rows": {
+     "undecided": 78,
+     "air": 1,
+     "packed": 2
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 8.62,
+    "written_face_seen": 0.9972727272727273,
+    "steady": 0.3936363636363636,
+    "annotated_sheet": 0.9495454545454546,
+    "face_measured": {
+     "ink": 0.1473,
+     "blank": null
+    },
+    "packed_behind_ink": {
+     "air": 1087,
+     "packed": 916,
+     "unknown": 197
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0257/pherc0257_aranke/aranke-0257-w032.geometry.parquet"
+   },
+   "vouched_blank_px": 0,
+   "has_vouched_blank": false
+  },
+  {
+   "path": "3d/9.36um/PHerc1545/pherc1545_garden_variety/garden-variety-1545-surface02.parquet",
+   "rows": 128,
+   "sha256": "8081729dbcf5d2433086df271a6fb5cee2feb54a5b77e601014e13f5fcc135dd",
+   "prize_3d_rows": 128,
+   "has_normals": true,
+   "rows_with_normals": 128,
+   "ink_point_spacing_vx": 2.978,
+   "rows_by_category": {
+    "read_letters": 128
+   },
+   "rows_by_label": {
+    "ink": 128
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "pherc1545_garden_variety",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.008,
+    "toward_axis_share": 0.017,
+    "measured": -1,
+    "source_states": null,
+    "points": 2459,
+    "toward_axis_voters": 0.867,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.942,
+     "local_plus": 0.004,
+     "local_minus": 0.938
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc1545/pherc1545_garden_variety/garden-variety-1545-surface02.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.389007568359375,
+    "share_over_3vx": 0.4583673469387755,
+    "points": 2459,
+    "packing_points": {
+     "ink": {
+      "undecided": 1376,
+      "air": 453,
+      "packed": 630
+     },
+     "blank": {
+      "undecided": 0,
+      "air": 0,
+      "packed": 0
+     }
+    },
+    "packing_rows": {
+     "undecided": 113,
+     "air": 9,
+     "packed": 6
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.93,
+    "written_face_seen": 0.9963399755998373,
+    "steady": 0.39365595770638473,
+    "annotated_sheet": 0.9572997153314355,
+    "face_measured": {
+     "ink": 0.3408,
+     "blank": null
+    },
+    "packed_behind_ink": {
+     "air": 1303,
+     "packed": 924,
+     "unknown": 232
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc1545/pherc1545_garden_variety/garden-variety-1545-surface02.geometry.parquet"
+   },
+   "vouched_blank_px": 0,
+   "has_vouched_blank": false
+  },
+  {
+   "path": "3d/9.36um/PHerc0257/pherc0257_demeij_hand/demeij-0257-w034-level.parquet",
+   "rows": 39,
+   "sha256": "94083ff07b36d4e8f5fc6eebf114828b433232d2303f54e60750ef57c5ab6c46",
+   "prize_3d_rows": 0,
+   "has_normals": true,
+   "rows_with_normals": 39,
+   "ink_point_spacing_vx": 2.88,
+   "rows_by_category": {
+    "hand_strokes": 39
+   },
+   "rows_by_label": {
+    "ink": 39
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "pherc0257_demeij_hand",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 1981,
+    "toward_axis_voters": 0.989,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.988,
+     "local_plus": 0.0,
+     "local_minus": 0.988
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0257/pherc0257_demeij_hand/demeij-0257-w034-level.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.8627007603645325,
+    "share_over_3vx": 0.302020202020202,
+    "points": 1981,
+    "packing_points": {
+     "ink": {
+      "undecided": 934,
+      "air": 474,
+      "packed": 573
+     },
+     "blank": {
+      "undecided": 0,
+      "air": 0,
+      "packed": 0
+     }
+    },
+    "packing_rows": {
+     "undecided": 37,
+     "air": 1,
+     "packed": 1
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.69,
+    "written_face_seen": 0.9994952044422009,
+    "steady": 0.5239777889954569,
+    "annotated_sheet": 0.9742554265522464,
+    "face_measured": {
+     "ink": 0.3417,
+     "blank": null
+    },
+    "packed_behind_ink": {
+     "air": 1054,
+     "packed": 834,
+     "unknown": 93
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0257/pherc0257_demeij_hand/demeij-0257-w034-level.geometry.parquet"
+   },
+   "vouched_blank_px": 0,
+   "has_vouched_blank": false
+  },
+  {
+   "path": "3d/9.36um/PHerc0257/pherc0257_demeij_hand/demeij-0257-w045-v1.parquet",
+   "rows": 37,
+   "sha256": "6ae05e608ff5f25647d1e1bb47acefc4a396f330780ed4eb1132d02b39ed9f17",
+   "prize_3d_rows": 0,
+   "has_normals": true,
+   "rows_with_normals": 37,
+   "ink_point_spacing_vx": 2.794,
+   "rows_by_category": {
+    "hand_strokes": 37
+   },
+   "rows_by_label": {
+    "ink": 37
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "pherc0257_demeij_hand",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 1603,
+    "toward_axis_voters": 0.814,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.989,
+     "local_plus": 0.0,
+     "local_minus": 0.989
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0257/pherc0257_demeij_hand/demeij-0257-w045-v1.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.6259429454803467,
+    "share_over_3vx": 0.4907936507936508,
+    "points": 1603,
+    "packing_points": {
+     "ink": {
+      "undecided": 777,
+      "air": 29,
+      "packed": 797
+     },
+     "blank": {
+      "undecided": 0,
+      "air": 0,
+      "packed": 0
+     }
+    },
+    "packing_rows": {
+     "undecided": 31,
+     "air": 0,
+     "packed": 6
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 9.49,
+    "written_face_seen": 0.982532751091703,
+    "steady": 0.2919525888958203,
+    "annotated_sheet": 0.9775421085464754,
+    "face_measured": {
+     "ink": 0.0381,
+     "blank": null
+    },
+    "packed_behind_ink": {
+     "air": 588,
+     "packed": 949,
+     "unknown": 66
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0257/pherc0257_demeij_hand/demeij-0257-w045-v1.geometry.parquet"
+   },
+   "vouched_blank_px": 0,
+   "has_vouched_blank": false
+  },
+  {
+   "path": "3d/9.36um/PHerc0257/pherc0257_demeij_hand/demeij-0257-w046-grown.parquet",
+   "rows": 86,
+   "sha256": "da21888b0f7c05b5d665ce91d94c0c988d5d3db5d88d199fd9edb73fe767c843",
+   "prize_3d_rows": 0,
+   "has_normals": true,
+   "rows_with_normals": 86,
+   "ink_point_spacing_vx": 2.895,
+   "rows_by_category": {
+    "hand_strokes": 86
+   },
+   "rows_by_label": {
+    "ink": 86
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "pherc0257_demeij_hand",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.012,
+    "measured": -1,
+    "source_states": null,
+    "points": 3599,
+    "toward_axis_voters": 0.709,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.976,
+     "local_plus": 0.0,
+     "local_minus": 0.976
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0257/pherc0257_demeij_hand/demeij-0257-w046-grown.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.5084142684936523,
+    "share_over_3vx": 0.446262341325811,
+    "points": 3599,
+    "packing_points": {
+     "ink": {
+      "undecided": 1619,
+      "air": 286,
+      "packed": 1694
+     },
+     "blank": {
+      "undecided": 0,
+      "air": 0,
+      "packed": 0
+     }
+    },
+    "packing_rows": {
+     "undecided": 70,
+     "air": 1,
+     "packed": 15
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 9.86,
+    "written_face_seen": 0.9849958321756044,
+    "steady": 0.38399555432064464,
+    "annotated_sheet": 0.9938871908863574,
+    "face_measured": {
+     "ink": 0.1273,
+     "blank": null
+    },
+    "packed_behind_ink": {
+     "air": 1084,
+     "packed": 2264,
+     "unknown": 251
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0257/pherc0257_demeij_hand/demeij-0257-w046-grown.geometry.parquet"
+   },
+   "vouched_blank_px": 0,
+   "has_vouched_blank": false
+  },
+  {
+   "path": "3d/9.36um/PHerc0257/pherc0257_demeij_hand/demeij-0257-w054-large-v3.parquet",
+   "rows": 209,
+   "sha256": "8918053b9d3238bd17dd23f18f0914186856511a77f9c251b6ecbbb0a73d411e",
+   "prize_3d_rows": 0,
+   "has_normals": true,
+   "rows_with_normals": 209,
+   "ink_point_spacing_vx": 2.843,
+   "rows_by_category": {
+    "hand_strokes": 209
+   },
+   "rows_by_label": {
+    "ink": 209
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "pherc0257_demeij_hand",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.019,
+    "toward_axis_share": 0.004,
+    "measured": -1,
+    "source_states": null,
+    "points": 11073,
+    "toward_axis_voters": 0.93,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.976,
+     "local_plus": 0.019,
+     "local_minus": 0.957
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0257/pherc0257_demeij_hand/demeij-0257-w054-large-v3.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.542813539505005,
+    "share_over_3vx": 0.45236343571822696,
+    "points": 11073,
+    "packing_points": {
+     "ink": {
+      "undecided": 4277,
+      "air": 982,
+      "packed": 5814
+     },
+     "blank": {
+      "undecided": 0,
+      "air": 0,
+      "packed": 0
+     }
+    },
+    "packing_rows": {
+     "undecided": 158,
+     "air": 2,
+     "packed": 49
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 8.52,
+    "written_face_seen": 0.9820283572654204,
+    "steady": 0.42824889370540953,
+    "annotated_sheet": 0.9875372527770252,
+    "face_measured": {
+     "ink": 0.2558,
+     "blank": null
+    },
+    "packed_behind_ink": {
+     "air": 3359,
+     "packed": 7037,
+     "unknown": 677
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0257/pherc0257_demeij_hand/demeij-0257-w054-large-v3.geometry.parquet"
+   },
+   "vouched_blank_px": 0,
+   "has_vouched_blank": false
+  },
+  {
+   "path": "3d/9.36um/PHerc0257/pherc0257_demeij_hand/demeij-0257-w054-outer-v1.parquet",
+   "rows": 30,
+   "sha256": "f0cf80855a24878f496b66cda1f8143d46fe81d2afa71dea306693e1d1e48ba0",
+   "prize_3d_rows": 0,
+   "has_normals": true,
+   "rows_with_normals": 30,
+   "ink_point_spacing_vx": 2.91,
+   "rows_by_category": {
+    "hand_strokes": 30
+   },
+   "rows_by_label": {
+    "ink": 30
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "pherc0257_demeij_hand",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 1569,
+    "toward_axis_voters": 0.964,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.957,
+     "local_plus": 0.0,
+     "local_minus": 0.957
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0257/pherc0257_demeij_hand/demeij-0257-w054-outer-v1.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.164034366607666,
+    "share_over_3vx": 0.43251928020565555,
+    "points": 1569,
+    "packing_points": {
+     "ink": {
+      "undecided": 822,
+      "air": 107,
+      "packed": 640
+     },
+     "blank": {
+      "undecided": 0,
+      "air": 0,
+      "packed": 0
+     }
+    },
+    "packing_rows": {
+     "undecided": 28,
+     "air": 0,
+     "packed": 2
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 8.61,
+    "written_face_seen": 0.9917144678138942,
+    "steady": 0.30019120458891013,
+    "annotated_sheet": 0.952836201402167,
+    "face_measured": {
+     "ink": 0.1332,
+     "blank": null
+    },
+    "packed_behind_ink": {
+     "air": 655,
+     "packed": 716,
+     "unknown": 198
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0257/pherc0257_demeij_hand/demeij-0257-w054-outer-v1.geometry.parquet"
+   },
+   "vouched_blank_px": 0,
+   "has_vouched_blank": false
+  },
+  {
+   "path": "3d/9.36um/PHerc0257/pherc0257_demeij_hand/demeij-0257-w069-full-unified.parquet",
+   "rows": 79,
+   "sha256": "a66088a4d7c970cd19f0eb4de5829b93915679da925bb991101ce2bcbcb6f3bc",
+   "prize_3d_rows": 0,
+   "has_normals": true,
+   "rows_with_normals": 79,
+   "ink_point_spacing_vx": 2.875,
+   "rows_by_category": {
+    "hand_strokes": 79
+   },
+   "rows_by_label": {
+    "ink": 79
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "pherc0257_demeij_hand",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.075,
+    "toward_axis_share": 0.094,
+    "measured": -1,
+    "source_states": null,
+    "points": 2780,
+    "toward_axis_voters": 0.855,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.924,
+     "local_plus": 0.044,
+     "local_minus": 0.88
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0257/pherc0257_demeij_hand/demeij-0257-w069-full-unified.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.5242035388946533,
+    "share_over_3vx": 0.47251936554776836,
+    "points": 2780,
+    "packing_points": {
+     "ink": {
+      "undecided": 834,
+      "air": 44,
+      "packed": 1902
+     },
+     "blank": {
+      "undecided": 0,
+      "air": 0,
+      "packed": 0
+     }
+    },
+    "packing_rows": {
+     "undecided": 46,
+     "air": 0,
+     "packed": 33
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 8.43,
+    "written_face_seen": 0.9751798561151079,
+    "steady": 0.3514388489208633,
+    "annotated_sheet": 0.9910071942446043,
+    "face_measured": {
+     "ink": 0.0888,
+     "blank": null
+    },
+    "packed_behind_ink": {
+     "air": 489,
+     "packed": 2072,
+     "unknown": 219
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0257/pherc0257_demeij_hand/demeij-0257-w069-full-unified.geometry.parquet"
+   },
+   "vouched_blank_px": 0,
+   "has_vouched_blank": false
+  },
+  {
+   "path": "3d/9.36um/PHerc0257/pherc0257_demeij_hand/demeij-0257-w071-v1.parquet",
+   "rows": 13,
+   "sha256": "aec205371eaf593a41699602595a268af14525aa6d3b5b4e2cedff3f268f5fd9",
+   "prize_3d_rows": 0,
+   "has_normals": true,
+   "rows_with_normals": 13,
+   "ink_point_spacing_vx": 2.804,
+   "rows_by_category": {
+    "hand_strokes": 13
+   },
+   "rows_by_label": {
+    "ink": 13
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "pherc0257_demeij_hand",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 773,
+    "toward_axis_voters": 0.987,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.997,
+     "local_plus": 0.0,
+     "local_minus": 0.997
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0257/pherc0257_demeij_hand/demeij-0257-w071-v1.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.9775176048278809,
+    "share_over_3vx": 0.40575916230366493,
+    "points": 773,
+    "packing_points": {
+     "ink": {
+      "undecided": 304,
+      "air": 23,
+      "packed": 446
+     },
+     "blank": {
+      "undecided": 0,
+      "air": 0,
+      "packed": 0
+     }
+    },
+    "packing_rows": {
+     "undecided": 11,
+     "air": 0,
+     "packed": 2
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.13,
+    "written_face_seen": 0.9883570504527813,
+    "steady": 0.4463130659767141,
+    "annotated_sheet": 0.9857697283311773,
+    "face_measured": {
+     "ink": 0.0841,
+     "blank": null
+    },
+    "packed_behind_ink": {
+     "air": 258,
+     "packed": 481,
+     "unknown": 34
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0257/pherc0257_demeij_hand/demeij-0257-w071-v1.geometry.parquet"
+   },
+   "vouched_blank_px": 0,
+   "has_vouched_blank": false
+  },
+  {
+   "path": "3d/9.36um/PHerc0257/pherc0257_demeij_hand/demeij-0257-w073-v1.parquet",
+   "rows": 29,
+   "sha256": "30cb8c46fc0b548ee2be9d44fb44a76762016afcd998e69ca1cdc3aff8bd40a6",
+   "prize_3d_rows": 0,
+   "has_normals": true,
+   "rows_with_normals": 29,
+   "ink_point_spacing_vx": 2.845,
+   "rows_by_category": {
+    "hand_strokes": 29
+   },
+   "rows_by_label": {
+    "ink": 29
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "pherc0257_demeij_hand",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 1521,
+    "toward_axis_voters": 1.0,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.999,
+     "local_plus": 0.0,
+     "local_minus": 0.999
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0257/pherc0257_demeij_hand/demeij-0257-w073-v1.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.576448082923889,
+    "share_over_3vx": 0.4945945945945946,
+    "points": 1521,
+    "packing_points": {
+     "ink": {
+      "undecided": 444,
+      "air": 5,
+      "packed": 1072
+     },
+     "blank": {
+      "undecided": 0,
+      "air": 0,
+      "packed": 0
+     }
+    },
+    "packing_rows": {
+     "undecided": 14,
+     "air": 0,
+     "packed": 15
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 10.36,
+    "written_face_seen": 0.9730440499671269,
+    "steady": 0.2774490466798159,
+    "annotated_sheet": 0.9967126890203813,
+    "face_measured": {
+     "ink": 0.0243,
+     "blank": null
+    },
+    "packed_behind_ink": {
+     "air": 248,
+     "packed": 1128,
+     "unknown": 145
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0257/pherc0257_demeij_hand/demeij-0257-w073-v1.geometry.parquet"
+   },
+   "vouched_blank_px": 0,
+   "has_vouched_blank": false
   }
  ],
  "model_map_files": [
@@ -59260,9 +60589,9 @@
   }
  ],
  "totals": {
-  "files": 384,
-  "rows": 261703,
-  "prize_3d_rows": 206653,
+  "files": 397,
+  "rows": 263016,
+  "prize_3d_rows": 206840,
   "duplicates_removed": 651
  },
  "model_map_totals": {
@@ -90800,6 +92129,7916 @@
       2525
      ]
     ]
+   },
+   "PHerc0257": {
+    "volume": "20250821151750-9.362um-1.2m-113keV-masked.zarr",
+    "coarse_level": 5,
+    "axis_yx_level0_every_32_slices": [
+     [
+      952,
+      7468
+     ],
+     [
+      952,
+      7468
+     ],
+     [
+      952,
+      7468
+     ],
+     [
+      952,
+      7468
+     ],
+     [
+      952,
+      7468
+     ],
+     [
+      952,
+      7468
+     ],
+     [
+      952,
+      7468
+     ],
+     [
+      952,
+      7468
+     ],
+     [
+      952,
+      7468
+     ],
+     [
+      952,
+      7468
+     ],
+     [
+      952,
+      7468
+     ],
+     [
+      952,
+      7468
+     ],
+     [
+      952,
+      7468
+     ],
+     [
+      952,
+      7468
+     ],
+     [
+      952,
+      7468
+     ],
+     [
+      952,
+      7468
+     ],
+     [
+      952,
+      7468
+     ],
+     [
+      952,
+      7468
+     ],
+     [
+      952,
+      7468
+     ],
+     [
+      952,
+      7468
+     ],
+     [
+      952,
+      7468
+     ],
+     [
+      952,
+      7468
+     ],
+     [
+      952,
+      7468
+     ],
+     [
+      952,
+      7468
+     ],
+     [
+      957,
+      7468
+     ],
+     [
+      966,
+      7473
+     ],
+     [
+      969,
+      7474
+     ],
+     [
+      898,
+      7439
+     ],
+     [
+      633,
+      7314
+     ],
+     [
+      628,
+      7308
+     ],
+     [
+      596,
+      7291
+     ],
+     [
+      1065,
+      7153
+     ],
+     [
+      7652,
+      5536
+     ],
+     [
+      7695,
+      5543
+     ],
+     [
+      7747,
+      5451
+     ],
+     [
+      6943,
+      5423
+     ],
+     [
+      6123,
+      5509
+     ],
+     [
+      6147,
+      5388
+     ],
+     [
+      6160,
+      5321
+     ],
+     [
+      5029,
+      5736
+     ],
+     [
+      926,
+      7343
+     ],
+     [
+      933,
+      7379
+     ],
+     [
+      935,
+      7385
+     ],
+     [
+      947,
+      7307
+     ],
+     [
+      4247,
+      129
+     ],
+     [
+      4257,
+      129
+     ],
+     [
+      4258,
+      131
+     ],
+     [
+      1091,
+      7074
+     ],
+     [
+      941,
+      7413
+     ],
+     [
+      942,
+      7415
+     ],
+     [
+      941,
+      7414
+     ],
+     [
+      963,
+      7368
+     ],
+     [
+      4258,
+      150
+     ],
+     [
+      4260,
+      150
+     ],
+     [
+      4262,
+      158
+     ],
+     [
+      6783,
+      5214
+     ],
+     [
+      6836,
+      5338
+     ],
+     [
+      6807,
+      5323
+     ],
+     [
+      6782,
+      5286
+     ],
+     [
+      6759,
+      5246
+     ],
+     [
+      6730,
+      5212
+     ],
+     [
+      6689,
+      5192
+     ],
+     [
+      6650,
+      5169
+     ],
+     [
+      6603,
+      5142
+     ],
+     [
+      6554,
+      5114
+     ],
+     [
+      6519,
+      5086
+     ],
+     [
+      6481,
+      5060
+     ],
+     [
+      6446,
+      5027
+     ],
+     [
+      6406,
+      4992
+     ],
+     [
+      6376,
+      4969
+     ],
+     [
+      6337,
+      4943
+     ],
+     [
+      6299,
+      4917
+     ],
+     [
+      6252,
+      4882
+     ],
+     [
+      6198,
+      4854
+     ],
+     [
+      6141,
+      4823
+     ],
+     [
+      6072,
+      4787
+     ],
+     [
+      5987,
+      4748
+     ],
+     [
+      5949,
+      4729
+     ],
+     [
+      5908,
+      4713
+     ],
+     [
+      5864,
+      4693
+     ],
+     [
+      5818,
+      4674
+     ],
+     [
+      5777,
+      4671
+     ],
+     [
+      5733,
+      4667
+     ],
+     [
+      5688,
+      4652
+     ],
+     [
+      5646,
+      4627
+     ],
+     [
+      5609,
+      4604
+     ],
+     [
+      5570,
+      4580
+     ],
+     [
+      5532,
+      4558
+     ],
+     [
+      5493,
+      4532
+     ],
+     [
+      5464,
+      4515
+     ],
+     [
+      5431,
+      4491
+     ],
+     [
+      5403,
+      4469
+     ],
+     [
+      5377,
+      4451
+     ],
+     [
+      5354,
+      4426
+     ],
+     [
+      5323,
+      4398
+     ],
+     [
+      5297,
+      4368
+     ],
+     [
+      5281,
+      4347
+     ],
+     [
+      5261,
+      4337
+     ],
+     [
+      5232,
+      4320
+     ],
+     [
+      5209,
+      4306
+     ],
+     [
+      5194,
+      4296
+     ],
+     [
+      5183,
+      4293
+     ],
+     [
+      5169,
+      4286
+     ],
+     [
+      5152,
+      4283
+     ],
+     [
+      5131,
+      4282
+     ],
+     [
+      5112,
+      4286
+     ],
+     [
+      5097,
+      4294
+     ],
+     [
+      5081,
+      4300
+     ],
+     [
+      5071,
+      4306
+     ],
+     [
+      5065,
+      4313
+     ],
+     [
+      5057,
+      4321
+     ],
+     [
+      5053,
+      4326
+     ],
+     [
+      5046,
+      4330
+     ],
+     [
+      5038,
+      4336
+     ],
+     [
+      5027,
+      4339
+     ],
+     [
+      5019,
+      4340
+     ],
+     [
+      5012,
+      4343
+     ],
+     [
+      5006,
+      4354
+     ],
+     [
+      5000,
+      4366
+     ],
+     [
+      5000,
+      4380
+     ],
+     [
+      5013,
+      4387
+     ],
+     [
+      5012,
+      4394
+     ],
+     [
+      5009,
+      4400
+     ],
+     [
+      4997,
+      4405
+     ],
+     [
+      4986,
+      4413
+     ],
+     [
+      4989,
+      4416
+     ],
+     [
+      4989,
+      4422
+     ],
+     [
+      4987,
+      4428
+     ],
+     [
+      4983,
+      4435
+     ],
+     [
+      4980,
+      4436
+     ],
+     [
+      4972,
+      4433
+     ],
+     [
+      4967,
+      4433
+     ],
+     [
+      4974,
+      4436
+     ],
+     [
+      4974,
+      4438
+     ],
+     [
+      4967,
+      4434
+     ],
+     [
+      4963,
+      4434
+     ],
+     [
+      4945,
+      4433
+     ],
+     [
+      4945,
+      4438
+     ],
+     [
+      4941,
+      4441
+     ],
+     [
+      4938,
+      4442
+     ],
+     [
+      4932,
+      4434
+     ],
+     [
+      4927,
+      4429
+     ],
+     [
+      4922,
+      4420
+     ],
+     [
+      4916,
+      4417
+     ],
+     [
+      4914,
+      4412
+     ],
+     [
+      4914,
+      4406
+     ],
+     [
+      4917,
+      4403
+     ],
+     [
+      4919,
+      4403
+     ],
+     [
+      4924,
+      4403
+     ],
+     [
+      4925,
+      4404
+     ],
+     [
+      4924,
+      4402
+     ],
+     [
+      4919,
+      4404
+     ],
+     [
+      4909,
+      4403
+     ],
+     [
+      4907,
+      4403
+     ],
+     [
+      4899,
+      4399
+     ],
+     [
+      4891,
+      4397
+     ],
+     [
+      4891,
+      4395
+     ],
+     [
+      4888,
+      4393
+     ],
+     [
+      4886,
+      4392
+     ],
+     [
+      4884,
+      4395
+     ],
+     [
+      4881,
+      4393
+     ],
+     [
+      4881,
+      4395
+     ],
+     [
+      4883,
+      4399
+     ],
+     [
+      4882,
+      4407
+     ],
+     [
+      4874,
+      4414
+     ],
+     [
+      4866,
+      4422
+     ],
+     [
+      4852,
+      4430
+     ],
+     [
+      4840,
+      4435
+     ],
+     [
+      4827,
+      4440
+     ],
+     [
+      4824,
+      4448
+     ],
+     [
+      4813,
+      4450
+     ],
+     [
+      4804,
+      4450
+     ],
+     [
+      4797,
+      4443
+     ],
+     [
+      4791,
+      4435
+     ],
+     [
+      4783,
+      4430
+     ],
+     [
+      4776,
+      4425
+     ],
+     [
+      4770,
+      4418
+     ],
+     [
+      4764,
+      4409
+     ],
+     [
+      4758,
+      4405
+     ],
+     [
+      4749,
+      4403
+     ],
+     [
+      4746,
+      4403
+     ],
+     [
+      4739,
+      4403
+     ],
+     [
+      4728,
+      4401
+     ],
+     [
+      4715,
+      4398
+     ],
+     [
+      4703,
+      4393
+     ],
+     [
+      4684,
+      4387
+     ],
+     [
+      4663,
+      4381
+     ],
+     [
+      4641,
+      4377
+     ],
+     [
+      4624,
+      4369
+     ],
+     [
+      4608,
+      4369
+     ],
+     [
+      4594,
+      4369
+     ],
+     [
+      4582,
+      4369
+     ],
+     [
+      4575,
+      4365
+     ],
+     [
+      4563,
+      4359
+     ],
+     [
+      4552,
+      4356
+     ],
+     [
+      4543,
+      4354
+     ],
+     [
+      4528,
+      4354
+     ],
+     [
+      4516,
+      4345
+     ],
+     [
+      4508,
+      4339
+     ],
+     [
+      4495,
+      4329
+     ],
+     [
+      4479,
+      4316
+     ],
+     [
+      4462,
+      4302
+     ],
+     [
+      4437,
+      4292
+     ],
+     [
+      4405,
+      4279
+     ],
+     [
+      4370,
+      4267
+     ],
+     [
+      4347,
+      4256
+     ],
+     [
+      4328,
+      4246
+     ],
+     [
+      4311,
+      4234
+     ],
+     [
+      4294,
+      4222
+     ],
+     [
+      4286,
+      4215
+     ],
+     [
+      4279,
+      4207
+     ],
+     [
+      4279,
+      4200
+     ],
+     [
+      4284,
+      4195
+     ],
+     [
+      4284,
+      4192
+     ],
+     [
+      4280,
+      4187
+     ],
+     [
+      4270,
+      4179
+     ],
+     [
+      4266,
+      4175
+     ],
+     [
+      4256,
+      4176
+     ],
+     [
+      4240,
+      4175
+     ],
+     [
+      4226,
+      4172
+     ],
+     [
+      4219,
+      4166
+     ],
+     [
+      4216,
+      4167
+     ],
+     [
+      4209,
+      4163
+     ],
+     [
+      4198,
+      4154
+     ],
+     [
+      4189,
+      4146
+     ],
+     [
+      4175,
+      4140
+     ],
+     [
+      4163,
+      4134
+     ],
+     [
+      4151,
+      4125
+     ],
+     [
+      4139,
+      4121
+     ],
+     [
+      4127,
+      4121
+     ],
+     [
+      4110,
+      4119
+     ],
+     [
+      4096,
+      4122
+     ],
+     [
+      4080,
+      4124
+     ],
+     [
+      4067,
+      4120
+     ],
+     [
+      4051,
+      4111
+     ],
+     [
+      4039,
+      4101
+     ],
+     [
+      4032,
+      4093
+     ],
+     [
+      4028,
+      4092
+     ],
+     [
+      4018,
+      4092
+     ],
+     [
+      4014,
+      4088
+     ],
+     [
+      4014,
+      4080
+     ],
+     [
+      4017,
+      4081
+     ],
+     [
+      4010,
+      4079
+     ],
+     [
+      4003,
+      4078
+     ],
+     [
+      4000,
+      4077
+     ],
+     [
+      3996,
+      4077
+     ],
+     [
+      3993,
+      4073
+     ],
+     [
+      3989,
+      4067
+     ],
+     [
+      3990,
+      4061
+     ],
+     [
+      3994,
+      4060
+     ],
+     [
+      3993,
+      4058
+     ],
+     [
+      3993,
+      4056
+     ],
+     [
+      3990,
+      4053
+     ],
+     [
+      3991,
+      4053
+     ],
+     [
+      3994,
+      4052
+     ],
+     [
+      4003,
+      4056
+     ],
+     [
+      4006,
+      4057
+     ],
+     [
+      4002,
+      4061
+     ],
+     [
+      3999,
+      4064
+     ],
+     [
+      3996,
+      4071
+     ],
+     [
+      3989,
+      4075
+     ],
+     [
+      3985,
+      4077
+     ],
+     [
+      3977,
+      4075
+     ],
+     [
+      3977,
+      4068
+     ],
+     [
+      3969,
+      4063
+     ],
+     [
+      3966,
+      4058
+     ],
+     [
+      3962,
+      4051
+     ],
+     [
+      3961,
+      4043
+     ],
+     [
+      3969,
+      4032
+     ],
+     [
+      3976,
+      4024
+     ],
+     [
+      3983,
+      4019
+     ],
+     [
+      3984,
+      4017
+     ],
+     [
+      3977,
+      4008
+     ],
+     [
+      3972,
+      4005
+     ],
+     [
+      3970,
+      4002
+     ],
+     [
+      3976,
+      4000
+     ],
+     [
+      3979,
+      3998
+     ],
+     [
+      3978,
+      3990
+     ],
+     [
+      3979,
+      3984
+     ],
+     [
+      3983,
+      3981
+     ],
+     [
+      3987,
+      3979
+     ],
+     [
+      3986,
+      3974
+     ],
+     [
+      3978,
+      3969
+     ],
+     [
+      3969,
+      3968
+     ],
+     [
+      3967,
+      3973
+     ],
+     [
+      3968,
+      3976
+     ],
+     [
+      3965,
+      3978
+     ],
+     [
+      3954,
+      3982
+     ],
+     [
+      3939,
+      3989
+     ],
+     [
+      3929,
+      3987
+     ],
+     [
+      3914,
+      3986
+     ],
+     [
+      3895,
+      3980
+     ],
+     [
+      3879,
+      3966
+     ],
+     [
+      3868,
+      3963
+     ],
+     [
+      3850,
+      3957
+     ],
+     [
+      3852,
+      3957
+     ],
+     [
+      3869,
+      3966
+     ],
+     [
+      3870,
+      3960
+     ],
+     [
+      3867,
+      3957
+     ],
+     [
+      3865,
+      3955
+     ],
+     [
+      3856,
+      3949
+     ],
+     [
+      3849,
+      3946
+     ],
+     [
+      3844,
+      3943
+     ],
+     [
+      3826,
+      3934
+     ],
+     [
+      3805,
+      3917
+     ],
+     [
+      3803,
+      3917
+     ],
+     [
+      3798,
+      3919
+     ],
+     [
+      3794,
+      3921
+     ],
+     [
+      3791,
+      3931
+     ],
+     [
+      3783,
+      3930
+     ],
+     [
+      3776,
+      3931
+     ],
+     [
+      3770,
+      3937
+     ],
+     [
+      3772,
+      3946
+     ],
+     [
+      3769,
+      3948
+     ],
+     [
+      3760,
+      3946
+     ],
+     [
+      3754,
+      3943
+     ],
+     [
+      3736,
+      3938
+     ],
+     [
+      3717,
+      3937
+     ],
+     [
+      3706,
+      3943
+     ],
+     [
+      3702,
+      3952
+     ],
+     [
+      3697,
+      3960
+     ],
+     [
+      3694,
+      3962
+     ],
+     [
+      3695,
+      3966
+     ],
+     [
+      3689,
+      3970
+     ],
+     [
+      3684,
+      3970
+     ],
+     [
+      3686,
+      3974
+     ],
+     [
+      3687,
+      3975
+     ],
+     [
+      3692,
+      3979
+     ],
+     [
+      3700,
+      3987
+     ],
+     [
+      3702,
+      3992
+     ],
+     [
+      3705,
+      4001
+     ],
+     [
+      3704,
+      4004
+     ],
+     [
+      3705,
+      4005
+     ],
+     [
+      3707,
+      4010
+     ],
+     [
+      3708,
+      4011
+     ],
+     [
+      3714,
+      4014
+     ],
+     [
+      3726,
+      4018
+     ],
+     [
+      3734,
+      4022
+     ],
+     [
+      3743,
+      4023
+     ],
+     [
+      3753,
+      4021
+     ],
+     [
+      3766,
+      4014
+     ],
+     [
+      3770,
+      4011
+     ],
+     [
+      3779,
+      4013
+     ],
+     [
+      3783,
+      4007
+     ],
+     [
+      3776,
+      4006
+     ],
+     [
+      3786,
+      4009
+     ],
+     [
+      3794,
+      4015
+     ],
+     [
+      3807,
+      4020
+     ],
+     [
+      3839,
+      4029
+     ],
+     [
+      3846,
+      4032
+     ],
+     [
+      3855,
+      4035
+     ],
+     [
+      3855,
+      4034
+     ],
+     [
+      3843,
+      4030
+     ],
+     [
+      3848,
+      4029
+     ],
+     [
+      3853,
+      4028
+     ],
+     [
+      3866,
+      4031
+     ],
+     [
+      3888,
+      4035
+     ],
+     [
+      3889,
+      4035
+     ],
+     [
+      3894,
+      4035
+     ],
+     [
+      3887,
+      4029
+     ],
+     [
+      3872,
+      4022
+     ],
+     [
+      3865,
+      4022
+     ],
+     [
+      3855,
+      4018
+     ],
+     [
+      3857,
+      4020
+     ],
+     [
+      3874,
+      4027
+     ],
+     [
+      3882,
+      4031
+     ],
+     [
+      3895,
+      4036
+     ],
+     [
+      3912,
+      4042
+     ],
+     [
+      3933,
+      4049
+     ],
+     [
+      3948,
+      4056
+     ],
+     [
+      3962,
+      4059
+     ],
+     [
+      3970,
+      4058
+     ],
+     [
+      3975,
+      4056
+     ],
+     [
+      3982,
+      4055
+     ],
+     [
+      3987,
+      4056
+     ],
+     [
+      3984,
+      4055
+     ],
+     [
+      3970,
+      4044
+     ],
+     [
+      3967,
+      4042
+     ],
+     [
+      3960,
+      4035
+     ],
+     [
+      3945,
+      4028
+     ],
+     [
+      3933,
+      4022
+     ],
+     [
+      3940,
+      4026
+     ],
+     [
+      3940,
+      4026
+     ],
+     [
+      3943,
+      4027
+     ],
+     [
+      3950,
+      4032
+     ],
+     [
+      3964,
+      4039
+     ],
+     [
+      3974,
+      4044
+     ],
+     [
+      3988,
+      4050
+     ],
+     [
+      3997,
+      4049
+     ],
+     [
+      4008,
+      4054
+     ],
+     [
+      4017,
+      4057
+     ],
+     [
+      4024,
+      4061
+     ],
+     [
+      4041,
+      4068
+     ],
+     [
+      4043,
+      4068
+     ],
+     [
+      4045,
+      4068
+     ],
+     [
+      4050,
+      4070
+     ],
+     [
+      4051,
+      4075
+     ],
+     [
+      4059,
+      4077
+     ],
+     [
+      4063,
+      4076
+     ],
+     [
+      4063,
+      4080
+     ],
+     [
+      4066,
+      4087
+     ],
+     [
+      4067,
+      4086
+     ],
+     [
+      4066,
+      4082
+     ],
+     [
+      4070,
+      4079
+     ],
+     [
+      4078,
+      4074
+     ],
+     [
+      4084,
+      4072
+     ],
+     [
+      4092,
+      4072
+     ],
+     [
+      4108,
+      4077
+     ],
+     [
+      4149,
+      4086
+     ],
+     [
+      4165,
+      4087
+     ],
+     [
+      4174,
+      4088
+     ],
+     [
+      4170,
+      4086
+     ],
+     [
+      4159,
+      4079
+     ],
+     [
+      4172,
+      4082
+     ],
+     [
+      4181,
+      4085
+     ],
+     [
+      4187,
+      4082
+     ],
+     [
+      4189,
+      4066
+     ],
+     [
+      4198,
+      4070
+     ],
+     [
+      4208,
+      4078
+     ],
+     [
+      4217,
+      4091
+     ],
+     [
+      4223,
+      4114
+     ],
+     [
+      4237,
+      4123
+     ],
+     [
+      4247,
+      4129
+     ],
+     [
+      4257,
+      4133
+     ],
+     [
+      4276,
+      4140
+     ],
+     [
+      4288,
+      4144
+     ],
+     [
+      4296,
+      4148
+     ],
+     [
+      4309,
+      4152
+     ],
+     [
+      4321,
+      4157
+     ],
+     [
+      4324,
+      4160
+     ],
+     [
+      4326,
+      4163
+     ],
+     [
+      4328,
+      4166
+     ],
+     [
+      4336,
+      4175
+     ],
+     [
+      4345,
+      4180
+     ],
+     [
+      4356,
+      4184
+     ],
+     [
+      4370,
+      4189
+     ],
+     [
+      4395,
+      4200
+     ],
+     [
+      4405,
+      4208
+     ],
+     [
+      4418,
+      4219
+     ],
+     [
+      4431,
+      4234
+     ],
+     [
+      4436,
+      4244
+     ],
+     [
+      4450,
+      4252
+     ],
+     [
+      4461,
+      4259
+     ],
+     [
+      4473,
+      4263
+     ],
+     [
+      4477,
+      4263
+     ],
+     [
+      4487,
+      4269
+     ],
+     [
+      4493,
+      4274
+     ],
+     [
+      4498,
+      4276
+     ],
+     [
+      4505,
+      4277
+     ],
+     [
+      4507,
+      4282
+     ],
+     [
+      4506,
+      4286
+     ],
+     [
+      4509,
+      4293
+     ],
+     [
+      4511,
+      4300
+     ],
+     [
+      4514,
+      4306
+     ],
+     [
+      4520,
+      4312
+     ],
+     [
+      4528,
+      4324
+     ],
+     [
+      4546,
+      4342
+     ],
+     [
+      4552,
+      4348
+     ],
+     [
+      4554,
+      4350
+     ],
+     [
+      4555,
+      4352
+     ],
+     [
+      4568,
+      4361
+     ],
+     [
+      4567,
+      4362
+     ],
+     [
+      4560,
+      4357
+     ],
+     [
+      4528,
+      4334
+     ],
+     [
+      4524,
+      4343
+     ],
+     [
+      4524,
+      4346
+     ],
+     [
+      4532,
+      4354
+     ],
+     [
+      4543,
+      4364
+     ],
+     [
+      4544,
+      4369
+     ],
+     [
+      4554,
+      4377
+     ],
+     [
+      4570,
+      4383
+     ],
+     [
+      4586,
+      4391
+     ],
+     [
+      4598,
+      4400
+     ],
+     [
+      4613,
+      4407
+     ],
+     [
+      4636,
+      4415
+     ],
+     [
+      4661,
+      4422
+     ],
+     [
+      4690,
+      4429
+     ],
+     [
+      4711,
+      4437
+     ],
+     [
+      4726,
+      4447
+     ],
+     [
+      4738,
+      4457
+     ],
+     [
+      4748,
+      4470
+     ],
+     [
+      4765,
+      4478
+     ],
+     [
+      4774,
+      4479
+     ],
+     [
+      4778,
+      4476
+     ],
+     [
+      4776,
+      4461
+     ],
+     [
+      4779,
+      4463
+     ],
+     [
+      4779,
+      4465
+     ],
+     [
+      4781,
+      4470
+     ],
+     [
+      4788,
+      4480
+     ],
+     [
+      4788,
+      4481
+     ],
+     [
+      4785,
+      4481
+     ],
+     [
+      4782,
+      4478
+     ],
+     [
+      4777,
+      4470
+     ],
+     [
+      4770,
+      4467
+     ],
+     [
+      4762,
+      4461
+     ],
+     [
+      4749,
+      4450
+     ],
+     [
+      4730,
+      4435
+     ],
+     [
+      4712,
+      4424
+     ],
+     [
+      4697,
+      4412
+     ],
+     [
+      4676,
+      4400
+     ],
+     [
+      4650,
+      4378
+     ],
+     [
+      4623,
+      4364
+     ],
+     [
+      4594,
+      4344
+     ],
+     [
+      4566,
+      4327
+     ],
+     [
+      4541,
+      4321
+     ],
+     [
+      4515,
+      4315
+     ],
+     [
+      4488,
+      4308
+     ],
+     [
+      4466,
+      4302
+     ],
+     [
+      4444,
+      4300
+     ],
+     [
+      4421,
+      4290
+     ],
+     [
+      4398,
+      4281
+     ],
+     [
+      4371,
+      4271
+     ],
+     [
+      4345,
+      4260
+     ],
+     [
+      4322,
+      4254
+     ],
+     [
+      4296,
+      4244
+     ],
+     [
+      4272,
+      4235
+     ],
+     [
+      4250,
+      4228
+     ],
+     [
+      4227,
+      4216
+     ],
+     [
+      4203,
+      4196
+     ],
+     [
+      4179,
+      4178
+     ],
+     [
+      4161,
+      4164
+     ],
+     [
+      4141,
+      4148
+     ],
+     [
+      4122,
+      4134
+     ],
+     [
+      4104,
+      4117
+     ],
+     [
+      4087,
+      4100
+     ],
+     [
+      4064,
+      4080
+     ],
+     [
+      4041,
+      4062
+     ],
+     [
+      4016,
+      4047
+     ],
+     [
+      3991,
+      4033
+     ],
+     [
+      3964,
+      4016
+     ],
+     [
+      3938,
+      4000
+     ],
+     [
+      3913,
+      3982
+     ],
+     [
+      3885,
+      3965
+     ],
+     [
+      3863,
+      3954
+     ],
+     [
+      3841,
+      3943
+     ],
+     [
+      3818,
+      3925
+     ],
+     [
+      3796,
+      3902
+     ],
+     [
+      3772,
+      3883
+     ],
+     [
+      3748,
+      3860
+     ],
+     [
+      3722,
+      3834
+     ],
+     [
+      3694,
+      3803
+     ],
+     [
+      3670,
+      3783
+     ],
+     [
+      3651,
+      3761
+     ],
+     [
+      3633,
+      3740
+     ],
+     [
+      3614,
+      3714
+     ],
+     [
+      3596,
+      3693
+     ],
+     [
+      3578,
+      3671
+     ],
+     [
+      3559,
+      3642
+     ],
+     [
+      3536,
+      3590
+     ],
+     [
+      3518,
+      3560
+     ],
+     [
+      3505,
+      3539
+     ],
+     [
+      3488,
+      3501
+     ],
+     [
+      3466,
+      3444
+     ],
+     [
+      3457,
+      3423
+     ],
+     [
+      3439,
+      3383
+     ],
+     [
+      3422,
+      3336
+     ],
+     [
+      3408,
+      3295
+     ],
+     [
+      3389,
+      3261
+     ],
+     [
+      3367,
+      3232
+     ],
+     [
+      3346,
+      3197
+     ],
+     [
+      3328,
+      3174
+     ],
+     [
+      3305,
+      3158
+     ],
+     [
+      3286,
+      3127
+     ],
+     [
+      3270,
+      3094
+     ],
+     [
+      3259,
+      3065
+     ],
+     [
+      3256,
+      3022
+     ],
+     [
+      3251,
+      2981
+     ],
+     [
+      3249,
+      2931
+     ],
+     [
+      3255,
+      2826
+     ],
+     [
+      3246,
+      2789
+     ],
+     [
+      3233,
+      2761
+     ],
+     [
+      3222,
+      2738
+     ],
+     [
+      3206,
+      2732
+     ],
+     [
+      3190,
+      2700
+     ],
+     [
+      3175,
+      2664
+     ],
+     [
+      3163,
+      2631
+     ],
+     [
+      3151,
+      2598
+     ],
+     [
+      3143,
+      2573
+     ],
+     [
+      3131,
+      2547
+     ],
+     [
+      3110,
+      2536
+     ],
+     [
+      3095,
+      2519
+     ],
+     [
+      3119,
+      2480
+     ],
+     [
+      3142,
+      2434
+     ],
+     [
+      5519,
+      6406
+     ],
+     [
+      6466,
+      8014
+     ],
+     [
+      6441,
+      8030
+     ],
+     [
+      6402,
+      8043
+     ],
+     [
+      6353,
+      7856
+     ],
+     [
+      3285,
+      2304
+     ],
+     [
+      3306,
+      2283
+     ]
+    ]
+   },
+   "PHerc1545": {
+    "volume": "20250821151648-9.362um-1.2m-113keV-masked.zarr",
+    "coarse_level": 5,
+    "axis_yx_level0_every_32_slices": [
+     [
+      830,
+      6637
+     ],
+     [
+      830,
+      6637
+     ],
+     [
+      830,
+      6637
+     ],
+     [
+      830,
+      6637
+     ],
+     [
+      830,
+      6637
+     ],
+     [
+      830,
+      6637
+     ],
+     [
+      830,
+      6637
+     ],
+     [
+      830,
+      6637
+     ],
+     [
+      830,
+      6637
+     ],
+     [
+      830,
+      6637
+     ],
+     [
+      830,
+      6637
+     ],
+     [
+      830,
+      6637
+     ],
+     [
+      830,
+      6637
+     ],
+     [
+      830,
+      6637
+     ],
+     [
+      830,
+      6637
+     ],
+     [
+      830,
+      6637
+     ],
+     [
+      830,
+      6637
+     ],
+     [
+      830,
+      6637
+     ],
+     [
+      830,
+      6637
+     ],
+     [
+      830,
+      6637
+     ],
+     [
+      830,
+      6637
+     ],
+     [
+      830,
+      6637
+     ],
+     [
+      830,
+      6637
+     ],
+     [
+      830,
+      6637
+     ],
+     [
+      833,
+      6639
+     ],
+     [
+      834,
+      6641
+     ],
+     [
+      836,
+      6643
+     ],
+     [
+      848,
+      5131
+     ],
+     [
+      882,
+      840
+     ],
+     [
+      882,
+      839
+     ],
+     [
+      884,
+      845
+     ],
+     [
+      1264,
+      1635
+     ],
+     [
+      2465,
+      4020
+     ],
+     [
+      2477,
+      4018
+     ],
+     [
+      2505,
+      4110
+     ],
+     [
+      2532,
+      4167
+     ],
+     [
+      2570,
+      4182
+     ],
+     [
+      2549,
+      4179
+     ],
+     [
+      2520,
+      4174
+     ],
+     [
+      2507,
+      4189
+     ],
+     [
+      3900,
+      4614
+     ],
+     [
+      3963,
+      4902
+     ],
+     [
+      3812,
+      4869
+     ],
+     [
+      2746,
+      4129
+     ],
+     [
+      1777,
+      4085
+     ],
+     [
+      1882,
+      4059
+     ],
+     [
+      1962,
+      4006
+     ],
+     [
+      1997,
+      4040
+     ],
+     [
+      2041,
+      4085
+     ],
+     [
+      2135,
+      4092
+     ],
+     [
+      2247,
+      4107
+     ],
+     [
+      2326,
+      4082
+     ],
+     [
+      2389,
+      4040
+     ],
+     [
+      2475,
+      4029
+     ],
+     [
+      2549,
+      4029
+     ],
+     [
+      2623,
+      4020
+     ],
+     [
+      2697,
+      3967
+     ],
+     [
+      2754,
+      3909
+     ],
+     [
+      2807,
+      3863
+     ],
+     [
+      2870,
+      3835
+     ],
+     [
+      2951,
+      3805
+     ],
+     [
+      3034,
+      3776
+     ],
+     [
+      3159,
+      3765
+     ],
+     [
+      3283,
+      3745
+     ],
+     [
+      3336,
+      3714
+     ],
+     [
+      3386,
+      3703
+     ],
+     [
+      3452,
+      3709
+     ],
+     [
+      3528,
+      3730
+     ],
+     [
+      3620,
+      3749
+     ],
+     [
+      3687,
+      3752
+     ],
+     [
+      3721,
+      3750
+     ],
+     [
+      3740,
+      3753
+     ],
+     [
+      3744,
+      3752
+     ],
+     [
+      3744,
+      3761
+     ],
+     [
+      3742,
+      3774
+     ],
+     [
+      3741,
+      3784
+     ],
+     [
+      3747,
+      3797
+     ],
+     [
+      3741,
+      3798
+     ],
+     [
+      3738,
+      3800
+     ],
+     [
+      3728,
+      3801
+     ],
+     [
+      3711,
+      3797
+     ],
+     [
+      3694,
+      3797
+     ],
+     [
+      3684,
+      3804
+     ],
+     [
+      3675,
+      3814
+     ],
+     [
+      3668,
+      3825
+     ],
+     [
+      3660,
+      3826
+     ],
+     [
+      3656,
+      3825
+     ],
+     [
+      3650,
+      3819
+     ],
+     [
+      3643,
+      3805
+     ],
+     [
+      3638,
+      3809
+     ],
+     [
+      3633,
+      3811
+     ],
+     [
+      3623,
+      3811
+     ],
+     [
+      3619,
+      3819
+     ],
+     [
+      3615,
+      3822
+     ],
+     [
+      3614,
+      3829
+     ],
+     [
+      3618,
+      3839
+     ],
+     [
+      3621,
+      3849
+     ],
+     [
+      3631,
+      3859
+     ],
+     [
+      3638,
+      3862
+     ],
+     [
+      3643,
+      3866
+     ],
+     [
+      3644,
+      3870
+     ],
+     [
+      3645,
+      3875
+     ],
+     [
+      3645,
+      3878
+     ],
+     [
+      3646,
+      3886
+     ],
+     [
+      3646,
+      3898
+     ],
+     [
+      3645,
+      3903
+     ],
+     [
+      3641,
+      3907
+     ],
+     [
+      3634,
+      3910
+     ],
+     [
+      3630,
+      3913
+     ],
+     [
+      3627,
+      3915
+     ],
+     [
+      3622,
+      3912
+     ],
+     [
+      3612,
+      3905
+     ],
+     [
+      3607,
+      3894
+     ],
+     [
+      3608,
+      3883
+     ],
+     [
+      3606,
+      3871
+     ],
+     [
+      3605,
+      3865
+     ],
+     [
+      3600,
+      3864
+     ],
+     [
+      3592,
+      3861
+     ],
+     [
+      3582,
+      3855
+     ],
+     [
+      3565,
+      3845
+     ],
+     [
+      3549,
+      3832
+     ],
+     [
+      3541,
+      3826
+     ],
+     [
+      3534,
+      3818
+     ],
+     [
+      3530,
+      3819
+     ],
+     [
+      3524,
+      3818
+     ],
+     [
+      3516,
+      3819
+     ],
+     [
+      3508,
+      3818
+     ],
+     [
+      3504,
+      3824
+     ],
+     [
+      3499,
+      3831
+     ],
+     [
+      3497,
+      3836
+     ],
+     [
+      3492,
+      3843
+     ],
+     [
+      3485,
+      3856
+     ],
+     [
+      3478,
+      3858
+     ],
+     [
+      3474,
+      3850
+     ],
+     [
+      3469,
+      3843
+     ],
+     [
+      3464,
+      3836
+     ],
+     [
+      3459,
+      3827
+     ],
+     [
+      3454,
+      3822
+     ],
+     [
+      3448,
+      3819
+     ],
+     [
+      3440,
+      3822
+     ],
+     [
+      3433,
+      3831
+     ],
+     [
+      3427,
+      3838
+     ],
+     [
+      3419,
+      3842
+     ],
+     [
+      3417,
+      3848
+     ],
+     [
+      3409,
+      3852
+     ],
+     [
+      3397,
+      3857
+     ],
+     [
+      3386,
+      3860
+     ],
+     [
+      3371,
+      3859
+     ],
+     [
+      3357,
+      3864
+     ],
+     [
+      3340,
+      3863
+     ],
+     [
+      3321,
+      3862
+     ],
+     [
+      3306,
+      3859
+     ],
+     [
+      3286,
+      3852
+     ],
+     [
+      3276,
+      3844
+     ],
+     [
+      3275,
+      3842
+     ],
+     [
+      3270,
+      3840
+     ],
+     [
+      3266,
+      3836
+     ],
+     [
+      3264,
+      3834
+     ],
+     [
+      3261,
+      3834
+     ],
+     [
+      3252,
+      3826
+     ],
+     [
+      3240,
+      3813
+     ],
+     [
+      3235,
+      3804
+     ],
+     [
+      3234,
+      3792
+     ],
+     [
+      3233,
+      3780
+     ],
+     [
+      3235,
+      3774
+     ],
+     [
+      3236,
+      3769
+     ],
+     [
+      3240,
+      3763
+     ],
+     [
+      3242,
+      3753
+     ],
+     [
+      3248,
+      3744
+     ],
+     [
+      3255,
+      3739
+     ],
+     [
+      3256,
+      3723
+     ],
+     [
+      3259,
+      3706
+     ],
+     [
+      3257,
+      3696
+     ],
+     [
+      3256,
+      3690
+     ],
+     [
+      3256,
+      3689
+     ],
+     [
+      3254,
+      3685
+     ],
+     [
+      3257,
+      3683
+     ],
+     [
+      3254,
+      3682
+     ],
+     [
+      3251,
+      3683
+     ],
+     [
+      3250,
+      3688
+     ],
+     [
+      3253,
+      3694
+     ],
+     [
+      3255,
+      3698
+     ],
+     [
+      3255,
+      3702
+     ],
+     [
+      3253,
+      3706
+     ],
+     [
+      3251,
+      3716
+     ],
+     [
+      3249,
+      3721
+     ],
+     [
+      3250,
+      3730
+     ],
+     [
+      3245,
+      3736
+     ],
+     [
+      3237,
+      3739
+     ],
+     [
+      3227,
+      3742
+     ],
+     [
+      3204,
+      3747
+     ],
+     [
+      3174,
+      3753
+     ],
+     [
+      3140,
+      3766
+     ],
+     [
+      3121,
+      3774
+     ],
+     [
+      3104,
+      3778
+     ],
+     [
+      3081,
+      3785
+     ],
+     [
+      3054,
+      3796
+     ],
+     [
+      3039,
+      3800
+     ],
+     [
+      3027,
+      3809
+     ],
+     [
+      3032,
+      3815
+     ],
+     [
+      3053,
+      3812
+     ],
+     [
+      3058,
+      3809
+     ],
+     [
+      3066,
+      3806
+     ],
+     [
+      3077,
+      3800
+     ],
+     [
+      3082,
+      3793
+     ],
+     [
+      3083,
+      3787
+     ],
+     [
+      3083,
+      3783
+     ],
+     [
+      3087,
+      3783
+     ],
+     [
+      3089,
+      3778
+     ],
+     [
+      3096,
+      3770
+     ],
+     [
+      3105,
+      3760
+     ],
+     [
+      3121,
+      3755
+     ],
+     [
+      3139,
+      3750
+     ],
+     [
+      3151,
+      3747
+     ],
+     [
+      3160,
+      3740
+     ],
+     [
+      3173,
+      3731
+     ],
+     [
+      3185,
+      3727
+     ],
+     [
+      3196,
+      3735
+     ],
+     [
+      3201,
+      3737
+     ],
+     [
+      3199,
+      3732
+     ],
+     [
+      3191,
+      3725
+     ],
+     [
+      3182,
+      3717
+     ],
+     [
+      3176,
+      3709
+     ],
+     [
+      3172,
+      3707
+     ],
+     [
+      3169,
+      3706
+     ],
+     [
+      3173,
+      3707
+     ],
+     [
+      3180,
+      3704
+     ],
+     [
+      3183,
+      3690
+     ],
+     [
+      3183,
+      3675
+     ],
+     [
+      3187,
+      3659
+     ],
+     [
+      3192,
+      3641
+     ],
+     [
+      3205,
+      3635
+     ],
+     [
+      3219,
+      3623
+     ],
+     [
+      3231,
+      3612
+     ],
+     [
+      3243,
+      3609
+     ],
+     [
+      3258,
+      3611
+     ],
+     [
+      3271,
+      3616
+     ],
+     [
+      3281,
+      3618
+     ],
+     [
+      3291,
+      3619
+     ],
+     [
+      3304,
+      3619
+     ],
+     [
+      3315,
+      3612
+     ],
+     [
+      3325,
+      3599
+     ],
+     [
+      3337,
+      3588
+     ],
+     [
+      3350,
+      3585
+     ],
+     [
+      3362,
+      3580
+     ],
+     [
+      3374,
+      3583
+     ],
+     [
+      3383,
+      3578
+     ],
+     [
+      3396,
+      3576
+     ],
+     [
+      3410,
+      3579
+     ],
+     [
+      3414,
+      3575
+     ],
+     [
+      3416,
+      3563
+     ],
+     [
+      3418,
+      3545
+     ],
+     [
+      3415,
+      3532
+     ],
+     [
+      3409,
+      3525
+     ],
+     [
+      3403,
+      3517
+     ],
+     [
+      3400,
+      3512
+     ],
+     [
+      3399,
+      3508
+     ],
+     [
+      3399,
+      3504
+     ],
+     [
+      3400,
+      3505
+     ],
+     [
+      3392,
+      3502
+     ],
+     [
+      3383,
+      3499
+     ],
+     [
+      3383,
+      3503
+     ],
+     [
+      3381,
+      3502
+     ],
+     [
+      3378,
+      3500
+     ],
+     [
+      3372,
+      3504
+     ],
+     [
+      3372,
+      3503
+     ],
+     [
+      3366,
+      3498
+     ],
+     [
+      3361,
+      3499
+     ],
+     [
+      3355,
+      3491
+     ],
+     [
+      3350,
+      3491
+     ],
+     [
+      3346,
+      3487
+     ],
+     [
+      3344,
+      3482
+     ],
+     [
+      3341,
+      3484
+     ],
+     [
+      3340,
+      3491
+     ],
+     [
+      3334,
+      3491
+     ],
+     [
+      3333,
+      3486
+     ],
+     [
+      3328,
+      3487
+     ],
+     [
+      3327,
+      3491
+     ],
+     [
+      3324,
+      3490
+     ],
+     [
+      3322,
+      3487
+     ],
+     [
+      3316,
+      3484
+     ],
+     [
+      3314,
+      3482
+     ],
+     [
+      3312,
+      3481
+     ],
+     [
+      3311,
+      3477
+     ],
+     [
+      3309,
+      3479
+     ],
+     [
+      3310,
+      3484
+     ],
+     [
+      3311,
+      3487
+     ],
+     [
+      3311,
+      3485
+     ],
+     [
+      3309,
+      3480
+     ],
+     [
+      3306,
+      3480
+     ],
+     [
+      3307,
+      3477
+     ],
+     [
+      3302,
+      3472
+     ],
+     [
+      3295,
+      3469
+     ],
+     [
+      3294,
+      3472
+     ],
+     [
+      3294,
+      3474
+     ],
+     [
+      3291,
+      3477
+     ],
+     [
+      3288,
+      3481
+     ],
+     [
+      3286,
+      3487
+     ],
+     [
+      3287,
+      3495
+     ],
+     [
+      3284,
+      3500
+     ],
+     [
+      3282,
+      3502
+     ],
+     [
+      3283,
+      3508
+     ],
+     [
+      3282,
+      3509
+     ],
+     [
+      3283,
+      3512
+     ],
+     [
+      3284,
+      3515
+     ],
+     [
+      3283,
+      3517
+     ],
+     [
+      3281,
+      3522
+     ],
+     [
+      3283,
+      3530
+     ],
+     [
+      3277,
+      3535
+     ],
+     [
+      3272,
+      3532
+     ],
+     [
+      3268,
+      3534
+     ],
+     [
+      3265,
+      3533
+     ],
+     [
+      3261,
+      3538
+     ],
+     [
+      3258,
+      3544
+     ],
+     [
+      3257,
+      3546
+     ],
+     [
+      3258,
+      3549
+     ],
+     [
+      3258,
+      3555
+     ],
+     [
+      3258,
+      3560
+     ],
+     [
+      3255,
+      3561
+     ],
+     [
+      3252,
+      3562
+     ],
+     [
+      3252,
+      3565
+     ],
+     [
+      3248,
+      3562
+     ],
+     [
+      3244,
+      3560
+     ],
+     [
+      3236,
+      3562
+     ],
+     [
+      3225,
+      3561
+     ],
+     [
+      3225,
+      3565
+     ],
+     [
+      3232,
+      3576
+     ],
+     [
+      3240,
+      3578
+     ],
+     [
+      3250,
+      3580
+     ],
+     [
+      3255,
+      3582
+     ],
+     [
+      3259,
+      3584
+     ],
+     [
+      3257,
+      3580
+     ],
+     [
+      3246,
+      3569
+     ],
+     [
+      3248,
+      3566
+     ],
+     [
+      3253,
+      3564
+     ],
+     [
+      3257,
+      3562
+     ],
+     [
+      3259,
+      3562
+     ],
+     [
+      3261,
+      3559
+     ],
+     [
+      3261,
+      3557
+     ],
+     [
+      3263,
+      3556
+     ],
+     [
+      3266,
+      3559
+     ],
+     [
+      3267,
+      3555
+     ],
+     [
+      3268,
+      3559
+     ],
+     [
+      3264,
+      3557
+     ],
+     [
+      3264,
+      3559
+     ],
+     [
+      3262,
+      3555
+     ],
+     [
+      3259,
+      3549
+     ],
+     [
+      3260,
+      3542
+     ],
+     [
+      3263,
+      3538
+     ],
+     [
+      3268,
+      3536
+     ],
+     [
+      3271,
+      3532
+     ],
+     [
+      3276,
+      3527
+     ],
+     [
+      3280,
+      3519
+     ],
+     [
+      3287,
+      3517
+     ],
+     [
+      3293,
+      3517
+     ],
+     [
+      3296,
+      3512
+     ],
+     [
+      3300,
+      3509
+     ],
+     [
+      3307,
+      3514
+     ],
+     [
+      3313,
+      3518
+     ],
+     [
+      3319,
+      3523
+     ],
+     [
+      3327,
+      3525
+     ],
+     [
+      3330,
+      3522
+     ],
+     [
+      3335,
+      3525
+     ],
+     [
+      3339,
+      3527
+     ],
+     [
+      3344,
+      3529
+     ],
+     [
+      3352,
+      3536
+     ],
+     [
+      3360,
+      3542
+     ],
+     [
+      3370,
+      3547
+     ],
+     [
+      3381,
+      3555
+     ],
+     [
+      3393,
+      3562
+     ],
+     [
+      3403,
+      3572
+     ],
+     [
+      3411,
+      3579
+     ],
+     [
+      3421,
+      3589
+     ],
+     [
+      3431,
+      3599
+     ],
+     [
+      3441,
+      3608
+     ],
+     [
+      3451,
+      3614
+     ],
+     [
+      3463,
+      3622
+     ],
+     [
+      3486,
+      3637
+     ],
+     [
+      3507,
+      3649
+     ],
+     [
+      3527,
+      3663
+     ],
+     [
+      3548,
+      3674
+     ],
+     [
+      3572,
+      3686
+     ],
+     [
+      3589,
+      3701
+     ],
+     [
+      3608,
+      3717
+     ],
+     [
+      3627,
+      3729
+     ],
+     [
+      3645,
+      3738
+     ],
+     [
+      3662,
+      3741
+     ],
+     [
+      3679,
+      3745
+     ],
+     [
+      3704,
+      3747
+     ],
+     [
+      3719,
+      3745
+     ],
+     [
+      3734,
+      3747
+     ],
+     [
+      3748,
+      3750
+     ],
+     [
+      3762,
+      3760
+     ],
+     [
+      3776,
+      3764
+     ],
+     [
+      3788,
+      3765
+     ],
+     [
+      3805,
+      3773
+     ],
+     [
+      3831,
+      3771
+     ],
+     [
+      3835,
+      3770
+     ],
+     [
+      3837,
+      3766
+     ],
+     [
+      3842,
+      3761
+     ],
+     [
+      3843,
+      3758
+     ],
+     [
+      3851,
+      3757
+     ],
+     [
+      3852,
+      3759
+     ],
+     [
+      3854,
+      3757
+     ],
+     [
+      3856,
+      3754
+     ],
+     [
+      3857,
+      3752
+     ],
+     [
+      3855,
+      3749
+     ],
+     [
+      3859,
+      3740
+     ],
+     [
+      3869,
+      3726
+     ],
+     [
+      3875,
+      3732
+     ],
+     [
+      3881,
+      3734
+     ],
+     [
+      3885,
+      3737
+     ],
+     [
+      3894,
+      3749
+     ],
+     [
+      3908,
+      3749
+     ],
+     [
+      3925,
+      3749
+     ],
+     [
+      3941,
+      3747
+     ],
+     [
+      3951,
+      3737
+     ],
+     [
+      3958,
+      3734
+     ],
+     [
+      3965,
+      3729
+     ],
+     [
+      3978,
+      3729
+     ],
+     [
+      3984,
+      3732
+     ],
+     [
+      3993,
+      3735
+     ],
+     [
+      3998,
+      3742
+     ],
+     [
+      4010,
+      3752
+     ],
+     [
+      4023,
+      3753
+     ],
+     [
+      4024,
+      3754
+     ],
+     [
+      4024,
+      3754
+     ],
+     [
+      4028,
+      3760
+     ],
+     [
+      4032,
+      3759
+     ],
+     [
+      4036,
+      3762
+     ],
+     [
+      4050,
+      3768
+     ],
+     [
+      4064,
+      3776
+     ],
+     [
+      4063,
+      3790
+     ],
+     [
+      4077,
+      3797
+     ],
+     [
+      4091,
+      3801
+     ],
+     [
+      4105,
+      3809
+     ],
+     [
+      4125,
+      3817
+     ],
+     [
+      4137,
+      3821
+     ],
+     [
+      4143,
+      3823
+     ],
+     [
+      4151,
+      3820
+     ],
+     [
+      4158,
+      3822
+     ],
+     [
+      4168,
+      3817
+     ],
+     [
+      4176,
+      3809
+     ],
+     [
+      4184,
+      3806
+     ],
+     [
+      4192,
+      3797
+     ],
+     [
+      4193,
+      3790
+     ],
+     [
+      4195,
+      3790
+     ],
+     [
+      4202,
+      3793
+     ],
+     [
+      4207,
+      3795
+     ],
+     [
+      4215,
+      3801
+     ],
+     [
+      4228,
+      3804
+     ],
+     [
+      4241,
+      3805
+     ],
+     [
+      4253,
+      3811
+     ],
+     [
+      4270,
+      3815
+     ],
+     [
+      4281,
+      3814
+     ],
+     [
+      4295,
+      3814
+     ],
+     [
+      4319,
+      3810
+     ],
+     [
+      4330,
+      3814
+     ],
+     [
+      4340,
+      3813
+     ],
+     [
+      4348,
+      3808
+     ],
+     [
+      4356,
+      3802
+     ],
+     [
+      4361,
+      3798
+     ],
+     [
+      4369,
+      3796
+     ],
+     [
+      4370,
+      3799
+     ],
+     [
+      4366,
+      3803
+     ],
+     [
+      4372,
+      3804
+     ],
+     [
+      4379,
+      3810
+     ],
+     [
+      4382,
+      3806
+     ],
+     [
+      4387,
+      3805
+     ],
+     [
+      4396,
+      3812
+     ],
+     [
+      4406,
+      3822
+     ],
+     [
+      4419,
+      3823
+     ],
+     [
+      4443,
+      3815
+     ],
+     [
+      4451,
+      3827
+     ],
+     [
+      4458,
+      3837
+     ],
+     [
+      4459,
+      3839
+     ],
+     [
+      4459,
+      3841
+     ],
+     [
+      4461,
+      3841
+     ],
+     [
+      4462,
+      3840
+     ],
+     [
+      4465,
+      3839
+     ],
+     [
+      4468,
+      3845
+     ],
+     [
+      4470,
+      3843
+     ],
+     [
+      4471,
+      3842
+     ],
+     [
+      4472,
+      3842
+     ],
+     [
+      4471,
+      3841
+     ],
+     [
+      4471,
+      3845
+     ],
+     [
+      4474,
+      3849
+     ],
+     [
+      4474,
+      3851
+     ],
+     [
+      4472,
+      3853
+     ],
+     [
+      4466,
+      3849
+     ],
+     [
+      4459,
+      3847
+     ],
+     [
+      4449,
+      3844
+     ],
+     [
+      4443,
+      3844
+     ],
+     [
+      4441,
+      3849
+     ],
+     [
+      4443,
+      3856
+     ],
+     [
+      4444,
+      3855
+     ],
+     [
+      4443,
+      3861
+     ],
+     [
+      4445,
+      3863
+     ],
+     [
+      4447,
+      3865
+     ],
+     [
+      4450,
+      3869
+     ],
+     [
+      4454,
+      3870
+     ],
+     [
+      4456,
+      3868
+     ],
+     [
+      4462,
+      3869
+     ],
+     [
+      4474,
+      3865
+     ],
+     [
+      4486,
+      3863
+     ],
+     [
+      4496,
+      3857
+     ],
+     [
+      4508,
+      3850
+     ],
+     [
+      4523,
+      3850
+     ],
+     [
+      4537,
+      3848
+     ],
+     [
+      4545,
+      3848
+     ],
+     [
+      4553,
+      3847
+     ],
+     [
+      4560,
+      3848
+     ],
+     [
+      4565,
+      3848
+     ],
+     [
+      4570,
+      3848
+     ],
+     [
+      4574,
+      3841
+     ],
+     [
+      4573,
+      3826
+     ],
+     [
+      4568,
+      3813
+     ],
+     [
+      4568,
+      3806
+     ],
+     [
+      4565,
+      3803
+     ],
+     [
+      4558,
+      3812
+     ],
+     [
+      4553,
+      3811
+     ],
+     [
+      4548,
+      3805
+     ],
+     [
+      4543,
+      3789
+     ],
+     [
+      4540,
+      3778
+     ],
+     [
+      4537,
+      3770
+     ],
+     [
+      4538,
+      3759
+     ],
+     [
+      4544,
+      3743
+     ],
+     [
+      4550,
+      3723
+     ],
+     [
+      4552,
+      3684
+     ],
+     [
+      4562,
+      3657
+     ],
+     [
+      4572,
+      3630
+     ],
+     [
+      4583,
+      3616
+     ],
+     [
+      4595,
+      3601
+     ],
+     [
+      4602,
+      3597
+     ],
+     [
+      4611,
+      3585
+     ],
+     [
+      4624,
+      3576
+     ],
+     [
+      4642,
+      3577
+     ],
+     [
+      4656,
+      3570
+     ],
+     [
+      4667,
+      3561
+     ],
+     [
+      4679,
+      3551
+     ],
+     [
+      4692,
+      3549
+     ],
+     [
+      4696,
+      3540
+     ],
+     [
+      4705,
+      3532
+     ],
+     [
+      4718,
+      3530
+     ],
+     [
+      4731,
+      3522
+     ],
+     [
+      4740,
+      3514
+     ],
+     [
+      4750,
+      3508
+     ],
+     [
+      4756,
+      3503
+     ],
+     [
+      4763,
+      3501
+     ],
+     [
+      4771,
+      3494
+     ],
+     [
+      4779,
+      3487
+     ],
+     [
+      4793,
+      3476
+     ],
+     [
+      4820,
+      3457
+     ],
+     [
+      4835,
+      3446
+     ],
+     [
+      4853,
+      3437
+     ],
+     [
+      4871,
+      3434
+     ],
+     [
+      4876,
+      3429
+     ],
+     [
+      4888,
+      3429
+     ],
+     [
+      4898,
+      3435
+     ],
+     [
+      4904,
+      3445
+     ],
+     [
+      4915,
+      3454
+     ],
+     [
+      4922,
+      3455
+     ],
+     [
+      4931,
+      3460
+     ],
+     [
+      4941,
+      3457
+     ],
+     [
+      4944,
+      3448
+     ],
+     [
+      4948,
+      3438
+     ],
+     [
+      4955,
+      3429
+     ],
+     [
+      4964,
+      3419
+     ],
+     [
+      4977,
+      3419
+     ],
+     [
+      4984,
+      3414
+     ],
+     [
+      4987,
+      3405
+     ],
+     [
+      4989,
+      3400
+     ],
+     [
+      4989,
+      3391
+     ],
+     [
+      4986,
+      3382
+     ],
+     [
+      4985,
+      3377
+     ],
+     [
+      4981,
+      3372
+     ],
+     [
+      4978,
+      3365
+     ],
+     [
+      4976,
+      3359
+     ],
+     [
+      4972,
+      3357
+     ],
+     [
+      4968,
+      3360
+     ],
+     [
+      4970,
+      3363
+     ],
+     [
+      4965,
+      3369
+     ],
+     [
+      4958,
+      3369
+     ],
+     [
+      4955,
+      3371
+     ],
+     [
+      4955,
+      3370
+     ],
+     [
+      4950,
+      3365
+     ],
+     [
+      4947,
+      3363
+     ],
+     [
+      4942,
+      3362
+     ],
+     [
+      4936,
+      3355
+     ],
+     [
+      4934,
+      3354
+     ],
+     [
+      4932,
+      3351
+     ],
+     [
+      4932,
+      3350
+     ],
+     [
+      4931,
+      3348
+     ],
+     [
+      4923,
+      3336
+     ],
+     [
+      4916,
+      3329
+     ],
+     [
+      4911,
+      3330
+     ],
+     [
+      4909,
+      3325
+     ],
+     [
+      4908,
+      3319
+     ],
+     [
+      4909,
+      3318
+     ],
+     [
+      4911,
+      3323
+     ],
+     [
+      4913,
+      3323
+     ],
+     [
+      4913,
+      3317
+     ],
+     [
+      4916,
+      3318
+     ],
+     [
+      4922,
+      3320
+     ],
+     [
+      4922,
+      3308
+     ],
+     [
+      4925,
+      3300
+     ],
+     [
+      4933,
+      3296
+     ],
+     [
+      4942,
+      3299
+     ],
+     [
+      4947,
+      3299
+     ],
+     [
+      4954,
+      3287
+     ],
+     [
+      4965,
+      3281
+     ],
+     [
+      4979,
+      3283
+     ],
+     [
+      4996,
+      3283
+     ],
+     [
+      5009,
+      3273
+     ],
+     [
+      5023,
+      3270
+     ],
+     [
+      5047,
+      3272
+     ],
+     [
+      5069,
+      3268
+     ],
+     [
+      5086,
+      3265
+     ],
+     [
+      5106,
+      3266
+     ],
+     [
+      5122,
+      3265
+     ],
+     [
+      5154,
+      3276
+     ],
+     [
+      5176,
+      3280
+     ],
+     [
+      5200,
+      3288
+     ],
+     [
+      5228,
+      3291
+     ],
+     [
+      5265,
+      3276
+     ],
+     [
+      5288,
+      3283
+     ],
+     [
+      5309,
+      3289
+     ],
+     [
+      5336,
+      3296
+     ],
+     [
+      5372,
+      3311
+     ],
+     [
+      5399,
+      3338
+     ],
+     [
+      5423,
+      3363
+     ],
+     [
+      5446,
+      3373
+     ],
+     [
+      5473,
+      3385
+     ],
+     [
+      5491,
+      3385
+     ],
+     [
+      5512,
+      3387
+     ],
+     [
+      5532,
+      3396
+     ],
+     [
+      5556,
+      3408
+     ],
+     [
+      5582,
+      3426
+     ],
+     [
+      5611,
+      3451
+     ],
+     [
+      5636,
+      3469
+     ],
+     [
+      5664,
+      3490
+     ],
+     [
+      5687,
+      3504
+     ],
+     [
+      5715,
+      3512
+     ],
+     [
+      5744,
+      3520
+     ],
+     [
+      5771,
+      3530
+     ],
+     [
+      5797,
+      3549
+     ],
+     [
+      5827,
+      3592
+     ],
+     [
+      5854,
+      3643
+     ],
+     [
+      5869,
+      3652
+     ],
+     [
+      5891,
+      3656
+     ],
+     [
+      5916,
+      3676
+     ],
+     [
+      5939,
+      3688
+     ],
+     [
+      5959,
+      3685
+     ],
+     [
+      5972,
+      3648
+     ],
+     [
+      5971,
+      3627
+     ],
+     [
+      5980,
+      3732
+     ]
+    ]
+   },
+   "PHerc1218": {
+    "volume": "20250521120456-8.640um-1.2m-116keV-masked.zarr",
+    "coarse_level": 5,
+    "axis_yx_level0_every_32_slices": [
+     [
+      3821,
+      3807
+     ],
+     [
+      3817,
+      3807
+     ],
+     [
+      3809,
+      3813
+     ],
+     [
+      3740,
+      3862
+     ],
+     [
+      3415,
+      3932
+     ],
+     [
+      2953,
+      3873
+     ],
+     [
+      3897,
+      4194
+     ],
+     [
+      3866,
+      4053
+     ],
+     [
+      3819,
+      3964
+     ],
+     [
+      3826,
+      3970
+     ],
+     [
+      3825,
+      3947
+     ],
+     [
+      3843,
+      3982
+     ],
+     [
+      3789,
+      3868
+     ],
+     [
+      3795,
+      3844
+     ],
+     [
+      3780,
+      3725
+     ],
+     [
+      3822,
+      3262
+     ],
+     [
+      4098,
+      2747
+     ],
+     [
+      4032,
+      3936
+     ],
+     [
+      4005,
+      3840
+     ],
+     [
+      4020,
+      3888
+     ],
+     [
+      4014,
+      3606
+     ],
+     [
+      3984,
+      3670
+     ],
+     [
+      3945,
+      2910
+     ],
+     [
+      4179,
+      2712
+     ],
+     [
+      4114,
+      3236
+     ],
+     [
+      3987,
+      2827
+     ],
+     [
+      3944,
+      2419
+     ],
+     [
+      3990,
+      2692
+     ],
+     [
+      3977,
+      2811
+     ],
+     [
+      4053,
+      3519
+     ],
+     [
+      4116,
+      3523
+     ],
+     [
+      4296,
+      2115
+     ],
+     [
+      4849,
+      2378
+     ],
+     [
+      4838,
+      2420
+     ],
+     [
+      4818,
+      2444
+     ],
+     [
+      4793,
+      2453
+     ],
+     [
+      4776,
+      2507
+     ],
+     [
+      4756,
+      2568
+     ],
+     [
+      4732,
+      2610
+     ],
+     [
+      4715,
+      2672
+     ],
+     [
+      4698,
+      2700
+     ],
+     [
+      4678,
+      2716
+     ],
+     [
+      4659,
+      2737
+     ],
+     [
+      4651,
+      2763
+     ],
+     [
+      4633,
+      2785
+     ],
+     [
+      4613,
+      2803
+     ],
+     [
+      4589,
+      2816
+     ],
+     [
+      4560,
+      2825
+     ],
+     [
+      4530,
+      2830
+     ],
+     [
+      4499,
+      2835
+     ],
+     [
+      4472,
+      2842
+     ],
+     [
+      4442,
+      2843
+     ],
+     [
+      4408,
+      2838
+     ],
+     [
+      4378,
+      2845
+     ],
+     [
+      4349,
+      2856
+     ],
+     [
+      4324,
+      2867
+     ],
+     [
+      4301,
+      2880
+     ],
+     [
+      4272,
+      2900
+     ],
+     [
+      4240,
+      2924
+     ],
+     [
+      4204,
+      2944
+     ],
+     [
+      4173,
+      2965
+     ],
+     [
+      4139,
+      2981
+     ],
+     [
+      4103,
+      2999
+     ],
+     [
+      4072,
+      3013
+     ],
+     [
+      4042,
+      3027
+     ],
+     [
+      4012,
+      3032
+     ],
+     [
+      3985,
+      3037
+     ],
+     [
+      3957,
+      3043
+     ],
+     [
+      3927,
+      3051
+     ],
+     [
+      3896,
+      3060
+     ],
+     [
+      3876,
+      3061
+     ],
+     [
+      3856,
+      3066
+     ],
+     [
+      3831,
+      3077
+     ],
+     [
+      3808,
+      3087
+     ],
+     [
+      3784,
+      3093
+     ],
+     [
+      3758,
+      3101
+     ],
+     [
+      3729,
+      3109
+     ],
+     [
+      3703,
+      3118
+     ],
+     [
+      3680,
+      3122
+     ],
+     [
+      3656,
+      3126
+     ],
+     [
+      3632,
+      3127
+     ],
+     [
+      3610,
+      3136
+     ],
+     [
+      3586,
+      3143
+     ],
+     [
+      3561,
+      3155
+     ],
+     [
+      3539,
+      3166
+     ],
+     [
+      3524,
+      3173
+     ],
+     [
+      3512,
+      3183
+     ],
+     [
+      3502,
+      3188
+     ],
+     [
+      3494,
+      3198
+     ],
+     [
+      3491,
+      3205
+     ],
+     [
+      3488,
+      3208
+     ],
+     [
+      3487,
+      3215
+     ],
+     [
+      3487,
+      3220
+     ],
+     [
+      3481,
+      3216
+     ],
+     [
+      3472,
+      3213
+     ],
+     [
+      3462,
+      3206
+     ],
+     [
+      3455,
+      3199
+     ],
+     [
+      3444,
+      3198
+     ],
+     [
+      3436,
+      3195
+     ],
+     [
+      3430,
+      3186
+     ],
+     [
+      3421,
+      3179
+     ],
+     [
+      3412,
+      3177
+     ],
+     [
+      3403,
+      3181
+     ],
+     [
+      3402,
+      3180
+     ],
+     [
+      3409,
+      3175
+     ],
+     [
+      3414,
+      3172
+     ],
+     [
+      3415,
+      3168
+     ],
+     [
+      3418,
+      3162
+     ],
+     [
+      3425,
+      3163
+     ],
+     [
+      3437,
+      3166
+     ],
+     [
+      3447,
+      3167
+     ],
+     [
+      3454,
+      3175
+     ],
+     [
+      3464,
+      3176
+     ],
+     [
+      3474,
+      3182
+     ],
+     [
+      3480,
+      3181
+     ],
+     [
+      3490,
+      3178
+     ],
+     [
+      3488,
+      3181
+     ],
+     [
+      3483,
+      3189
+     ],
+     [
+      3478,
+      3188
+     ],
+     [
+      3473,
+      3194
+     ],
+     [
+      3468,
+      3203
+     ],
+     [
+      3464,
+      3207
+     ],
+     [
+      3462,
+      3212
+     ],
+     [
+      3464,
+      3210
+     ],
+     [
+      3468,
+      3217
+     ],
+     [
+      3478,
+      3216
+     ],
+     [
+      3497,
+      3217
+     ],
+     [
+      3536,
+      3217
+     ],
+     [
+      3572,
+      3217
+     ],
+     [
+      3602,
+      3215
+     ],
+     [
+      3638,
+      3212
+     ],
+     [
+      3682,
+      3210
+     ],
+     [
+      3710,
+      3212
+     ],
+     [
+      3722,
+      3215
+     ],
+     [
+      3730,
+      3219
+     ],
+     [
+      3736,
+      3218
+     ],
+     [
+      3742,
+      3219
+     ],
+     [
+      3749,
+      3212
+     ],
+     [
+      3755,
+      3211
+     ],
+     [
+      3763,
+      3213
+     ],
+     [
+      3771,
+      3220
+     ],
+     [
+      3776,
+      3222
+     ],
+     [
+      3784,
+      3222
+     ],
+     [
+      3791,
+      3228
+     ],
+     [
+      3804,
+      3236
+     ],
+     [
+      3817,
+      3254
+     ],
+     [
+      3829,
+      3280
+     ],
+     [
+      3839,
+      3303
+     ],
+     [
+      3849,
+      3317
+     ],
+     [
+      3854,
+      3334
+     ],
+     [
+      3864,
+      3350
+     ],
+     [
+      3881,
+      3374
+     ],
+     [
+      3894,
+      3394
+     ],
+     [
+      3907,
+      3420
+     ],
+     [
+      3916,
+      3436
+     ],
+     [
+      3925,
+      3452
+     ],
+     [
+      3934,
+      3473
+     ],
+     [
+      3944,
+      3491
+     ],
+     [
+      3953,
+      3506
+     ],
+     [
+      3959,
+      3519
+     ],
+     [
+      3962,
+      3530
+     ],
+     [
+      3967,
+      3539
+     ],
+     [
+      3971,
+      3550
+     ],
+     [
+      3973,
+      3558
+     ],
+     [
+      3976,
+      3571
+     ],
+     [
+      3980,
+      3585
+     ],
+     [
+      3987,
+      3594
+     ],
+     [
+      3988,
+      3603
+     ],
+     [
+      3990,
+      3615
+     ],
+     [
+      3991,
+      3625
+     ],
+     [
+      3993,
+      3631
+     ],
+     [
+      3996,
+      3633
+     ],
+     [
+      4003,
+      3633
+     ],
+     [
+      4007,
+      3635
+     ],
+     [
+      4008,
+      3636
+     ],
+     [
+      4010,
+      3636
+     ],
+     [
+      4015,
+      3637
+     ],
+     [
+      4020,
+      3638
+     ],
+     [
+      4026,
+      3639
+     ],
+     [
+      4031,
+      3642
+     ],
+     [
+      4035,
+      3650
+     ],
+     [
+      4039,
+      3658
+     ],
+     [
+      4044,
+      3668
+     ],
+     [
+      4053,
+      3676
+     ],
+     [
+      4059,
+      3678
+     ],
+     [
+      4067,
+      3681
+     ],
+     [
+      4075,
+      3683
+     ],
+     [
+      4078,
+      3687
+     ],
+     [
+      4081,
+      3690
+     ],
+     [
+      4085,
+      3685
+     ],
+     [
+      4088,
+      3684
+     ],
+     [
+      4092,
+      3679
+     ],
+     [
+      4094,
+      3674
+     ],
+     [
+      4096,
+      3673
+     ],
+     [
+      4100,
+      3675
+     ],
+     [
+      4102,
+      3679
+     ],
+     [
+      4105,
+      3682
+     ],
+     [
+      4109,
+      3680
+     ],
+     [
+      4112,
+      3678
+     ],
+     [
+      4115,
+      3677
+     ],
+     [
+      4124,
+      3681
+     ],
+     [
+      4125,
+      3681
+     ],
+     [
+      4131,
+      3688
+     ],
+     [
+      4131,
+      3697
+     ],
+     [
+      4130,
+      3700
+     ],
+     [
+      4129,
+      3698
+     ],
+     [
+      4132,
+      3699
+     ],
+     [
+      4139,
+      3697
+     ],
+     [
+      4143,
+      3696
+     ],
+     [
+      4142,
+      3702
+     ],
+     [
+      4145,
+      3711
+     ],
+     [
+      4147,
+      3719
+     ],
+     [
+      4152,
+      3720
+     ],
+     [
+      4148,
+      3726
+     ],
+     [
+      4144,
+      3730
+     ],
+     [
+      4145,
+      3733
+     ],
+     [
+      4146,
+      3746
+     ],
+     [
+      4138,
+      3765
+     ],
+     [
+      4127,
+      3779
+     ],
+     [
+      4118,
+      3788
+     ],
+     [
+      4111,
+      3797
+     ],
+     [
+      4101,
+      3807
+     ],
+     [
+      4096,
+      3819
+     ],
+     [
+      4094,
+      3829
+     ],
+     [
+      4092,
+      3837
+     ],
+     [
+      4093,
+      3839
+     ],
+     [
+      4099,
+      3846
+     ],
+     [
+      4098,
+      3859
+     ],
+     [
+      4099,
+      3875
+     ],
+     [
+      4092,
+      3892
+     ],
+     [
+      4087,
+      3903
+     ],
+     [
+      4079,
+      3908
+     ],
+     [
+      4076,
+      3913
+     ],
+     [
+      4076,
+      3913
+     ],
+     [
+      4077,
+      3909
+     ],
+     [
+      4078,
+      3901
+     ],
+     [
+      4081,
+      3898
+     ],
+     [
+      4085,
+      3898
+     ],
+     [
+      4085,
+      3898
+     ],
+     [
+      4085,
+      3896
+     ],
+     [
+      4084,
+      3892
+     ],
+     [
+      4079,
+      3887
+     ],
+     [
+      4079,
+      3896
+     ],
+     [
+      4078,
+      3913
+     ],
+     [
+      4078,
+      3920
+     ],
+     [
+      4080,
+      3930
+     ],
+     [
+      4079,
+      3932
+     ],
+     [
+      4080,
+      3926
+     ],
+     [
+      4083,
+      3919
+     ],
+     [
+      4086,
+      3920
+     ],
+     [
+      4089,
+      3921
+     ],
+     [
+      4091,
+      3920
+     ],
+     [
+      4091,
+      3918
+     ],
+     [
+      4093,
+      3918
+     ],
+     [
+      4090,
+      3915
+     ],
+     [
+      4086,
+      3917
+     ],
+     [
+      4081,
+      3917
+     ],
+     [
+      4078,
+      3916
+     ],
+     [
+      4077,
+      3910
+     ],
+     [
+      4079,
+      3903
+     ],
+     [
+      4083,
+      3901
+     ],
+     [
+      4088,
+      3898
+     ],
+     [
+      4094,
+      3890
+     ],
+     [
+      4095,
+      3884
+     ],
+     [
+      4098,
+      3882
+     ],
+     [
+      4097,
+      3881
+     ],
+     [
+      4091,
+      3878
+     ],
+     [
+      4084,
+      3878
+     ],
+     [
+      4079,
+      3878
+     ],
+     [
+      4073,
+      3875
+     ],
+     [
+      4069,
+      3877
+     ],
+     [
+      4065,
+      3879
+     ],
+     [
+      4066,
+      3878
+     ],
+     [
+      4064,
+      3880
+     ],
+     [
+      4064,
+      3877
+     ],
+     [
+      4066,
+      3875
+     ],
+     [
+      4065,
+      3875
+     ],
+     [
+      4058,
+      3875
+     ],
+     [
+      4053,
+      3868
+     ],
+     [
+      4049,
+      3857
+     ],
+     [
+      4051,
+      3845
+     ],
+     [
+      4051,
+      3835
+     ],
+     [
+      4059,
+      3817
+     ],
+     [
+      4069,
+      3807
+     ],
+     [
+      4075,
+      3802
+     ],
+     [
+      4086,
+      3800
+     ],
+     [
+      4098,
+      3797
+     ],
+     [
+      4102,
+      3807
+     ],
+     [
+      4100,
+      3820
+     ],
+     [
+      4100,
+      3824
+     ],
+     [
+      4103,
+      3827
+     ],
+     [
+      4105,
+      3836
+     ],
+     [
+      4104,
+      3843
+     ],
+     [
+      4101,
+      3849
+     ],
+     [
+      4100,
+      3857
+     ],
+     [
+      4093,
+      3865
+     ],
+     [
+      4090,
+      3875
+     ],
+     [
+      4089,
+      3887
+     ],
+     [
+      4092,
+      3888
+     ],
+     [
+      4093,
+      3891
+     ],
+     [
+      4093,
+      3894
+     ],
+     [
+      4091,
+      3903
+     ],
+     [
+      4094,
+      3905
+     ],
+     [
+      4097,
+      3911
+     ],
+     [
+      4102,
+      3917
+     ],
+     [
+      4106,
+      3921
+     ],
+     [
+      4108,
+      3923
+     ],
+     [
+      4111,
+      3924
+     ],
+     [
+      4113,
+      3926
+     ],
+     [
+      4114,
+      3930
+     ],
+     [
+      4115,
+      3935
+     ],
+     [
+      4117,
+      3938
+     ],
+     [
+      4119,
+      3939
+     ],
+     [
+      4122,
+      3941
+     ],
+     [
+      4124,
+      3940
+     ],
+     [
+      4127,
+      3950
+     ],
+     [
+      4130,
+      3957
+     ],
+     [
+      4128,
+      3970
+     ],
+     [
+      4131,
+      3974
+     ],
+     [
+      4136,
+      3977
+     ],
+     [
+      4141,
+      3976
+     ],
+     [
+      4142,
+      3981
+     ],
+     [
+      4144,
+      3985
+     ],
+     [
+      4145,
+      3987
+     ],
+     [
+      4151,
+      3989
+     ],
+     [
+      4161,
+      3988
+     ],
+     [
+      4168,
+      3987
+     ],
+     [
+      4171,
+      3988
+     ],
+     [
+      4177,
+      3983
+     ],
+     [
+      4185,
+      3983
+     ],
+     [
+      4184,
+      3990
+     ],
+     [
+      4186,
+      3985
+     ],
+     [
+      4191,
+      3983
+     ],
+     [
+      4194,
+      3976
+     ],
+     [
+      4198,
+      3971
+     ],
+     [
+      4200,
+      3970
+     ],
+     [
+      4205,
+      3957
+     ],
+     [
+      4210,
+      3941
+     ],
+     [
+      4214,
+      3938
+     ],
+     [
+      4217,
+      3939
+     ],
+     [
+      4219,
+      3945
+     ],
+     [
+      4225,
+      3946
+     ],
+     [
+      4228,
+      3940
+     ],
+     [
+      4232,
+      3936
+     ],
+     [
+      4235,
+      3926
+     ],
+     [
+      4237,
+      3920
+     ],
+     [
+      4239,
+      3916
+     ],
+     [
+      4239,
+      3918
+     ],
+     [
+      4240,
+      3923
+     ],
+     [
+      4242,
+      3932
+     ],
+     [
+      4245,
+      3937
+     ],
+     [
+      4245,
+      3946
+     ],
+     [
+      4249,
+      3948
+     ],
+     [
+      4252,
+      3940
+     ],
+     [
+      4254,
+      3929
+     ],
+     [
+      4254,
+      3930
+     ],
+     [
+      4253,
+      3927
+     ],
+     [
+      4253,
+      3916
+     ],
+     [
+      4254,
+      3919
+     ],
+     [
+      4253,
+      3907
+     ],
+     [
+      4253,
+      3925
+     ],
+     [
+      4256,
+      3924
+     ],
+     [
+      4256,
+      3926
+     ],
+     [
+      4259,
+      3934
+     ],
+     [
+      4260,
+      3937
+     ],
+     [
+      4262,
+      3929
+     ],
+     [
+      4264,
+      3926
+     ],
+     [
+      4270,
+      3936
+     ],
+     [
+      4270,
+      3906
+     ],
+     [
+      4275,
+      3914
+     ],
+     [
+      4278,
+      3930
+     ],
+     [
+      4288,
+      3939
+     ],
+     [
+      4291,
+      3925
+     ],
+     [
+      4292,
+      3897
+     ],
+     [
+      4294,
+      3916
+     ],
+     [
+      4290,
+      3927
+     ],
+     [
+      4290,
+      3923
+     ],
+     [
+      4288,
+      3936
+     ],
+     [
+      4286,
+      3957
+     ],
+     [
+      4285,
+      3950
+     ],
+     [
+      4288,
+      3962
+     ],
+     [
+      4291,
+      3969
+     ],
+     [
+      4290,
+      3967
+     ],
+     [
+      4285,
+      3961
+     ],
+     [
+      4281,
+      3966
+     ],
+     [
+      4280,
+      3972
+     ],
+     [
+      4285,
+      3981
+     ],
+     [
+      4290,
+      3967
+     ],
+     [
+      4292,
+      3972
+     ],
+     [
+      4292,
+      3973
+     ],
+     [
+      4291,
+      3973
+     ],
+     [
+      4294,
+      3964
+     ],
+     [
+      4288,
+      3968
+     ],
+     [
+      4291,
+      3952
+     ],
+     [
+      4293,
+      3946
+     ],
+     [
+      4298,
+      3956
+     ],
+     [
+      4303,
+      3967
+     ],
+     [
+      4308,
+      3967
+     ],
+     [
+      4308,
+      3973
+     ],
+     [
+      4315,
+      3966
+     ],
+     [
+      4326,
+      3972
+     ],
+     [
+      4333,
+      3968
+     ],
+     [
+      4337,
+      3967
+     ],
+     [
+      4341,
+      3970
+     ],
+     [
+      4344,
+      3972
+     ],
+     [
+      4346,
+      3969
+     ],
+     [
+      4349,
+      3965
+     ],
+     [
+      4352,
+      3961
+     ],
+     [
+      4356,
+      3960
+     ],
+     [
+      4362,
+      3952
+     ],
+     [
+      4370,
+      3948
+     ],
+     [
+      4374,
+      3945
+     ],
+     [
+      4377,
+      3950
+     ],
+     [
+      4374,
+      3956
+     ],
+     [
+      4369,
+      3956
+     ],
+     [
+      4364,
+      3953
+     ],
+     [
+      4361,
+      3949
+     ],
+     [
+      4357,
+      3944
+     ],
+     [
+      4352,
+      3937
+     ],
+     [
+      4351,
+      3932
+     ],
+     [
+      4351,
+      3930
+     ],
+     [
+      4351,
+      3929
+     ],
+     [
+      4349,
+      3928
+     ],
+     [
+      4349,
+      3924
+     ],
+     [
+      4348,
+      3920
+     ],
+     [
+      4347,
+      3926
+     ],
+     [
+      4346,
+      3929
+     ],
+     [
+      4341,
+      3937
+     ],
+     [
+      4340,
+      3940
+     ],
+     [
+      4339,
+      3942
+     ],
+     [
+      4339,
+      3944
+     ],
+     [
+      4338,
+      3944
+     ],
+     [
+      4333,
+      3946
+     ],
+     [
+      4330,
+      3942
+     ],
+     [
+      4328,
+      3935
+     ],
+     [
+      4335,
+      3933
+     ],
+     [
+      4338,
+      3946
+     ],
+     [
+      4337,
+      3962
+     ],
+     [
+      4340,
+      3978
+     ],
+     [
+      4334,
+      3962
+     ],
+     [
+      4319,
+      3944
+     ],
+     [
+      4307,
+      3926
+     ],
+     [
+      4293,
+      3917
+     ],
+     [
+      4290,
+      3911
+     ],
+     [
+      4285,
+      3907
+     ],
+     [
+      4287,
+      3909
+     ],
+     [
+      4288,
+      3912
+     ],
+     [
+      4286,
+      3913
+     ],
+     [
+      4283,
+      3910
+     ],
+     [
+      4279,
+      3917
+     ],
+     [
+      4273,
+      3922
+     ],
+     [
+      4268,
+      3926
+     ],
+     [
+      4263,
+      3932
+     ],
+     [
+      4254,
+      3941
+     ],
+     [
+      4244,
+      3950
+     ],
+     [
+      4232,
+      3955
+     ],
+     [
+      4221,
+      3960
+     ],
+     [
+      4216,
+      3966
+     ],
+     [
+      4210,
+      3974
+     ],
+     [
+      4203,
+      3977
+     ],
+     [
+      4189,
+      3977
+     ],
+     [
+      4178,
+      3970
+     ],
+     [
+      4168,
+      3973
+     ],
+     [
+      4155,
+      3969
+     ],
+     [
+      4145,
+      3969
+     ],
+     [
+      4139,
+      3969
+     ],
+     [
+      4132,
+      3965
+     ],
+     [
+      4127,
+      3967
+     ],
+     [
+      4126,
+      3962
+     ],
+     [
+      4123,
+      3955
+     ],
+     [
+      4119,
+      3949
+     ],
+     [
+      4110,
+      3951
+     ],
+     [
+      4106,
+      3950
+     ],
+     [
+      4099,
+      3953
+     ],
+     [
+      4092,
+      3952
+     ],
+     [
+      4082,
+      3945
+     ],
+     [
+      4072,
+      3930
+     ],
+     [
+      4064,
+      3919
+     ],
+     [
+      4057,
+      3911
+     ],
+     [
+      4043,
+      3917
+     ],
+     [
+      4030,
+      3913
+     ],
+     [
+      4023,
+      3904
+     ],
+     [
+      4016,
+      3901
+     ],
+     [
+      4009,
+      3899
+     ],
+     [
+      4003,
+      3897
+     ],
+     [
+      4001,
+      3898
+     ],
+     [
+      3993,
+      3897
+     ],
+     [
+      3985,
+      3888
+     ],
+     [
+      3977,
+      3874
+     ],
+     [
+      3972,
+      3856
+     ],
+     [
+      3966,
+      3851
+     ],
+     [
+      3960,
+      3846
+     ],
+     [
+      3955,
+      3841
+     ],
+     [
+      3948,
+      3840
+     ],
+     [
+      3939,
+      3841
+     ],
+     [
+      3929,
+      3842
+     ],
+     [
+      3914,
+      3845
+     ],
+     [
+      3901,
+      3825
+     ],
+     [
+      3894,
+      3802
+     ],
+     [
+      3889,
+      3793
+     ],
+     [
+      3879,
+      3784
+     ],
+     [
+      3869,
+      3775
+     ],
+     [
+      3857,
+      3771
+     ],
+     [
+      3848,
+      3766
+     ],
+     [
+      3843,
+      3749
+     ],
+     [
+      3841,
+      3747
+     ],
+     [
+      3841,
+      3735
+     ],
+     [
+      3839,
+      3745
+     ],
+     [
+      3833,
+      3740
+     ],
+     [
+      3830,
+      3735
+     ],
+     [
+      3820,
+      3736
+     ],
+     [
+      3809,
+      3728
+     ],
+     [
+      3804,
+      3704
+     ],
+     [
+      3798,
+      3729
+     ],
+     [
+      3785,
+      3734
+     ],
+     [
+      3774,
+      3728
+     ],
+     [
+      3764,
+      3724
+     ],
+     [
+      3760,
+      3751
+     ],
+     [
+      3753,
+      3750
+     ],
+     [
+      3762,
+      3736
+     ],
+     [
+      3751,
+      3723
+     ],
+     [
+      3752,
+      3716
+     ],
+     [
+      3733,
+      3713
+     ],
+     [
+      3735,
+      3702
+     ],
+     [
+      3759,
+      3690
+     ],
+     [
+      3756,
+      3691
+     ],
+     [
+      3753,
+      3684
+     ],
+     [
+      3750,
+      3678
+     ],
+     [
+      3748,
+      3675
+     ],
+     [
+      3753,
+      3660
+     ],
+     [
+      3746,
+      3649
+     ],
+     [
+      3735,
+      3663
+     ],
+     [
+      3730,
+      3653
+     ],
+     [
+      3718,
+      3646
+     ],
+     [
+      3730,
+      3623
+     ],
+     [
+      3715,
+      3627
+     ],
+     [
+      3710,
+      3617
+     ],
+     [
+      3703,
+      3637
+     ],
+     [
+      3701,
+      3635
+     ],
+     [
+      3712,
+      3633
+     ],
+     [
+      3728,
+      3604
+     ],
+     [
+      3726,
+      3593
+     ],
+     [
+      3758,
+      3578
+     ],
+     [
+      3767,
+      3562
+     ],
+     [
+      3759,
+      3544
+     ],
+     [
+      3762,
+      3527
+     ],
+     [
+      3765,
+      3516
+     ],
+     [
+      3750,
+      3510
+     ],
+     [
+      3747,
+      3509
+     ],
+     [
+      3758,
+      3506
+     ],
+     [
+      3766,
+      3491
+     ],
+     [
+      3771,
+      3478
+     ],
+     [
+      3770,
+      3474
+     ],
+     [
+      3763,
+      3456
+     ],
+     [
+      3753,
+      3435
+     ],
+     [
+      3725,
+      3451
+     ],
+     [
+      3703,
+      3492
+     ],
+     [
+      3693,
+      3477
+     ],
+     [
+      3672,
+      3470
+     ],
+     [
+      3655,
+      3480
+     ],
+     [
+      3660,
+      3510
+     ],
+     [
+      3677,
+      3536
+     ],
+     [
+      3662,
+      3577
+     ],
+     [
+      3657,
+      3597
+     ],
+     [
+      3658,
+      3619
+     ],
+     [
+      3658,
+      3635
+     ],
+     [
+      3667,
+      3646
+     ],
+     [
+      3674,
+      3656
+     ],
+     [
+      3682,
+      3665
+     ],
+     [
+      3690,
+      3676
+     ],
+     [
+      3692,
+      3692
+     ],
+     [
+      3700,
+      3698
+     ],
+     [
+      3706,
+      3684
+     ],
+     [
+      3715,
+      3664
+     ],
+     [
+      3720,
+      3653
+     ],
+     [
+      3719,
+      3642
+     ],
+     [
+      3722,
+      3637
+     ],
+     [
+      3732,
+      3640
+     ],
+     [
+      3748,
+      3650
+     ],
+     [
+      3761,
+      3653
+     ],
+     [
+      3770,
+      3650
+     ],
+     [
+      3777,
+      3639
+     ],
+     [
+      3782,
+      3617
+     ],
+     [
+      3789,
+      3604
+     ],
+     [
+      3794,
+      3599
+     ],
+     [
+      3803,
+      3592
+     ],
+     [
+      3808,
+      3587
+     ],
+     [
+      3817,
+      3591
+     ],
+     [
+      3822,
+      3589
+     ],
+     [
+      3817,
+      3582
+     ],
+     [
+      3808,
+      3581
+     ],
+     [
+      3807,
+      3573
+     ],
+     [
+      3807,
+      3563
+     ],
+     [
+      3809,
+      3555
+     ],
+     [
+      3811,
+      3537
+     ],
+     [
+      3812,
+      3518
+     ],
+     [
+      3810,
+      3506
+     ],
+     [
+      3805,
+      3497
+     ],
+     [
+      3798,
+      3489
+     ],
+     [
+      3796,
+      3495
+     ],
+     [
+      3795,
+      3488
+     ],
+     [
+      3795,
+      3469
+     ],
+     [
+      3797,
+      3444
+     ],
+     [
+      3799,
+      3418
+     ],
+     [
+      3799,
+      3405
+     ],
+     [
+      3795,
+      3390
+     ],
+     [
+      3790,
+      3369
+     ],
+     [
+      3783,
+      3353
+     ],
+     [
+      3775,
+      3338
+     ],
+     [
+      3764,
+      3333
+     ],
+     [
+      3746,
+      3353
+     ],
+     [
+      3737,
+      3367
+     ],
+     [
+      3734,
+      3366
+     ],
+     [
+      3738,
+      3358
+     ],
+     [
+      3741,
+      3351
+     ],
+     [
+      3746,
+      3343
+     ],
+     [
+      3746,
+      3341
+     ],
+     [
+      3747,
+      3343
+     ],
+     [
+      3748,
+      3343
+     ],
+     [
+      3743,
+      3339
+     ],
+     [
+      3737,
+      3336
+     ],
+     [
+      3734,
+      3329
+     ],
+     [
+      3731,
+      3320
+     ],
+     [
+      3726,
+      3311
+     ],
+     [
+      3716,
+      3304
+     ],
+     [
+      3707,
+      3294
+     ],
+     [
+      3703,
+      3281
+     ],
+     [
+      3700,
+      3277
+     ],
+     [
+      3701,
+      3291
+     ],
+     [
+      3698,
+      3297
+     ],
+     [
+      3694,
+      3311
+     ],
+     [
+      3689,
+      3312
+     ],
+     [
+      3683,
+      3303
+     ],
+     [
+      3677,
+      3303
+     ],
+     [
+      3674,
+      3313
+     ],
+     [
+      3666,
+      3316
+     ],
+     [
+      3659,
+      3321
+     ],
+     [
+      3651,
+      3328
+     ],
+     [
+      3645,
+      3334
+     ],
+     [
+      3636,
+      3335
+     ],
+     [
+      3633,
+      3335
+     ],
+     [
+      3629,
+      3341
+     ],
+     [
+      3619,
+      3341
+     ],
+     [
+      3604,
+      3336
+     ],
+     [
+      3591,
+      3334
+     ],
+     [
+      3587,
+      3339
+     ],
+     [
+      3582,
+      3338
+     ],
+     [
+      3577,
+      3342
+     ],
+     [
+      3569,
+      3344
+     ],
+     [
+      3560,
+      3346
+     ],
+     [
+      3556,
+      3341
+     ],
+     [
+      3554,
+      3336
+     ],
+     [
+      3548,
+      3334
+     ],
+     [
+      3548,
+      3329
+     ],
+     [
+      3542,
+      3333
+     ],
+     [
+      3534,
+      3337
+     ],
+     [
+      3521,
+      3341
+     ],
+     [
+      3508,
+      3350
+     ],
+     [
+      3498,
+      3355
+     ],
+     [
+      3491,
+      3358
+     ],
+     [
+      3485,
+      3358
+     ],
+     [
+      3478,
+      3359
+     ],
+     [
+      3471,
+      3359
+     ],
+     [
+      3465,
+      3364
+     ],
+     [
+      3460,
+      3363
+     ],
+     [
+      3459,
+      3362
+     ],
+     [
+      3459,
+      3367
+     ],
+     [
+      3446,
+      3366
+     ],
+     [
+      3432,
+      3369
+     ],
+     [
+      3412,
+      3384
+     ],
+     [
+      3375,
+      3416
+     ],
+     [
+      3330,
+      3454
+     ],
+     [
+      3289,
+      3490
+     ],
+     [
+      3237,
+      3520
+     ],
+     [
+      3178,
+      3560
+     ],
+     [
+      3116,
+      3608
+     ],
+     [
+      3059,
+      3654
+     ],
+     [
+      2997,
+      3691
+     ],
+     [
+      2916,
+      3731
+     ],
+     [
+      2834,
+      3761
+     ],
+     [
+      2758,
+      3779
+     ],
+     [
+      2699,
+      3794
+     ],
+     [
+      2628,
+      3811
+     ],
+     [
+      2562,
+      3833
+     ],
+     [
+      2500,
+      3875
+     ],
+     [
+      2431,
+      3923
+     ],
+     [
+      2378,
+      3961
+     ],
+     [
+      2358,
+      4031
+     ],
+     [
+      2333,
+      4070
+     ],
+     [
+      2256,
+      4083
+     ],
+     [
+      2158,
+      4111
+     ],
+     [
+      2066,
+      4157
+     ],
+     [
+      2019,
+      4220
+     ],
+     [
+      1972,
+      4280
+     ],
+     [
+      1930,
+      4365
+     ],
+     [
+      1876,
+      4470
+     ],
+     [
+      1864,
+      4644
+     ],
+     [
+      2030,
+      4468
+     ],
+     [
+      2895,
+      2528
+     ],
+     [
+      3059,
+      2285
+     ],
+     [
+      3300,
+      2588
+     ],
+     [
+      3119,
+      2390
+     ],
+     [
+      2545,
+      2697
+     ],
+     [
+      2451,
+      3181
+     ],
+     [
+      2570,
+      3870
+     ],
+     [
+      2690,
+      4385
+     ],
+     [
+      2970,
+      4062
+     ],
+     [
+      3631,
+      3317
+     ],
+     [
+      3623,
+      3336
+     ],
+     [
+      3653,
+      3136
+     ],
+     [
+      3415,
+      3142
+     ],
+     [
+      2886,
+      3826
+     ],
+     [
+      3389,
+      4435
+     ],
+     [
+      3657,
+      4045
+     ],
+     [
+      3809,
+      3907
+     ],
+     [
+      3783,
+      3827
+     ],
+     [
+      3820,
+      4012
+     ],
+     [
+      3795,
+      3866
+     ],
+     [
+      3771,
+      3763
+     ],
+     [
+      3801,
+      3752
+     ],
+     [
+      3830,
+      3813
+     ],
+     [
+      3790,
+      3770
+     ],
+     [
+      3916,
+      3887
+     ],
+     [
+      5343,
+      4056
+     ],
+     [
+      4737,
+      3805
+     ],
+     [
+      4006,
+      3816
+     ],
+     [
+      3860,
+      3826
+     ]
+    ]
    }
   }
  },
@@ -91078,9 +100317,13 @@
  },
  "letter_checks": {
   "path": "checks/letter_checks.parquet",
-  "sha256": "51d4e2fdb9b51c2b0ac51e0a7c078072dae162326eae18040a70b629de884412",
+  "sha256": "ab0dcdbaed1cba3ec675f6dc192c7526b27e734bc8a2583ef13b7f83cab047a7",
   "rule": {
    "measure": "ink_beyond_map_share: the share of the letter's drawn ink pixels (ink.png above 0) inside its box where the ink map its author drew on is below the cutoff, that is, where the map shows no ink; a measure of where the drawing lies, not a verdict on the reading; herculabel.letter_checks.measure makes it again from the published files",
+   "measured_on": {
+    "drawn_ink": "every drawn ink pixel of the box (`measure`)",
+    "stroke_middle": "the middle of the author's strokes, for labels drawn with a pen wider than the ink of the map (`measure_stroke_middle`)"
+   },
    "threshold": 0.2,
    "threshold_use": "the rows of a letter measured above the threshold are left out of a load unless asked for (max_ink_beyond_map) and carry the mode not_sure",
    "ink_map": "the grey image named by `ink_map`, in the canvas's 2D folder beside ink.png, on the same grid",
@@ -91091,11 +100334,22 @@
    },
    "rows_in_a_box": "at least half of the row's points inside the box grown by 8 canvas pixels"
   },
-  "letters": 408,
-  "on_ink_map": 329,
-  "off_ink_map": 79,
+  "letters": 513,
+  "on_ink_map": 420,
+  "off_ink_map": 93,
   "threshold": 0.2,
   "by_zone": {
+   "pherc0257_demeij_hand": {
+    "letters": 105,
+    "on_ink_map": 91,
+    "off_ink_map": 14,
+    "files": 8,
+    "rows": 522,
+    "rows_left_out": 85,
+    "rows_left_out_by_category": {
+     "hand_strokes": 85
+    }
+   },
    "pherc0846b_wsmv3_hand": {
     "letters": 140,
     "on_ink_map": 101,
