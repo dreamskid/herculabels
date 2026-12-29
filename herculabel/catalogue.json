@@ -1055,7 +1055,7 @@
     "surface": "Priyank Aranke (Studio training data)"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "painted 2026-09 with these teachers (label-snapshot.json of github.com/priyankaranke/vesuvius-studio-multiscroll-cpt, run donor-studio-resunet-scratch-20260926, read 2026-12-19): scrollprize/ink_canonical_2um (the team's recipe, whose maps also teach reader-v2-labels, hence reader-v3 / v4, named allowed on the prize page); Aranke's 814/841/9B native baseline (trained from scratch on 0814, 0841, 0009B); Expanded 9um (no Grand Prize scroll in its file list); and PS48 (ps48 ckpt 130000, an organisers' prediction in the bucket) [inferred for PS48: its training data is not published]",
+   "reserved_model_evidence": "painted 2026-09 with these teachers (label-snapshot.json of github.com/priyankaranke/vesuvius-studio-multiscroll-cpt, run donor-studio-resunet-scratch-20260926, read 2026-12-19): scrollprize/ink_canonical_2um (the team's recipe, whose maps also teach reader-v2-labels, hence reader-v3 / v4, named allowed on the prize page); Aranke's 814/841/9B native baseline (trained from scratch on 0814, 0841, 0009B); Expanded 9um (no Grand Prize scroll in its file list); and PS48 (ps48 ckpt 130000, an organisers' prediction in the bucket) [inferred for PS48: its training data is not published; statement of the Vesuvius Challenge team: « that model is not trained on any eligible vols » (sean, Discord, #general, 2026-12-25); statement of Studio's author: « the Studio base model and the finetune used in the 211 FLP (and any of its teacher models) didn't train on any restricted regions » (Priyank Aranke, Discord, 2026-12-27)]",
    "reserved_model_basis": "inferred",
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
@@ -1112,7 +1112,7 @@
     "surface": "Priyank Aranke (Studio training data)"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "same as studio_pherc0814: painted 2026-09 with these teachers (label-snapshot.json of github.com/priyankaranke/vesuvius-studio-multiscroll-cpt, run donor-studio-resunet-scratch-20260926, read 2026-12-19): scrollprize/ink_canonical_2um (the team's recipe, whose maps also teach reader-v2-labels, hence reader-v3 / v4, named allowed on the prize page); Aranke's 814/841/9B native baseline (trained from scratch on 0814, 0841, 0009B); Expanded 9um (no Grand Prize scroll in its file list); and PS48 (ps48 ckpt 130000, an organisers' prediction in the bucket) [inferred for PS48: its training data is not published]",
+   "reserved_model_evidence": "same as studio_pherc0814: painted 2026-09 with these teachers (label-snapshot.json of github.com/priyankaranke/vesuvius-studio-multiscroll-cpt, run donor-studio-resunet-scratch-20260926, read 2026-12-19): scrollprize/ink_canonical_2um (the team's recipe, whose maps also teach reader-v2-labels, hence reader-v3 / v4, named allowed on the prize page); Aranke's 814/841/9B native baseline (trained from scratch on 0814, 0841, 0009B); Expanded 9um (no Grand Prize scroll in its file list); and PS48 (ps48 ckpt 130000, an organisers' prediction in the bucket) [inferred for PS48: its training data is not published; statement of the Vesuvius Challenge team: « that model is not trained on any eligible vols » (sean, Discord, #general, 2026-12-25); statement of Studio's author: « the Studio base model and the finetune used in the 211 FLP (and any of its teacher models) didn't train on any restricted regions » (Priyank Aranke, Discord, 2026-12-27)]",
    "reserved_model_basis": "inferred",
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
@@ -1169,7 +1169,7 @@
     "surface": "Priyank Aranke (Studio training data)"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "same as studio_pherc0814: painted 2026-09 with these teachers (label-snapshot.json of github.com/priyankaranke/vesuvius-studio-multiscroll-cpt, run donor-studio-resunet-scratch-20260926, read 2026-12-19): scrollprize/ink_canonical_2um (the team's recipe, whose maps also teach reader-v2-labels, hence reader-v3 / v4, named allowed on the prize page); Aranke's 814/841/9B native baseline (trained from scratch on 0814, 0841, 0009B); Expanded 9um (no Grand Prize scroll in its file list); and PS48 (ps48 ckpt 130000, an organisers' prediction in the bucket) [inferred for PS48: its training data is not published]",
+   "reserved_model_evidence": "same as studio_pherc0814: painted 2026-09 with these teachers (label-snapshot.json of github.com/priyankaranke/vesuvius-studio-multiscroll-cpt, run donor-studio-resunet-scratch-20260926, read 2026-12-19): scrollprize/ink_canonical_2um (the team's recipe, whose maps also teach reader-v2-labels, hence reader-v3 / v4, named allowed on the prize page); Aranke's 814/841/9B native baseline (trained from scratch on 0814, 0841, 0009B); Expanded 9um (no Grand Prize scroll in its file list); and PS48 (ps48 ckpt 130000, an organisers' prediction in the bucket) [inferred for PS48: its training data is not published; statement of the Vesuvius Challenge team: « that model is not trained on any eligible vols » (sean, Discord, #general, 2026-12-25); statement of Studio's author: « the Studio base model and the finetune used in the 211 FLP (and any of its teacher models) didn't train on any restricted regions » (Priyank Aranke, Discord, 2026-12-27)]",
    "reserved_model_basis": "inferred",
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
@@ -2259,7 +2259,7 @@
     "given to this library by its author on 2026-12-21; his own publication is not linked, at his request"
    ],
    "status": "built",
-   "note": "his surface of zone z11 (tifxyz, grid step 4 voxels, z 3,812-5,651 under the labels) and the strokes he drew by hand on its flattened page: 167 ink strokes and 190 strokes of sure blank (61.7 and 270.9 mm2), with three 2D ink readings, the CT picture and a 3D reading as backgrounds to look at (not named: the readers behind them are not recorded, so no 3D-prize clearance); every stroke is his own drawing, hence hand_strokes; his class 2 (ignore) and 255 (outside papyrus) are left out",
+   "note": "his surface of zone z11 (tifxyz, grid step 4 voxels, z 3,812-5,651 under the labels) and the strokes he drew by hand on its flattened page: 167 ink strokes and 190 strokes of sure blank (61.7 and 270.9 mm2), with three 2D ink readings, the CT picture and a 3D reading as backgrounds to look at (not named: the readers behind them are not recorded, so no 3D-prize clearance); every stroke is his own drawing, hence hand_strokes; his class 2 (ignore) and 255 (outside papyrus) are left out; offset between the ink strokes and Reader V4's ink map: 3.9 voxels (0.04 mm), 90 % interval 2.4 to 5.3, measured 2026-12-27; 5.2 voxels against Rectina M6 (lazyyboyyy, OneSheet Bench)",
    "credits": {
     "hand_strokes": "VSkinox",
     "surface": "VSkinox"
@@ -2702,6 +2702,55 @@
    "surface_snapped": "no",
    "surface_snap_method": null,
    "files_in_build": 57
+  },
+  {
+   "id": "forrest_pherc1447_unwrap",
+   "scroll": "PHerc1447",
+   "kind": "hand_labels",
+   "winners": "Forrest",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "read_letters",
+    "surface"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://dl.ash2txt.org/community-uploads/forrest/volcomp/PHerc1447/segments/max-unroll-20261227-vctomo/",
+    "https://dl.ash2txt.org/community-uploads/forrest/volcomp/PHerc1447/representations/predictions/ink/reader-v3-v4-studio-max-unroll-20261227-vctomo/"
+   ],
+   "status": "built",
+   "note": "21 letters between 398 and 451 cm from the core end of Forrest's unwrap. The ink is where the mean of the Reader V3, Reader V4 and Studio maps they published is at least 0.5, inside the letter; it is not drawn by hand. 20 letters were proposed by two AI models, the Θ by one of them, and each was accepted by eye by Yohann Tschudi (2026-12-28); no papyrologist checked them. No blank is given. Neighbouring strokes that touch a letter were cut off by hand. The unwrap was made on the scan 20261223155235 and is moved here to the scan 20250521151220. The letter at 398 cm lies in the block of 394.9 to 400.8 cm that Forrest keeps out of the training of their own 3D net, to test on it",
+   "credits": {
+    "read_letters": "Forrest (unwrap and ink maps); letters accepted by eye by Yohann Tschudi",
+    "surface": "Forrest"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the mean of the maps of reader-v3 and reader-v4 (named allowed on the prize page) and of Studio's soft-loss release of 2026-10-23, whose training data are published (0814, 0841, 0009B and Expanded 9um, no Grand Prize scroll) [inferred: Studio's training labels were painted with the help of four teachers, one of them PS48, whose training data are not published (see studio_pherc0814)]; the letters lie under the 15,686 guard of PHerc. 1447",
+   "reserved_model_basis": "inferred",
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "reader-v3",
+     "used_as": "map",
+     "weights": "domenicor046/reader-v3"
+    },
+    {
+     "name": "reader-v4",
+     "used_as": "map",
+     "weights": "domenicor046/reader-v4"
+    },
+    {
+     "name": "Studio",
+     "used_as": "map",
+     "weights": "soft-loss release of 2026-10-23"
+    }
+   ],
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 4
   }
  ],
  "files": [
@@ -52786,6 +52835,326 @@
    },
    "vouched_blank_px": 51096,
    "has_vouched_blank": true
+  },
+  {
+   "path": "3d/8.64um/PHerc1447/forrest_pherc1447_unwrap/forrest-1447-398-403cm.parquet",
+   "rows": 53,
+   "sha256": "ad147ee0185f8e2b0587386bb33037cc4f8c49b5ea6ad48aa4ab8571fb407f77",
+   "prize_3d_rows": 53,
+   "has_normals": true,
+   "rows_with_normals": 53,
+   "ink_point_spacing_vx": 3.106,
+   "rows_by_category": {
+    "read_letters": 53
+   },
+   "rows_by_label": {
+    "ink": 53
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "forrest_pherc1447_unwrap",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 760,
+    "toward_axis_voters": 0.986,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.804,
+     "local_plus": 0.0,
+     "local_minus": 0.804
+    }
+   },
+   "written_side_sidecar": "written_side/3d/8.64um/PHerc1447/forrest_pherc1447_unwrap/forrest-1447-398-403cm.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.7540984749794006,
+    "share_over_3vx": 0.204,
+    "points": 760,
+    "packing_points": {
+     "ink": {
+      "undecided": 410,
+      "air": 235,
+      "packed": 115
+     },
+     "blank": {
+      "undecided": 0,
+      "air": 0,
+      "packed": 0
+     }
+    },
+    "packing_rows": {
+     "undecided": 41,
+     "air": 10,
+     "packed": 2
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 8.67,
+    "written_face_seen": 0.9868421052631579,
+    "steady": 0.675,
+    "annotated_sheet": 0.9486842105263158,
+    "face_measured": {
+     "ink": 0.4,
+     "blank": null
+    },
+    "packed_behind_ink": {
+     "air": 329,
+     "packed": 204,
+     "unknown": 227
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/8.64um/PHerc1447/forrest_pherc1447_unwrap/forrest-1447-398-403cm.geometry.parquet"
+   },
+   "vouched_blank_px": 0,
+   "has_vouched_blank": false
+  },
+  {
+   "path": "3d/8.64um/PHerc1447/forrest_pherc1447_unwrap/forrest-1447-411-412cm.parquet",
+   "rows": 12,
+   "sha256": "c126b4bbaefc1556980e53973c3316a329052bc80e335a7d8f4679c315b1bf77",
+   "prize_3d_rows": 12,
+   "has_normals": true,
+   "rows_with_normals": 12,
+   "ink_point_spacing_vx": 3.072,
+   "rows_by_category": {
+    "read_letters": 12
+   },
+   "rows_by_label": {
+    "ink": 12
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "forrest_pherc1447_unwrap",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 198,
+    "toward_axis_voters": 1.0,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.955,
+     "local_plus": 0.0,
+     "local_minus": 0.955
+    }
+   },
+   "written_side_sidecar": "written_side/3d/8.64um/PHerc1447/forrest_pherc1447_unwrap/forrest-1447-411-412cm.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.098689913749695,
+    "share_over_3vx": 0.4030612244897959,
+    "points": 198,
+    "packing_points": {
+     "ink": {
+      "undecided": 122,
+      "air": 14,
+      "packed": 62
+     },
+     "blank": {
+      "undecided": 0,
+      "air": 0,
+      "packed": 0
+     }
+    },
+    "packing_rows": {
+     "undecided": 11,
+     "air": 0,
+     "packed": 1
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 8.39,
+    "written_face_seen": 0.98989898989899,
+    "steady": 0.5454545454545454,
+    "annotated_sheet": 0.9747474747474747,
+    "face_measured": {
+     "ink": 0.1263,
+     "blank": null
+    },
+    "packed_behind_ink": {
+     "air": 105,
+     "packed": 89,
+     "unknown": 4
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/8.64um/PHerc1447/forrest_pherc1447_unwrap/forrest-1447-411-412cm.geometry.parquet"
+   },
+   "vouched_blank_px": 0,
+   "has_vouched_blank": false
+  },
+  {
+   "path": "3d/8.64um/PHerc1447/forrest_pherc1447_unwrap/forrest-1447-433-441cm.parquet",
+   "rows": 137,
+   "sha256": "23e7ddcc535ab39af07a111aeb7136a917a428faef2e1a61664f942fc1fdfd3f",
+   "prize_3d_rows": 137,
+   "has_normals": true,
+   "rows_with_normals": 137,
+   "ink_point_spacing_vx": 3.099,
+   "rows_by_category": {
+    "read_letters": 137
+   },
+   "rows_by_label": {
+    "ink": 137
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "forrest_pherc1447_unwrap",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 3167,
+    "toward_axis_voters": 0.992,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.87,
+     "local_plus": 0.0,
+     "local_minus": 0.87
+    }
+   },
+   "written_side_sidecar": "written_side/3d/8.64um/PHerc1447/forrest_pherc1447_unwrap/forrest-1447-433-441cm.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.8164801597595215,
+    "share_over_3vx": 0.28417380272756104,
+    "points": 3167,
+    "packing_points": {
+     "ink": {
+      "undecided": 1351,
+      "air": 915,
+      "packed": 901
+     },
+     "blank": {
+      "undecided": 0,
+      "air": 0,
+      "packed": 0
+     }
+    },
+    "packing_rows": {
+     "undecided": 117,
+     "air": 11,
+     "packed": 9
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 8.81,
+    "written_face_seen": 0.9955794126934007,
+    "steady": 0.6526681401957689,
+    "annotated_sheet": 0.9820018945374172,
+    "face_measured": {
+     "ink": 0.4288,
+     "blank": null
+    },
+    "packed_behind_ink": {
+     "air": 1397,
+     "packed": 1555,
+     "unknown": 215
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/8.64um/PHerc1447/forrest_pherc1447_unwrap/forrest-1447-433-441cm.geometry.parquet"
+   },
+   "vouched_blank_px": 0,
+   "has_vouched_blank": false
+  },
+  {
+   "path": "3d/8.64um/PHerc1447/forrest_pherc1447_unwrap/forrest-1447-448-452cm.parquet",
+   "rows": 94,
+   "sha256": "43e8bb4546a1aaeeda6fac0f491501311a97d02052d3487f74dfe4cd8e98a04e",
+   "prize_3d_rows": 94,
+   "has_normals": true,
+   "rows_with_normals": 94,
+   "ink_point_spacing_vx": 3.101,
+   "rows_by_category": {
+    "read_letters": 94
+   },
+   "rows_by_label": {
+    "ink": 94
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "forrest_pherc1447_unwrap",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 1824,
+    "toward_axis_voters": 0.993,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.902,
+     "local_plus": 0.0,
+     "local_minus": 0.902
+    }
+   },
+   "written_side_sidecar": "written_side/3d/8.64um/PHerc1447/forrest_pherc1447_unwrap/forrest-1447-448-452cm.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.514026701450348,
+    "share_over_3vx": 0.16445916114790288,
+    "points": 1824,
+    "packing_points": {
+     "ink": {
+      "undecided": 850,
+      "air": 592,
+      "packed": 382
+     },
+     "blank": {
+      "undecided": 0,
+      "air": 0,
+      "packed": 0
+     }
+    },
+    "packing_rows": {
+     "undecided": 76,
+     "air": 14,
+     "packed": 4
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 8.72,
+    "written_face_seen": 0.993421052631579,
+    "steady": 0.7401315789473685,
+    "annotated_sheet": 0.9857456140350878,
+    "face_measured": {
+     "ink": 0.4441,
+     "blank": null
+    },
+    "packed_behind_ink": {
+     "air": 1021,
+     "packed": 637,
+     "unknown": 166
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/8.64um/PHerc1447/forrest_pherc1447_unwrap/forrest-1447-448-452cm.geometry.parquet"
+   },
+   "vouched_blank_px": 0,
+   "has_vouched_blank": false
   }
  ],
  "model_map_files": [
@@ -58891,9 +59260,9 @@
   }
  ],
  "totals": {
-  "files": 380,
-  "rows": 261407,
-  "prize_3d_rows": 206357,
+  "files": 384,
+  "rows": 261703,
+  "prize_3d_rows": 206653,
   "duplicates_removed": 651
  },
  "model_map_totals": {
