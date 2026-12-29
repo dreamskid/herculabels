@@ -8,11 +8,12 @@ it is (`annotation`, `annotation_version`, `canvas`, `box_yx` in pixels of the c
 own id, `name`: the letter its author gave it), the measure (`ink_map`: the image measured against, in the canvas's
 folder; `cutoff`: the grey level, 0 to 255, from which the map counts as ink, and `cutoff_origin`, where it comes
 from; `label_ink_px`: the drawn ink pixels in the box; `ink_beyond_map_share`: the share of them where the map is
-below the cutoff), and the rows of the annotation that lie in the box (`source_rows`, the key `query.load` gives
+below the cutoff; `measured_on`: `drawn_ink`, every drawn pixel, or `stroke_middle`, the middle of the author's
+strokes, for a pen wider than the ink of the map: MEASURES), and the rows of the annotation that lie in the box (`source_rows`, the key `query.load` gives
 every row).
 
 It is a measure, not a verdict: it says where the drawing lies, not whether the form is a letter, and anyone can make
-it again from the published files (`measure`). A letter drawn from the map itself lies on it by construction. The
+it again from the published files (`measure`, `measure_stroke_middle`). A letter drawn from the map itself lies on it by construction. The
 table's metadata hold what is measured and the share above which a load leaves a letter out unless asked
 (`herculabel_letter_check_rule`, its `threshold`: THRESHOLD here) and the version of each annotation that was measured
 (`herculabel_letters_checked`). A measure speaks of one version of the rows: read at another version, an annotation
@@ -35,11 +36,17 @@ CUTOFF_ORIGINS = {
     "author": "the cutoff its author used for the box",
     "otsu_in_box": "Otsu's threshold of the ink map inside the box, for labels published without a cutoff",
 }
+MEASURES = {
+    "drawn_ink": "every drawn ink pixel of the box (`measure`)",
+    "stroke_middle": "the middle of the author's strokes, for labels drawn with a pen wider than the ink of the map "
+                     "(`measure_stroke_middle`)",
+}
+REACH_PX = 8                     # the middle of a stroke is on the map where the map shows ink this near (canvas pixels)
 SCHEMA = pa.schema([
     ("annotation", pa.string()), ("annotation_version", pa.int32()), ("source_file", pa.string()),
     ("scroll", pa.string()), ("zone", pa.string()), ("canvas", pa.string()), ("sign", pa.string()),
     ("box_yx", pa.list_(pa.int32())), ("name", pa.string()), ("ink_map", pa.string()),
-    ("cutoff", pa.float32()), ("cutoff_origin", pa.string()), ("label_ink_px", pa.int32()),
+    ("measured_on", pa.string()), ("cutoff", pa.float32()), ("cutoff_origin", pa.string()), ("label_ink_px", pa.int32()),
     ("ink_beyond_map_share", pa.float32()), ("source_rows", pa.list_(pa.int32())), ("date", pa.string()),
 ])
 
@@ -87,6 +94,33 @@ def measure(ink: np.ndarray, ink_map: np.ndarray, box_yx: Sequence[int], cutoff:
     cut = float(cutoff) if cutoff is not None else float(otsu(grey))
     return {"label_ink_px": n, "cutoff": cut, "cutoff_origin": origin,
             "ink_beyond_map_share": float((label & (grey < cut)).sum()) / n}
+
+
+def measure_stroke_middle(ink: np.ndarray, ink_map: np.ndarray, box_yx: Sequence[int], lines_xy: Sequence,
+                          cutoff: Optional[float] = None) -> dict:
+    """The same figure taken along the middle of the author's strokes, for a pen wider than the ink of the map: there
+    the edges of every stroke lie off the map, whatever was drawn. `lines_xy`: the strokes of the letter as its author
+    drew them, each a list of [x, y] canvas pixels (`signs[].lines_xy` of the canvas's record.json). The strokes are
+    walked in steps of 2 pixels; a step counts as beyond the map where the map stays below the cutoff within REACH_PX
+    pixels of it (a square). The other arguments and the result are those of `measure`."""
+    out = measure(ink, ink_map, box_yx, cutoff)
+    ink_map, off, n = np.asarray(ink_map), 0, 0
+    h, w = ink_map.shape
+    for line in lines_xy:
+        p = np.asarray(line, np.float64).reshape(-1, 2)
+        if len(p) < 2:
+            continue
+        at = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
+        t = np.arange(0.0, at[-1], 2.0)
+        xs = np.clip(np.interp(t, at, p[:, 0]).round().astype(int), 0, w - 1)
+        ys = np.clip(np.interp(t, at, p[:, 1]).round().astype(int), 0, h - 1)
+        for y, x in zip(ys, xs):
+            near = ink_map[max(y - REACH_PX, 0):y + REACH_PX + 1, max(x - REACH_PX, 0):x + REACH_PX + 1]
+            off += int(near.max() < out["cutoff"])
+        n += len(t)
+    if not n:
+        raise ValueError(f"box {list(box_yx)}: its author's strokes have no length")
+    return dict(out, ink_beyond_map_share=off / n)
 
 
 def checked(table: pa.Table) -> Dict[str, int]:
@@ -141,6 +175,8 @@ def check(table: pa.Table) -> List[str]:
             bad.append(f"{tag}: ink_beyond_map_share {s!r} is not a share between 0 and 1")
         if not r["label_ink_px"] or r["label_ink_px"] < 1:
             bad.append(f"{tag}: no drawn ink in the box, nothing to measure")
+        if r["measured_on"] not in MEASURES:
+            bad.append(f"{tag}: measured_on {r['measured_on']!r} is not one of {sorted(MEASURES)}")
         if r["cutoff_origin"] not in CUTOFF_ORIGINS:
             bad.append(f"{tag}: cutoff_origin {r['cutoff_origin']!r} is not one of {sorted(CUTOFF_ORIGINS)}")
         if r["cutoff"] is None or not 0.0 <= r["cutoff"] <= 256.0:

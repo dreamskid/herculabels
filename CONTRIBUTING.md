@@ -107,7 +107,9 @@ The library measures every contribution when it enters; its author has nothing t
    box. `herculabel.letter_checks.measure(ink, ink_map, box_yx, cutoff)` gives the same figure before a pull request
    (`cutoff` left out: Otsu's threshold; every drawn pixel of the box counts, a neighbouring letter's too where two
    boxes overlap). It says where the drawing lies, not whether the reading is right (Drawing guidance, above); a
-   contribution without its ink map is not measured.
+   contribution without its ink map is not measured. Labels drawn with a pen wider than the ink of the map are measured
+   along the middle of their strokes (`measure_stroke_middle`). A stroke is drawn as far as ink is seen: a letter
+   completed where the map shows none goes above the threshold.
 3. **Every whole letter enters, with its figure.** The author's files are not changed, and the author's own word on
    each letter (`certainty`) is kept. The figure is published beside them (`checks/letter_checks.parquet`): the rows
    of a letter with at most 20 % of its drawn ink off the map load as any person's labels; above it they are

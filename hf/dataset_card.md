@@ -50,8 +50,8 @@ read by default, and one alone with `series="prize_8.64um"` or `series="prize_9.
   `checks/score_cuts.json`: per scroll, the share of the judged ink strokes' length that is confirmed at each cut of
   the map's score.
 - `checks/letter_checks.parquet`: the contributed letters measured box by box against the ink map their author drew
-  on (`ink_beyond_map_share`: the share of the letter's drawn ink where the map shows none; a measure of where the
-  drawing lies, not a verdict on the reading). The rows of a letter above 20 % are `not_sure` and are left out of a
+  on (`ink_beyond_map_share`: the share of the letter's drawn ink where the map shows none, or of its strokes' length for
+  labels drawn with a pen wider than the ink; a measure of where the drawing lies, not a verdict on the reading). The rows of a letter above 20 % are `not_sure` and are left out of a
   load unless asked for: `query.load(root, max_ink_beyond_map=None)` loads every letter.
   <!-- LETTER_CHECKS -->408 letter boxes of 3 zones are measured; 329 have at most 20 % of their drawn ink off the map (PHerc. 0846B `pherc0846b_wsmv3_hand` 101 of 140; PHerc. 0814 `watsonbrown_inkr_pherc0814` 89 of 105; PHerc. 0841 `watsonbrown_inkr_pherc0841` 139 of 163). A plain load gives 14,929 of the 17,760 rows of their files (`pherc0846b_wsmv3_hand` 453 of 606; `watsonbrown_inkr_pherc0814` 4,094 of 4,831; `watsonbrown_inkr_pherc0841` 10,382 of 12,323): all but the rows of the letters above that share, which `max_ink_beyond_map=None` loads.<!-- /LETTER_CHECKS -->
   Fetch `checks/*` with any zone's rows: a load of a measured zone refuses a copy of the data without the table.

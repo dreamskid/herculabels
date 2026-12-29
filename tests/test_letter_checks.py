@@ -26,7 +26,7 @@ ONE = "3d/9.36um/PHercB/za/cv-one.parquet"               # rows 0 and 1: ink str
 def box(sign, box_yx, share, rows, name=None, version=1, annotation="cv-one", **kw):
     return dict({"annotation": annotation, "annotation_version": version, "source_file": ONE, "scroll": "PHercB",
                  "zone": "za", "canvas": "cv-one", "sign": sign, "box_yx": box_yx, "name": name,
-                 "ink_map": "reading.png", "cutoff": 120.0, "cutoff_origin": "author", "label_ink_px": 400,
+                 "ink_map": "reading.png", "cutoff": 120.0, "cutoff_origin": "author", "label_ink_px": 400, "measured_on": "drawn_ink",
                  "ink_beyond_map_share": share, "source_rows": rows, "date": "2026-12-24"}, **kw)
 
 
@@ -57,6 +57,19 @@ class Measure(unittest.TestCase):
     def test_a_label_half_off_the_map(self):
         self.ink[15:25, 10:50] = 255                               # rows 15..19 on the bar, 20..24 below it
         self.assertAlmostEqual(LC.measure(self.ink, self.map, [5, 5, 30, 55], cutoff=128)["ink_beyond_map_share"], 0.5)
+
+    def test_the_middle_of_a_stroke_wider_than_the_ink_is_on_the_map(self):
+        import numpy as np
+        ink, grey = np.zeros((80, 200), np.uint8), np.zeros((80, 200), np.uint8)
+        ink[20:60, 10:190] = 255                           # a pen of 40 pixels
+        grey[35:45, 10:100] = 200                          # ink of 10 pixels under its first half
+        box, line = [20, 10, 60, 190], [[[10, 40], [190, 40]]]
+        self.assertGreater(LC.measure(ink, grey, box, 128)["ink_beyond_map_share"], 0.8)
+        got = LC.measure_stroke_middle(ink, grey, box, line, 128)
+        self.assertAlmostEqual(got["ink_beyond_map_share"], 0.5, delta=0.06)
+        self.assertEqual(got["label_ink_px"], 40 * 180)
+        with self.assertRaises(ValueError):
+            LC.measure_stroke_middle(ink, grey, box, [[[10, 40]]], 128)
 
     def test_only_the_ink_in_the_box_counts(self):
         self.ink[12:18, 12:48] = 255

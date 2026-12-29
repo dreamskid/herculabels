@@ -579,12 +579,17 @@ the fact behind each row's mode.
   gave one per box, else Otsu's threshold of the map inside the box); every drawn pixel of the box counts, a
   neighbouring letter's too where two boxes overlap. It is a measure, not a verdict: it says where
   the drawing lies, not whether the form is a letter, and a label drawn from the map itself lies on it by
-  construction; `herculabel.letter_checks.measure` makes it again from the published files.
+  construction; `herculabel.letter_checks.measure` makes it again from the published files. Where the pen is wider than
+  the ink of the map, the edges of every stroke lie off it whatever was drawn: such a zone is measured along the middle
+  of its author's strokes instead (`measured_on` = `stroke_middle`; `letter_checks.measure_stroke_middle`, with the
+  lines of the canvas's `record.json`), and the figure is the share of their length with no ink of the map within
+  8 canvas pixels. PHerc. 0257 `pherc0257_demeij_hand` is measured this way, against `comparison.png`, the map
+  published with it, which is not always the map its author drew on.
   <!-- LETTER_CHECKS -->
 408 letter boxes of 3 zones are measured; 329 have at most 20 % of their drawn ink off the map (PHerc. 0846B `pherc0846b_wsmv3_hand` 101 of 140; PHerc. 0814 `watsonbrown_inkr_pherc0814` 89 of 105; PHerc. 0841 `watsonbrown_inkr_pherc0841` 139 of 163). A plain load gives 14,929 of the 17,760 rows of their files (`pherc0846b_wsmv3_hand` 453 of 606; `watsonbrown_inkr_pherc0814` 4,094 of 4,831; `watsonbrown_inkr_pherc0841` 10,382 of 12,323): all but the rows of the letters above that share, which `max_ink_beyond_map=None` loads.
 <!-- /LETTER_CHECKS -->
   The measured boxes are listed in `checks/letter_checks.parquet` (small, in every download;
-  `query.letter_checks(root)`: `annotation`, `annotation_version`, `canvas`, `box_yx`, `ink_map`, `cutoff`,
+  `query.letter_checks(root)`: `annotation`, `annotation_version`, `canvas`, `box_yx`, `ink_map`, `measured_on`, `cutoff`,
   `cutoff_origin`, `label_ink_px`, `ink_beyond_map_share` and `source_rows`, the rows of the annotation that lie in
   the box; `query.letter_check_rule(root)` gives the measure and the threshold). The rows of a letter with more than
   20 % of its drawn ink off the map are `not_sure` and are left out of a load; `max_ink_beyond_map=0.5` moves the

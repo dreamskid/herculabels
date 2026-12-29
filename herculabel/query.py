@@ -334,7 +334,8 @@ def letter_checks(root) -> Optional[pa.Table]:
     """The library's measure of contributed letters against the ink map (`checks/letter_checks.parquet`, see
     `letter_checks`), or None where the data root holds no such table: one line per measured letter box, with
     `ink_beyond_map_share` (the share of its drawn ink where the map shows none), the map and cutoff it was measured
-    with (`ink_map`, `cutoff`, `cutoff_origin`), `label_ink_px`, and `source_rows`, the rows of the annotation that
+    with (`ink_map`, `cutoff`, `cutoff_origin`), what was measured (`measured_on`: the drawn ink, or the middle of the
+    strokes), `label_ink_px`, and `source_rows`, the rows of the annotation that
     lie in the box."""
     p = Path(root) / LC.PATH
     return pq.read_table(p) if p.exists() else None
