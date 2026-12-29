@@ -19,7 +19,7 @@ scroll, out = sys.argv[1], sys.argv[2]
 cat = catalogue.load()                                       # the copy shipped with the package
 folder = "8.64um" if cat["volumes"][scroll]["um"] < 9 else "9.36um"
 root = snapshot_download("Dreamskid/herculabels", repo_type="dataset",
-                         allow_patterns=["catalogue.json", "versions.json", f"3d/{folder}/{scroll}/**",
+                         allow_patterns=["catalogue.json", "versions.json", "checks/*", f"3d/{folder}/{scroll}/**",
                                          f"geometry/3d/{folder}/{scroll}/**"],
                          ignore_patterns=["*team_2um_map_*"])   # the model maps: large, loaded only when asked
 

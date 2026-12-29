@@ -401,11 +401,12 @@ class Documented(unittest.TestCase):
         off the map could not be left out."""
         import re
         seen = 0
-        for name in ("README.md", "CONTRIBUTING.md", "AGENTS.md", "llms.txt", "hf/dataset_card.md"):
+        for name in ("README.md", "CONTRIBUTING.md", "AGENTS.md", "llms.txt", "hf/dataset_card.md",
+                     "examples/prize_rows_for_stos.py"):
             for m in re.finditer(r"allow_patterns=\[(.*?)\]", (self.ROOT / name).read_text(), re.S):
                 seen += 1
                 self.assertIn('"checks/*"', m.group(1), name)
-        self.assertGreaterEqual(seen, 1)
+        self.assertGreaterEqual(seen, 2)
 
     def test_the_dataset_card_names_the_table_and_how_to_load_every_letter(self):
         c = (self.ROOT / "hf" / "dataset_card.md").read_text()
