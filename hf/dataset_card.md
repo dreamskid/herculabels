@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.29.3** · latest change: [6fb1018](https://github.com/dreamskid/herculabels/commit/6fb1018) Viewer 2026.12.29.2<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.29.3** · latest change: [6fa82d8](https://github.com/dreamskid/herculabels/commit/6fa82d8) Version 2026.12.29.3: the ink of zones H127 and H78 of PHerc. 1545 drawn tighter, on the ink map<!-- /RELEASE -->
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans. Labels that exist
 only on another scan (PHerc. Paris 4 and PHerc. 1667 at 2.40 µm, PHerc. 0172 at 7.91 µm) sit on shelves of their own,
