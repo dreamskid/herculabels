@@ -153,6 +153,13 @@
    "z_size": 19416,
    "gp": true
   },
+  "PHerc0257": {
+   "volume": "20250821151750",
+   "um": 9.362,
+   "kev": 113,
+   "z_size": 18872,
+   "gp": true
+  },
   "PHerc0306B": {
    "volume": "20250521133212",
    "um": 8.64,
@@ -284,6 +291,69 @@
  ],
  "prize_guard_margin_vx": 512,
  "zones": [
+  {
+   "id": "pherc0257_demeij_hand",
+   "scroll": "PHerc0257",
+   "kind": "hand_labels",
+   "winners": "David de Meij",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "hand_strokes",
+    "surface"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "urls": [
+    "https://github.com/daviddemeij/pherc0257-herculabels"
+   ],
+   "status": "proposed",
+   "note": "Human pen strokes from David de Meij's PHerc0257 review, on one surface per area. Includes geometrically transferred strokes. Ink only. Reading images are comparison maps. The guide names are local map identifiers, including ensembles. See the source manifest for per-canvas hashes and the limitations of guide attribution.",
+   "reserved_model": "not recorded",
+   "reserved_model_evidence": "Full checkpoint and training-region lineage is unverified for the combined guides. Exclude from 3D Ink Prize training.",
+   "reserved_model_basis": null,
+   "models": [
+    {
+     "name": "erwin_3m",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "reader_v3",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "reader_v5",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "studio_jeff",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "studio_jeff_d0",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "studio_soft",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "studio_strongest",
+     "used_as": "guide",
+     "weights": "not recorded"
+    }
+   ],
+   "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null
+  },
   {
    "id": "pherc0343_nieuwlaar",
    "scroll": "PHerc0343",
