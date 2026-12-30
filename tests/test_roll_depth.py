@@ -381,11 +381,11 @@ class TestDocumented(unittest.TestCase):
             self.assertIn("counts no winding", " ".join((self.ROOT / name).read_text().split()), name)
 
     def test_the_counted_measures_say_which_load_they_were_made_on(self):
-        """A plain load leaves out the rows of letters off their ink map: 60,439 rows on PHerc. 0841, not the 62,380
+        """A plain load leaves out the rows of letters off their ink map: 61,510 rows on PHerc. 0841, not the 63,451
         the measures count (5 of the 57 numbered files of the contribution then have no row at all)."""
         text = " ".join((self.ROOT / "README.md").read_text().split())
         part = text[text.index("**Roll depth.**"):text.index("## Contributing")]
-        for figure in ("62,380", "45,532", "the 57 files", "the 44 files"):
+        for figure in ("63,451", "45,532", "the 57 files", "the 44 files"):
             self.assertIn(figure, part)
         self.assertEqual(part.count("max_ink_beyond_map=None"), 2, "once at the rank agreement, once at the rows above 1")
 

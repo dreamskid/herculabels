@@ -13,7 +13,7 @@
 - Scan series: `query.load` reads the prize scans, 8.64 um and 9.36 um together (`series="prize_9um"`, the default); one of their
   two settings alone is `series="prize_8.64um"` (116 keV) or `series="prize_9.36um"` (113 keV). Labels on
   other scans sit on their own shelves: `series="fine_2.4um"` (`3d/2.40um/`: PHerc. Paris 4, PHerc. 1667) and
-  `series="low_kev_7.91um"` (`3d/7.91um/`: PHerc. 0172); `series="all"` takes everything. Never mix series in one
+  `series="low_kev_7.91um"` (`3d/7.91um/`: PHerc. 0172, PHerc. 0842); `series="all"` takes everything. Never mix series in one
   training without rescaling: lengths are in level-0 voxels of each scan (`query.rescale(rows, 2)` gives the 2.40 um
   rows in level-2 voxels, 9.6 um). The catalogue's `volumes` gives `um`, `kev` and `ct_thresholds` per scan.
 - 3D: `points_zyx` and `normals_zyx` in level-0 voxels of the scan named by `volume`; train with stos through
@@ -38,7 +38,7 @@
   published_boxes_only=..., include_ai_placed=...)`, one row per sign read on a canvas (`letters/`), box `box_yx` in
   canvas pixels of `2d/` (for an AI-placed box: pixels of the team's map that `note` names, a zone with no `2d/`
   canvas); `box_origin` says whether the box is the author's, placed by the library, proposed by
-  AI models and accepted by eye (`proposed_by_ai_accepted_by_eye`: PHerc. 1447, no papyrologist), or placed by AI
+  AI models and accepted by eye (`proposed_by_ai_accepted_by_eye`: PHerc. 1447 and PHerc. 0125, 0139, 0343, 0826, 0842 and 1203, no papyrologist), or placed by AI
   agents from a published edition (`placed_by_ai_from_edition`: PHerc. 1667, from nerln/pherc1667-letters, checked by
   no papyrologist, left out unless `include_ai_placed=True`; a letter that two segments show has one row on each, same
   `source_sign_id`; the box centre in the scan is in `note`, written x, y, z; their files sit in the model maps' zone,
@@ -107,7 +107,7 @@
   on sure labels. `query.letter_check_counts(root)` says how many letters that leaves out.
   Download `checks/*` with any zone's rows: a load of a measured zone raises on a copy of the data without the table.
 - Reconstructed scans: the 3D rows of eight scrolls that have a `vctomo-pag1000` scan of 2026-12-23 (PHerc. 0009B,
-  0139, 0211, 0343, 0343P, 0358, 0814, 1447; not yet 0257 and 1218, which have one too) load in that scan's voxels with
+  0139, 0211, 0343, 0343P, 0358, 0814, 1447; not yet 0125, 0257, 1203 and 1218, which have one too) load in that scan's voxels with
   `query.load(root, scroll=..., volume="vctomo")`: `volume` then names the new scan and `source_volume` the original
   one; the files are not changed, and `vctomo.from_vctomo(rows)` goes back. Points and normals are moved with the
   transforms of HARMOS, AndreasHad04/vctomo-align (files of 2026-12-25; MIT licence; the commit is in `herculabel/vctomo_transforms.json`).

@@ -472,16 +472,30 @@ def blank_scribbles(blank: np.ndarray, spacing_px: int, min_len_px: int, max_len
 
 # --- from label_shapes.py
 
+def form_depths(ink: np.ndarray):
+    """(window, mask of the form in it, distance of its pixels to the edge of the form) for every 8-connected form: the
+    distances of ndi.distance_transform_edt(ink), without a transform of the whole canvas (a sheet of PHerc. 0172 is
+    195 million pixels). The nearest pixel out of the ink lies next to the form, so its box and one pixel hold it."""
+    lab, _ = ndi.label(ink, structure=np.ones((3, 3), int))
+    for n, box in enumerate(ndi.find_objects(lab), 1):
+        w = tuple(slice(max(s.start - 1, 0), s.stop + 1) for s in box)
+        yield w, lab[w] == n, ndi.distance_transform_edt(ink[w])
+
+
 def wider_than(ink: np.ndarray, width_px: float) -> np.ndarray:
     """Ink pixels in parts of a form at least `width_px` wide: opening of the ink by a disc of that diameter."""
     ink = np.asarray(ink, bool)
-    if not ink.any():
-        return np.zeros_like(ink)
     r = width_px / 2.0
-    core = ndi.distance_transform_edt(ink) > r
-    if not core.any():
-        return np.zeros_like(ink)
-    return (ndi.distance_transform_edt(~core) <= r) & ink
+    core, out = np.zeros_like(ink), np.zeros_like(ink)
+    if ink.all():                                             # no edge at all: the transform of an image with no zero
+        return out if not ink.size or not (ndi.distance_transform_edt(ink) > r).any() else ink.copy()
+    for w, form, d in form_depths(ink):
+        core[w] |= form & (d > r)
+    pad = int(np.ceil(r)) + 1
+    for box in ndi.find_objects(ndi.label(core, structure=np.ones((3, 3), int))[0]):
+        w = tuple(slice(max(s.start - pad, 0), s.stop + pad) for s in box)
+        out[w] |= (ndi.distance_transform_edt(~core[w]) <= r) & ink[w]
+    return out
 
 
 # --- from studio_labels.py
@@ -510,7 +524,10 @@ def stroke_width_px(ink: np.ndarray) -> float:
     ink = np.asarray(ink, bool)
     if not ink.any():
         return 0.0
-    return float(2.0 * np.median(ndi.distance_transform_edt(ink)[skeletonize(ink)]))
+    axis = skeletonize(ink)
+    if ink.all():
+        return float(2.0 * np.median(ndi.distance_transform_edt(ink)[axis]))
+    return float(2.0 * np.median(np.concatenate([d[form & axis[w]] for w, form, d in form_depths(ink)])))
 
 
 # --- from convert.py

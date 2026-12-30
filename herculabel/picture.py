@@ -26,8 +26,10 @@ from .canvas import Surface, lift, load_tifxyz, normals, sample_grid  # noqa: F4
 BUCKET = "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com"
 
 
-def fetch(key: str, dst: Path, missing_ok: bool = False, opener: Callable = urllib.request.urlopen) -> bool:
-    """Download BUCKET/key to dst unless it is there. False when the bucket has no such object and missing_ok."""
+def fetch(key: str, dst: Path, missing_ok: bool = False, opener: Optional[Callable] = None) -> bool:
+    """Download BUCKET/key to dst unless it is there. False when the bucket has no such object and missing_ok.
+    opener: urllib.request.urlopen as it stands at the call."""
+    opener = opener or urllib.request.urlopen
     dst = Path(dst)
     if dst.exists():
         return True
@@ -60,7 +62,7 @@ def decode(raw: bytes, size: int, compressor=None) -> np.ndarray:
 
 
 def read_box(key: str, lo: Sequence[int], hi: Sequence[int], cache: Path, chunk: Sequence[int] = (128, 128, 128),
-             max_chunks: int = 200, opener: Callable = urllib.request.urlopen,
+             max_chunks: int = 200, opener: Optional[Callable] = None,
              compressor=None) -> Tuple[np.ndarray, np.ndarray, int]:
     """The chunks covering voxels lo..hi (inclusive, array order) of the level folder `key`.
 
@@ -411,7 +413,10 @@ def canvas_pictures(out_dir: Path, surf: Surface, scan_key0: str, ink: np.ndarra
     stroke of the zone) and overview.png (the whole canvas small, the zones outlined). No text in the images."""
     from PIL import Image
     out_dir.mkdir(parents=True, exist_ok=True)
-    zones = annotated_zones(ink if letters is None else ink | letters, join_px, pad_px)   # letters: letter_windows()
+    mark = ink if letters is None else ink | letters                                      # letters: letter_windows()
+    if not mark.any() and known is not None:
+        mark = known                                              # a canvas of blank alone shows its blank
+    zones = annotated_zones(mark, join_px, pad_px)
     recs = []
     for k, (y0, x0, y1, x1) in enumerate(zones, 1):
         step = max(1, int(np.ceil(max(y1 - y0, x1 - x0) / max_side)))
@@ -435,7 +440,9 @@ def canvas_pictures(out_dir: Path, surf: Surface, scan_key0: str, ink: np.ndarra
         if reading is not None:
             rd = downsample_image(reading[sub].astype(np.float32), step)[:ct.shape[0], :ct.shape[1]]
             layers["reading"] = f"{name}_reading.png"
-            Image.fromarray((stretch(rd, rd > 0) * 255).astype(np.uint8)).save(out_dir / layers["reading"], optimize=True)
+            # a place with no ink keeps the map's own scale: stretched, its background would look like ink
+            shown = stretch(rd, rd > 0) if ink.any() or rd.max() > 1 else np.clip(rd, 0, 1)
+            Image.fromarray((shown * 255).astype(np.uint8)).save(out_dir / layers["reading"], optimize=True)
         lo, hi = np.percentile(st[:, good], [1, 99]) if good.any() else (0, 1)
         layers["depths"] = {}
         for i, d in enumerate(depths):                # one grey scale for every plane, so that planes compare
@@ -448,7 +455,10 @@ def canvas_pictures(out_dir: Path, surf: Surface, scan_key0: str, ink: np.ndarra
                "ct_level": capped_level(scan_key0, level), "ct_mean_of_offsets_vx": [int(depths[i]) for i in mid], "depth": prof,
                "ink_px": int(ink[sub].sum())}
         try:
-            cy, cx = stroke_centre(ink[sub])
+            if ink[sub].any() or known is None:
+                cy, cx = stroke_centre(ink[sub])
+            else:                                    # blank alone: its middle, the edge of the canvas counted as an edge
+                cy, cx = (int(v) - 1 for v in stroke_centre(np.pad(known[sub], 1)))
             cut, crec = scan_cut(surf, scan_key0, ink, (y0 + cy, x0 + cx), cache)
             Image.fromarray(cut).save(out_dir / f"{name}_cut.png", optimize=True)
             rec.update(cut_png=f"{name}_cut.png", **crec)
