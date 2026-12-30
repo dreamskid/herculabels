@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.30.1** · latest change: [dcb8d1e](https://github.com/dreamskid/herculabels/commit/dcb8d1e) Viewer 2026.12.29.5<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.30.1** · latest change: [5494c9d](https://github.com/dreamskid/herculabels/commit/5494c9d) Version 2026.12.30.1: 1,157 letters on six scrolls accepted by eye, 251 letters of PHerc. 0841 traced by David de Meij and five others, no-ink areas on PHerc. 0842, 0846B, 1447 and 1218, six sheets of the Chens corrected<!-- /RELEASE -->
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans. Labels that exist
 only on another scan (PHerc. Paris 4 and PHerc. 1667 at 2.40 µm, PHerc. 0172 and 0842 at 7.91 µm) sit on shelves of their own,
