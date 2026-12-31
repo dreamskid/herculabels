@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.31.1** · latest change: [13cccd9](https://github.com/dreamskid/herculabels/commit/13cccd9) Viewer: ink, no ink and letters per scroll in the Data tab<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.31.1** · latest change: [5701b50](https://github.com/dreamskid/herculabels/commit/5701b50) Version 2026.12.31.1: a category of its own for the strokes AI models proposed and a person accepted by eye, four letters of PHerc. 0842 taken out, one reading added<!-- /RELEASE -->
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans. Labels that exist
 only on another scan (PHerc. Paris 4 and PHerc. 1667 at 2.40 µm, PHerc. 0172 and 0842 at 7.91 µm) sit on shelves of their own,
