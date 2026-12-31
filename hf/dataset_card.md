@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.30.1** · latest change: [5494c9d](https://github.com/dreamskid/herculabels/commit/5494c9d) Version 2026.12.30.1: 1,157 letters on six scrolls accepted by eye, 251 letters of PHerc. 0841 traced by David de Meij and five others, no-ink areas on PHerc. 0842, 0846B, 1447 and 1218, six sheets of the Chens corrected<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.31.1** · latest change: [13cccd9](https://github.com/dreamskid/herculabels/commit/13cccd9) Viewer: ink, no ink and letters per scroll in the Data tab<!-- /RELEASE -->
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans. Labels that exist
 only on another scan (PHerc. Paris 4 and PHerc. 1667 at 2.40 µm, PHerc. 0172 and 0842 at 7.91 µm) sit on shelves of their own,
@@ -95,7 +95,7 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 | PHerc. 0826 | 10,260 | 61 % | 35 % | 26 % | 39 % | 47 % | 45 % |
 | PHerc. 0841 | 278,278 | 39 % | 17 % | 27 % | 55 % | 54 % | 40 % |
 | PHerc. 0841, model maps | 32,500 | 37 % | 17 % | 20 % | 64 % | 58 % | 33 % |
-| PHerc. 0842 | 79,444 | 17 % | 10 % | 38 % | 52 % | 37 % | 47 % |
+| PHerc. 0842 | 78,747 | 17 % | 10 % | 38 % | 52 % | 37 % | 48 % |
 | PHerc. 0846A | 65,993 | 4 % | 1 % | 78 % | 21 % | 8 % | 82 % |
 | PHerc. 0846B | 47,253 | 13 % | 3 % | 66 % | 31 % | 19 % | 74 % |
 | PHerc. 1203 | 4,980 | 41 % | 24 % | 39 % | 37 % | 37 % | 56 % |
@@ -131,7 +131,7 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 | PHerc. 0826 | 20250821151701, 9.36 µm | Yohann Tschudi | 39 | 29,055 | 29,055 |
 | PHerc. 0841 | 20250821151531, 9.37 µm | David de Meij, Tib - axio.nyx, Yohann, Stephane, Bálint Vuchetich, nataliia; Jeff Chen, David Chen; Otto Watson-Brown (inkr letter labels); Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918) | 227 | 64,884 | 63,451 |
 | PHerc. 0841, model maps | 20250821151531, 9.37 µm | Vesuvius Challenge team (ink detection) | 3 | 16,853 | 16,853 |
-| PHerc. 0842 | 20261228235830, 7.91 µm | Yohann Tschudi | 441 | 32,790 | 32,790 |
+| PHerc. 0842 | 20261228235830, 7.91 µm | Yohann Tschudi | 438 | 32,688 | 32,688 |
 | PHerc. 0846A | 20250728152254, 9.36 µm | Jeff Chen, David Chen; Jonathan8520 | 18 | 25,114 | 2,736 |
 | PHerc. 0846B | 20250804142305, 9.36 µm | Brian Koenders; David de Meij; Jeff Chen, David Chen; VSkinox | 6 | 4,973 | 3,555 |
 | PHerc. 1203 | 20250820131727, 9.36 µm | Yohann Tschudi | 35 | 3,218 | 3,218 |
@@ -171,7 +171,7 @@ HARMOS (files of 2026-12-25), [AndreasHad04/vctomo-align](https://github.com/And
 Hadjinicolaou (MIT licence).
 Details in the repository's README (« Use »).
 
-The letters read on the canvases (<!-- LETTERS -->2021 placed or accepted by a person on 17 scrolls (1178 of them proposed by AI models and accepted by eye, PHerc. 0125, PHerc. 0139, PHerc. 0343, PHerc. 0826, PHerc. 0842, PHerc. 1203, PHerc. 1447), plus 519 AI-placed on PHerc. 1667<!-- /LETTERS -->, one row per sign, box in canvas pixels) are under
+The letters read on the canvases (<!-- LETTERS -->2017 placed or accepted by a person on 17 scrolls (1174 of them proposed by AI models and accepted by eye, PHerc. 0125, PHerc. 0139, PHerc. 0343, PHerc. 0826, PHerc. 0842, PHerc. 1203, PHerc. 1447), plus 519 AI-placed on PHerc. 1667<!-- /LETTERS -->, one row per sign, box in canvas pixels) are under
 `letters/`: `query.letters(root, letter="ε")`. Boxes that AI agents placed from a published edition (PHerc. 1667, from
 [nerln/pherc1667-letters](https://github.com/nerln/pherc1667-letters); no papyrologist checked a box) are loaded only
 with `include_ai_placed=True`. Their box is in pixels of the team's map that `note` names (their zone has no `2d/`
@@ -184,4 +184,4 @@ them.
 CC BY-NC 4.0. The data derive from the Vesuvius Challenge open data and from the sources named per zone in
 `catalogue.json`, each under its own licence. Credit the authors of each zone you use.
 
-<!-- INKMAPS -->Ink maps under `pictures/`: all 1348 viewer canvases carry an ink map (shown as a picture; a zone whose ink was taken from a map, or tightened onto one, says so in its note): 1119 published by the label's author (197 on the 8.64 µm scans and 462 on the 9.36 µm scans, 441 on the 7.91 µm scan of PHerc. 0842, plus 19 official 2.40 µm canonical maps of PHerc. 1667 and PHerc. Paris 4 from the Vesuvius Challenge open-data bucket), 2 Vesuvius Challenge team ink maps on PHerc. 0172 (`timesformer_scroll5_november19`, CC BY-NC 4.0, published on the same segments), and 227 preview readings named as such above the picture: 36 Vesuvius Studio readings (`studio_softloss`, Priyank Aranke, [vesuvius-studio-multiscroll-cpt](https://github.com/priyankaranke/vesuvius-studio-multiscroll-cpt); weights and probability maps CC BY-NC 4.0) and 191 Reader V4 readings ([domenicor046/reader-v4](https://huggingface.co/domenicor046/reader-v4), MIT; 7 hand-labelled canvases plus all 184 `studio_*` patches).<!-- /INKMAPS --> Credit these readers with the pictures.
+<!-- INKMAPS -->Ink maps under `pictures/`: all 1345 viewer canvases carry an ink map (shown as a picture; a zone whose ink was taken from a map, or tightened onto one, says so in its note): 1116 published by the label's author (197 on the 8.64 µm scans and 462 on the 9.36 µm scans, 438 on the 7.91 µm scan of PHerc. 0842, plus 19 official 2.40 µm canonical maps of PHerc. 1667 and PHerc. Paris 4 from the Vesuvius Challenge open-data bucket), 2 Vesuvius Challenge team ink maps on PHerc. 0172 (`timesformer_scroll5_november19`, CC BY-NC 4.0, published on the same segments), and 227 preview readings named as such above the picture: 36 Vesuvius Studio readings (`studio_softloss`, Priyank Aranke, [vesuvius-studio-multiscroll-cpt](https://github.com/priyankaranke/vesuvius-studio-multiscroll-cpt); weights and probability maps CC BY-NC 4.0) and 191 Reader V4 readings ([domenicor046/reader-v4](https://huggingface.co/domenicor046/reader-v4), MIT; 7 hand-labelled canvases plus all 184 `studio_*` patches).<!-- /INKMAPS --> Credit these readers with the pictures.

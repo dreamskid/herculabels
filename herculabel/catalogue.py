@@ -209,7 +209,7 @@ def scan_problems(cat: dict) -> list:
 RESERVED_MODEL = ("no", "not recorded", "yes")
 SURFACE_SNAPPED = ("no", "not recorded", "yes")
 # Categories whose labels a model made or helped make: such a zone names the model.
-MODEL_MADE = ("model_assisted_strokes", "raw_winner_map", "model_labels")
+MODEL_MADE = ("model_assisted_strokes", "ai_proposed_strokes", "raw_winner_map", "model_labels")
 
 
 def _model_problems(zid: str, z: dict, uses) -> list:

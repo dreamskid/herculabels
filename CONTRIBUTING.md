@@ -81,7 +81,7 @@ Write rows in the library format (see the README): `points_zyx` in level-0 voxel
      `map` (the labels are its ink map), `guide` (you drew while looking at its map) or `grow` (it extended your
      scribbles); `weights` is the file, hash or commit, or `not recorded`. An empty list if no model was involved.
      `models_complete` is true when these are all the models and each label's model is known. Labels made with a model
-     (`model_assisted_strokes`, `raw_winner_map`, `model_labels`) must name it;
+     (`model_assisted_strokes`, `ai_proposed_strokes`, `raw_winner_map`, `model_labels`) must name it;
    - `reserved_model` with its evidence: `no` when no model you used is known to have been trained on a reserved
      third, `yes` when one was, else `not recorded`. Write `[inferred]` in the evidence where a step is reasoned
      rather than documented;

@@ -643,8 +643,8 @@ def versions_read(table: pa.Table) -> Dict[str, int]:
 
 # Default preference where several sources annotate the same papyrus: ink drawn on a fine scan, where the letters are
 # legible, first; then what a person drew or read on the prize scan; what a program placed last. `prefer` overrides it.
-CATEGORY_ORDER = ("fine_scan_transfer", "fine_scan_labels", "hand_strokes", "read_letters", "model_assisted_strokes", "raw_winner_map",
-                  "model_labels")
+CATEGORY_ORDER = ("fine_scan_transfer", "fine_scan_labels", "hand_strokes", "read_letters", "model_assisted_strokes", "ai_proposed_strokes",
+                  "raw_winner_map", "model_labels")
 
 
 def voxel_factor(table: pa.Table, scroll: str, cat: Optional[dict], zone: Optional[str] = None) -> float:

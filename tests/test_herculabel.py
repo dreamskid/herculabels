@@ -284,7 +284,7 @@ class CatalogueCheck(unittest.TestCase):
 
     def test_labels_made_with_a_model_name_it(self):
         guide = {"name": "some-reader", "used_as": "guide", "weights": "not recorded"}
-        for category in ("model_assisted_strokes", "raw_winner_map", "model_labels"):
+        for category in ("model_assisted_strokes", "ai_proposed_strokes", "raw_winner_map", "model_labels"):
             p = self.with_zone(categories=[category], models=[], models_complete=False)
             self.assertTrue(any("names no model" in x for x in p), (category, p))
             self.assertEqual(self.with_zone(categories=[category], models=[guide], models_complete=True), [])

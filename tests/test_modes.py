@@ -32,7 +32,7 @@ class Rule(unittest.TestCase):
             self.assertTrue(basis.strip(), cat)
 
     def test_a_person_s_stroke_is_sure_human(self):
-        for cat in ("hand_strokes", "model_assisted_strokes", "fine_scan_labels", "fine_scan_transfer"):
+        for cat in ("hand_strokes", "model_assisted_strokes", "ai_proposed_strokes", "fine_scan_labels", "fine_scan_transfer"):
             self.assertEqual(M.of(cat)[0], "sure_human", cat)
 
     def test_a_model_s_ink_nobody_checked_is_not_sure(self):

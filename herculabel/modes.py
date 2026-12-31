@@ -41,6 +41,7 @@ CHECKED = {
 BY_CATEGORY = {
     "hand_strokes": ("sure_human", "drawn by a person"),
     "model_assisted_strokes": ("sure_human", "painted with a model's help and approved by a person"),
+    "ai_proposed_strokes": ("sure_human", "proposed by AI models, each accepted by eye by a person"),
     "fine_scan_labels": ("sure_human", "drawn by a person on the fine scan"),
     "fine_scan_transfer": ("sure_human", "drawn by a person on the fine scan, carried here by the team's registration"),
     "read_letters": ("sure_human", "a reader's ink inside a letter a person read and marked"),
