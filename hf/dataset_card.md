@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2027.01.01.1** · latest change: [c6c8fb2](https://github.com/dreamskid/herculabels/commit/c6c8fb2) Viewer 2026.12.31.1<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2027.01.01.1** · latest change: [c547d25](https://github.com/dreamskid/herculabels/commit/c547d25) Version 2027.01.01.1: 1,071 forms of PHerc. 0172 accepted by eye, papyrus with no ink around letters already published, zone H87 of PHerc. 0358 redrawn<!-- /RELEASE -->
 
 The published Herculaneum ink annotations, in 3D and 2D, placed on the 8.64 µm and 9.36 µm prize scans. Labels that exist
 only on another scan (PHerc. Paris 4 and PHerc. 1667 at 2.40 µm, PHerc. 0172 and 0842 at 7.91 µm) sit on shelves of their own,
